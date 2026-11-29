@@ -44,13 +44,13 @@
 | `docs/JW_SOLUTIONS_PLAN_COMPLETO.md` | Docs | Plan estratégico del negocio/sitio | — | Referencia |
 | `docs/proyectos_portafolio.md` | Docs | Portafolio de proyectos | — | Contenido `index.html` |
 | `docs/README_DEPLOY.md` | Docs | Guía de despliegue, arquitectura, `RTO`/`RPO` y rollback `< 3 min` | `deploy/*`, `.github/workflows/ci.yml` | Operación y DR |
-| `privacidad/index.html`, `terminos/index.html` | Front legal | Rutas públicas dedicadas (`HTTP 200`) de Política de Privacidad y Términos de Servicio (bilingües `es`/`en`) | `styles.css`, `script.js` | Cumplimiento legal / pie de página / auth |
+| `privacidad/index.html`, `terminos/index.html` | Front legal | Rutas públicas dedicadas (`HTTP 200`) de Política de Privacidad y Términos de Servicio (bilingües `es`/`en`) con enlaces al ecosistema (`formatter.jw-solutions.com`, `codelab.jw-solutions.com`) | `styles.css`, `script.js` | Cumplimiento legal / pie de página / auth |
 | `.gitignore`, `.gitattributes` | Config | Exclusiones (`dist-public/`, `node_modules/`, `.pw-profile/`, `.claude/`) y normalización EOL | — | Git |
 | `.nojekyll`, `CNAME` | Despliegue | GitHub Pages sin Jekyll; dominio `jw-solutions.com` | — | Hosting |
 | `_headers` | Seguridad | CSP/cabeceras HTTP | HTML/JS externos | Todas las páginas |
 | `robots.txt`, `sitemap.xml`, `sitemap-code-formatter.xml` | SEO | Indexación; el segundo lo genera `build_public.py --sitemap` | `content/*`, `tools/` | Buscadores |
 | `d4af37e9…a12.txt` | SEO | Clave de verificación IndexNow | `scripts/ping-indexnow.js` | IndexNow |
-| `index.html`, `styles.css`, `script.js` | Front sitio | Landing corporativa híbrida (Base Orion Innovation + Vitrina Editorial Android Authority, CSP hash estricto, 0 `innerHTML`, WCAG 2.2 AA) | `assets/`, `content/articles.json`, `content/config.json` | UX/SEO, `/privacidad/`, `/terminos/`, `/blog/` |
+| `index.html`, `styles.css`, `script.js` | Front sitio | Landing corporativa híbrida (Base Orion Innovation + Vitrina Editorial Android Authority, bloque `Explore More jw-solutions` en footer, referencias a `ratecents`/`formatter`/`codelab.jw-solutions.com`, CSP hash estricto, 0 `innerHTML`, WCAG 2.2 AA) | `assets/`, `content/articles.json`, `content/config.json` | UX/SEO, `/privacidad/`, `/terminos/`, `/blog/` |
 | `404.html`, `favicon.ico`, `site.webmanifest`, `sw.js` | Front sitio | Error, iconos, PWA, service worker | `index.html` | Caché/offline |
 
 ### 2.2 Contenido (blog y Code Formatter)

@@ -27,6 +27,7 @@
 - [x] ✅ Rediseño Híbrido `jw-solutions.com` en local (Base Orion Innovation + Vitrina Editorial Android Authority en `styles.css`, `index.html` y `script.js`; respaldos `.bak`, fix WCAG `#5C4000`, CSP hash intacto, 0 `innerHTML`, 6 compuertas CI + smoke test HTTP 18/18 OK) — 2026-11-28
 - [x] ✅ Commit selectivo, push a `origin/main` y verificación HTTPS en producción (`https://jw-solutions.com/`) autorizados por [J] — 2026-11-28
 - [x] ✅ Optimización vertical `.aa-bento-subcard` (`width: 100%` `16:9` sin recorte lateral) + corrección de causa raíz en `content/publish.js` (re-render de `RELATED_ES/EN` en artículos previos para desbloquear cron semanal `weekly-blog-publisher.yml`) — 2026-11-28
+- [x] ✅ Fase 1 · Alineación de referencias bilingües hacia `ratecents.jw-solutions.com`, `formatter.jw-solutions.com` y `codelab.jw-solutions.com` + bloque `Explore More jw-solutions` en footer (sin `P014-SeguBot`) + compuertas CI/pytest/`dist-public/` (0 `pay`, 0 `data-cf-commercial`) y push a `origin/main` — 2026-11-29
 
 ## Pendientes Técnicos
 

@@ -2774,13 +2774,13 @@ body { color: var(--jw-text); }
   .method-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ── Herramientas: 4 tarjetas de producto ── */
+/* ── Herramientas: tarjetas de producto y ecosistema ── */
 .tools-grid {
   grid-template-columns: 1fr;
   gap: var(--space-6);
 }
 @media (min-width: 640px) { .tools-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1100px) { .tools-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) { .tools-grid { grid-template-columns: repeat(3, 1fr); } }
 .tool-card {
   display: flex;
   flex-direction: column;
@@ -2788,6 +2788,24 @@ body { color: var(--jw-text); }
   padding-top: var(--space-10, 2.5rem);
 }
 .tool-card .tool-desc { flex: 1 1 auto; }
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+.tool-link--subtle {
+  border-color: rgba(251, 178, 0, 0.35);
+  color: var(--jw-muted);
+  font-size: var(--text-xs);
+  padding: var(--space-1) var(--space-3);
+}
+.tool-link--subtle:hover {
+  border-color: var(--jw-gold);
+  color: var(--jw-gold);
+}
 .tool-logo { color: var(--jw-gold); background: rgba(251, 178, 0, 0.12); }
 .tool-badge {
   top: var(--space-3);
@@ -3582,11 +3600,139 @@ body.standalone-calc-active #dialog-tool-fx { position: fixed; inset: 0; width: 
   margin-top: var(--space-2);
 }
 
+/* ── 09. Bloque Explore More jw-solutions (Red de Ecosistema en Footer) ── */
+.footer-network {
+  padding: var(--space-8) 0;
+  margin-bottom: var(--space-6);
+  border-top: var(--hairline-dark);
+}
+
+.footer-network-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.footer-network-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.125rem, 1.8vw, 1.35rem);
+  font-weight: var(--fw-bold);
+  color: var(--jw-text);
+  letter-spacing: -0.01em;
+}
+
+.footer-network-title span {
+  color: var(--jw-gold);
+}
+
+.footer-network-subtitle {
+  font-size: var(--text-sm);
+  color: var(--jw-muted);
+  max-width: 640px;
+}
+
+.footer-network-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .footer-network-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-network-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.footer-network-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--jw-radius);
+  background: var(--jw-surface);
+  border: 1px solid var(--jw-border);
+  color: var(--jw-text);
+  text-decoration: none;
+  transition: border-color var(--transition-base), transform var(--transition-base), background var(--transition-base), box-shadow var(--transition-base);
+}
+
+.footer-network-card:hover {
+  border-color: var(--jw-gold);
+  background: rgba(251, 178, 0, 0.06);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.footer-network-card:focus-visible {
+  outline: 3px solid var(--jw-gold);
+  outline-offset: 2px;
+}
+
+.footer-network-card-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.footer-network-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(251, 178, 0, 0.14);
+  color: var(--jw-gold);
+  font-size: 0.9rem;
+  flex: 0 0 auto;
+}
+
+.footer-network-name {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: var(--fw-bold);
+  color: var(--jw-text);
+}
+
+.footer-network-ext {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--jw-muted);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.footer-network-card:hover .footer-network-ext {
+  color: var(--jw-gold);
+  transform: translate(1px, -1px);
+}
+
+.footer-network-domain {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: var(--text-xs);
+  color: var(--jw-gold);
+  word-break: break-word;
+}
+
+.footer-network-desc {
+  font-size: var(--text-sm);
+  color: var(--jw-muted);
+  line-height: 1.55;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aa-bento-lead:hover,
   .aa-bento-subcard:hover,
   .aa-insight-item:hover,
-  .aa-pill:hover {
+  .aa-pill:hover,
+  .footer-network-card:hover,
+  .footer-network-card:hover .footer-network-ext {
     transform: none;
   }
 }
