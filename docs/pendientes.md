@@ -28,6 +28,7 @@
 - [x] ✅ Commit selectivo, push a `origin/main` y verificación HTTPS en producción (`https://jw-solutions.com/`) autorizados por [J] — 2026-11-28
 - [x] ✅ Optimización vertical `.aa-bento-subcard` (`width: 100%` `16:9` sin recorte lateral) + corrección de causa raíz en `content/publish.js` (re-render de `RELATED_ES/EN` en artículos previos para desbloquear cron semanal `weekly-blog-publisher.yml`) — 2026-11-28
 - [x] ✅ Fase 1 · Alineación de referencias bilingües hacia `ratecents.jw-solutions.com`, `formatter.jw-solutions.com` y `codelab.jw-solutions.com` + bloque `Explore More jw-solutions` en footer (sin `P014-SeguBot`) + compuertas CI/pytest/`dist-public/` (0 `pay`, 0 `data-cf-commercial`) y push a `origin/main` — 2026-11-29
+- [x] ✅ Fase 5 · Cierre integral en vivo: Custom Domains y DNS activos en Cloudflare para `ratecents.jw-solutions.com` (`P013`), `formatter.jw-solutions.com` (`P012`, `dist-public/` 0 `pay` / 0 `data-cf-commercial`) y `codelab.jw-solutions.com` (`P011`); `HTTP 200`, `Explore More jw-solutions` y verificación visual/red completada en los 4 sitios — 2026-11-29
 
 ## Pendientes Técnicos
 
