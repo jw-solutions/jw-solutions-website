@@ -34,9 +34,9 @@
 ### 2.1 Raíz y gobierno
 | Archivo | Capa | Razón de ser | Depende de | Impacta a |
 |---|---|---|---|---|
-| `CLAUDE.md` | Gobierno | Contexto técnico/lecciones del proyecto para Claude | Directiva global | Comportamiento de agentes |
-| `AGENTS.md`, `GEMINI.md` | Gobierno | Espejos de reglas para Antigravity/Gemini (sin trackear aún) | `CLAUDE.md` | Agentes |
-| `.cursorrules` | Gobierno | Reglas para editor Cursor | Directiva global | Editor |
+| `CLAUDE.md` | Gobierno | Contexto técnico, AUD-WEB-2026-v10, Tríada y reglas de juego vigentes (seguridad, CSP, aislamiento `dist-public/`, exclusión `P014-SeguBot`, VPS) | Directiva global | Comportamiento de agentes |
+| `AGENTS.md`, `GEMINI.md` | Gobierno | Espejos versionados de reglas para Antigravity/Gemini en paridad con `CLAUDE.md` | `CLAUDE.md` | Agentes |
+| `.cursorrules` | Gobierno | Reglas para editor Cursor (AUD-WEB-2026-v10 + reglas vigentes P001) | Directiva global | Editor |
 | `README.md` | Docs | Descripción y despliegue del sitio | `scripts/code-formatter/build_public.py` | Onboarding |
 | `docs/PlanDeTrabajo.md` | Gobierno | Hoja de ruta macro | — | Reportes |
 | `docs/pendientes.md` | Gobierno | Cola táctica con Doble Semáforo | — | Reportes |

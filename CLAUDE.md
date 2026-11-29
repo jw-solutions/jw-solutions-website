@@ -88,3 +88,32 @@ Todo cambio, nueva característica o refactorización que se realice en este rep
 
 4. AUTOMATIZACIÓN Y CI/CD:
    - Toda integración a la rama `main` debe pasar la suite de pruebas automatizadas en GitHub Actions (`.github/workflows/ci.yml`).
+
+---
+
+# 🛡️ ADENDA DE INTEGRIDAD, VERSIONAMIENTO Y GOBIERNO (JW-SOLUTIONS)
+
+### 1. Principio de No Destrucción y Versionado Incremental
+- Queda **estrictamente prohibido** eliminar, borrar o sustituir código, archivos o reglas existentes salvo instrucción explícita de **[J]** o deprecación justificada.
+- El estándar obligatorio es versionar y extender de forma incremental sobre lo existente, respetando la base previa y generando respaldos `.bak` previos fuera del repositorio (`D:\IA_Model\TRAE\Proyectos\_respaldos_locales\P001-jw-solutions-website\`) antes de actualizaciones mayores de gobernanza o estructura.
+- Si se detectan conflictos técnicos, solapamientos o mejoras relevantes, reportarlos antes de actuar sin eliminar piezas por cuenta propia.
+
+### 2. Tríada Documental y Higiene de Control de Versiones
+- Fuentes de verdad del repositorio: `docs/PlanDeTrabajo.md`, `docs/pendientes.md` y `docs/MapaDelProyecto.md` (consultar antes de intervenir y actualizar al cierre de sesión).
+- Prohibido versionar archivos `.env*`, respaldos `*.bak*`, cachés, volcados PII o carpetas excluidas por `.gitignore` (como `.claude/`, `dist-public/`, `.pw-profile/`).
+
+---
+
+# 🔒 REGLAS DE JUEGO VIGENTES — P001 JW-SOLUTIONS-WEBSITE (2026-11-29)
+
+1. **Seguridad, Aislamiento y Accesibilidad:**
+   - **Cero secretos o PII:** Nunca imprimir, copiar ni escribir contraseñas, tokens, claves API, cookies ni datos personales/correos en el repositorio; prohibido modificar archivos `.env` locales o de producción.
+   - **DOM y Estilos Seguros:** Mantener `0` `.innerHTML` inseguro y `0` atributos `style="..."` inline.
+   - **CSP Estricta:** Mantener Content-Security-Policy sin `'unsafe-inline'`, preservando hashes y directivas vigentes en `_headers` e `index.html`.
+   - **Accesibilidad y Movimiento:** Cumplimiento estricto de WCAG 2.2 AA y respeto obligatorio de `prefers-reduced-motion`.
+   - **Aislamiento Comercial (`dist-public/`):** Garantizar `0` archivos `tier: "pay"` y `0` nodos `data-cf-commercial` en las salidas públicas generadas por `scripts/code-formatter/build_public.py`.
+
+2. **Ecosistema y Protección del VPS:**
+   - **Exclusión de `P014-SeguBot`:** Mantener `P014-SeguBot` estrictamente excluido de `Explore More jw-solutions` y sin enlaces ni promoción como plataforma activa.
+   - **Protección del VPS (`107.172.159.114`):** Respetar límites operativos de `jw-api.service` (`MemoryHigh=512M` / `MemoryMax=768M`), evitar sobrecarga del servidor y nunca alterar `/opt/jw-solutions/backend/.env`.
+

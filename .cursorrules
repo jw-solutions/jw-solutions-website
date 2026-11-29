@@ -17,3 +17,22 @@ Todo cambio, nueva característica o refactorización que se realice en este rep
 
 4. AUTOMATIZACIÓN Y CI/CD:
    - Toda integración a la rama `main` debe pasar la suite de pruebas automatizadas en GitHub Actions (`.github/workflows/ci.yml`).
+
+---
+
+# REGLAS DE JUEGO VIGENTES — P001 JW-SOLUTIONS-WEBSITE (2026-11-29)
+
+1. NO DESTRUCCIÓN Y VERSIONADO:
+   - Prohibido eliminar o sustituir código, archivos o reglas existentes salvo instrucción explícita de [J] o deprecación justificada.
+   - Versionar y extender incrementalmente sobre lo existente; crear respaldos `.bak` fuera del repo antes de cambios mayores y reportar conflictos o mejoras antes de actuar.
+
+2. SEGURIDAD, AISLAMIENTO Y ACCESIBILIDAD:
+   - Cero secretos, tokens, claves API, cookies o PII; nunca tocar `.env` locales ni `/opt/jw-solutions/backend/.env`.
+   - Mantener `0` `.innerHTML` inseguro, `0` `style="..."` inline y CSP estricta sin `'unsafe-inline'`.
+   - Cumplir WCAG 2.2 AA y respetar `prefers-reduced-motion`.
+   - Garantizar `0` fugas `pay` y `0` nodos `data-cf-commercial` en `dist-public/`.
+
+3. ECOSISTEMA Y VPS:
+   - Mantener `P014-SeguBot` estrictamente excluido de `Explore More jw-solutions` y sin promoción como plataforma activa.
+   - Proteger el VPS (`107.172.159.114`, `MemoryHigh=512M` / `MemoryMax=768M`) sin sobrecargar recursos ni alterar `/opt/jw-solutions/backend/.env`.
+

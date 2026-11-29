@@ -30,6 +30,7 @@
 - [x] ✅ Fase 1 · Alineación de referencias bilingües hacia `ratecents.jw-solutions.com`, `formatter.jw-solutions.com` y `codelab.jw-solutions.com` + bloque `Explore More jw-solutions` en footer (sin `P014-SeguBot`) + compuertas CI/pytest/`dist-public/` (0 `pay`, 0 `data-cf-commercial`) y push a `origin/main` — 2026-11-29
 - [x] ✅ Fase 5 · Cierre integral en vivo: Custom Domains y DNS activos en Cloudflare para `ratecents.jw-solutions.com` (`P013`), `formatter.jw-solutions.com` (`P012`, `dist-public/` 0 `pay` / 0 `data-cf-commercial`) y `codelab.jw-solutions.com` (`P011`); `HTTP 200`, `Explore More jw-solutions` y verificación visual/red completada en los 4 sitios — 2026-11-29
 - [x] ✅ Limpieza de ecosistema (`#portfolio`, `#herramientas`, `#modal-tool-code`, `#modal-tool-data`, `robots.txt` sin `sitemap-code-formatter.xml`), desacople `/#calculadora` (`FxQuickAccess`), actualización KPIs Hero/`#impacto` `ES/EN`, recorrido visual vivo `#inicio` → `#metodologia` (`PipelineScroll`, `overflow-x: clip`, `CLS = 0`, `prefers-reduced-motion`) y validación integral CI/pytest/`dist-public/` — 2026-11-29
+- [x] ✅ Sincronización incremental de reglas locales (`CLAUDE.md`, `.cursorrules`, `GEMINI.md`, `AGENTS.md`) con respaldo `.bak` fuera del repo, validación de compuertas CI/pytest/`dist-public/` y commit/push a `origin/main` — 2026-11-29
 
 ## Pendientes Técnicos
 
