@@ -151,7 +151,7 @@ body {
   line-height: 1.6;
   color: var(--color-gray-dark);
   background-color: var(--color-white);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -947,195 +947,10 @@ details > summary::-webkit-details-marker {
   line-height: 1.6;
 }
 
-/* ──────────────────────────────────────────────────────────────────────────────
-   PORTFOLIO SECTION
-   ────────────────────────────────────────────────────────────────────────────── */
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-8);
-}
-
-.portfolio-card {
-  background: var(--color-white);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--color-border);
-  transition: all var(--transition-slow);
-}
-
-.portfolio-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-xl);
-}
-
-.portfolio-image {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-}
-
-.portfolio-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--transition-slow);
-}
-
-.portfolio-card:hover .portfolio-image img {
-  transform: scale(1.05);
-}
-
-.portfolio-overlay {
-  position: absolute;
-  top: var(--space-4);
-  left: var(--space-4);
-}
-
-.portfolio-tag {
-  display: inline-block;
-  background: var(--color-primary);
-  color: var(--color-black);
-  font-family: var(--font-heading);
-  font-size: var(--text-xs);
-  font-weight: var(--fw-semibold);
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-sm);
-}
-
-.portfolio-content {
-  padding: var(--space-6);
-}
-
-.portfolio-title {
-  font-size: var(--text-lg);
-  font-weight: var(--fw-bold);
-  margin-bottom: var(--space-3);
-  color: var(--color-black);
-}
-
-.portfolio-desc {
-  font-size: var(--text-base);
-  color: var(--color-gray-medium);
-  line-height: 1.7;
-  margin-bottom: var(--space-4);
-}
-
-.portfolio-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
-}
-
 .tag {
   display: inline-block;
   font-size: var(--text-xs);
   font-weight: var(--fw-medium);
-  color: var(--color-primary-dark);
-  background: rgba(251, 178, 0, 0.1);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
-}
-
-.portfolio-result {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-heading);
-  font-size: var(--text-sm);
-  font-weight: var(--fw-semibold);
-  color: #16a34a;
-}
-
-.portfolio-result i {
-  font-size: var(--text-base);
-}
-
-/* ──────────────────────────────────────────────────────────────────────────────
-   HERRAMIENTAS SECTION
-   ────────────────────────────────────────────────────────────────────────────── */
-.tools-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-6);
-}
-
-.tool-card {
-  background: var(--color-white);
-  border-radius: var(--radius-lg);
-  padding: var(--space-8);
-  border: 1px solid var(--color-border);
-  transition: all var(--transition-slow);
-  position: relative;
-  text-align: center;
-}
-
-.tool-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-xl);
-  border-color: var(--color-primary);
-}
-
-.tool-logo {
-  width: 64px;
-  height: 64px;
-  background: linear-gradient(135deg, rgba(251, 178, 0, 0.15), rgba(251, 178, 0, 0.05));
-  border-radius: var(--radius-lg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto var(--space-5);
-  font-size: var(--text-2xl);
-  color: var(--color-primary);
-}
-
-.tool-name {
-  font-size: var(--text-xl);
-  font-weight: var(--fw-bold);
-  margin-bottom: var(--space-3);
-  color: var(--color-black);
-}
-
-.tool-desc {
-  font-size: var(--text-base);
-  color: var(--color-gray-medium);
-  line-height: 1.7;
-  margin-bottom: var(--space-5);
-}
-
-.tool-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-heading);
-  font-size: var(--text-sm);
-  font-weight: var(--fw-semibold);
-  color: var(--color-primary);
-  transition: all var(--transition-base);
-}
-
-.tool-link:hover {
-  color: var(--color-primary-dark);
-  gap: var(--space-3);
-}
-
-.tool-link--placeholder {
-  color: var(--color-gray-light);
-  cursor: default;
-}
-
-.tool-link--placeholder:hover {
-  color: var(--color-gray-light);
-  gap: var(--space-2);
-}
-
-.tool-badge {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
-  font-size: var(--text-xs);
-  font-weight: var(--fw-semibold);
   color: var(--color-primary-dark);
   background: rgba(251, 178, 0, 0.1);
   padding: var(--space-1) var(--space-2);
@@ -2774,61 +2589,6 @@ body { color: var(--jw-text); }
   .method-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ── Herramientas: tarjetas de producto y ecosistema ── */
-.tools-grid {
-  grid-template-columns: 1fr;
-  gap: var(--space-6);
-}
-@media (min-width: 640px) { .tools-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .tools-grid { grid-template-columns: repeat(3, 1fr); } }
-.tool-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: var(--space-10, 2.5rem);
-}
-.tool-card .tool-desc { flex: 1 1 auto; }
-.tool-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  margin-top: var(--space-2);
-}
-.tool-link--subtle {
-  border-color: rgba(251, 178, 0, 0.35);
-  color: var(--jw-muted);
-  font-size: var(--text-xs);
-  padding: var(--space-1) var(--space-3);
-}
-.tool-link--subtle:hover {
-  border-color: var(--jw-gold);
-  color: var(--jw-gold);
-}
-.tool-logo { color: var(--jw-gold); background: rgba(251, 178, 0, 0.12); }
-.tool-badge {
-  top: var(--space-3);
-  right: var(--space-3);
-  color: var(--jw-gold);
-  background: rgba(251, 178, 0, 0.12);
-  border: 1px solid var(--jw-border);
-  border-radius: 999px;
-  padding: 2px 10px;
-}
-.tool-link--btn {
-  background: transparent;
-  border: 1px solid var(--jw-gold);
-  border-radius: 999px;
-  padding: var(--space-2) var(--space-4);
-  cursor: pointer;
-  font: inherit;
-  font-family: var(--font-heading);
-  font-size: var(--text-sm);
-  font-weight: var(--fw-semibold);
-}
-.tool-link--btn:hover { background: rgba(251, 178, 0, 0.12); }
-
 /* ── Modales (herramientas + legales) en tema oscuro ── */
 .modal-dialog {
   background: var(--jw-surface);
@@ -3726,6 +3486,225 @@ body.standalone-calc-active #dialog-tool-fx { position: fixed; inset: 0; width: 
   line-height: 1.55;
 }
 
+/* ── 10. Recorrido Vivo Ligado al Scroll (#inicio -> #metodologia) ── */
+.jw-pipeline-rail {
+  --pipeline-progress: 0;
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 25;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+.jw-pipeline-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: rgba(251, 178, 0, 0.14);
+  overflow: hidden;
+}
+
+.jw-pipeline-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(251, 178, 0, 0.65) 0%, var(--jw-gold) 100%);
+  transform: scaleX(var(--pipeline-progress, 0));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.jw-pipeline-steps {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 1280px) {
+  .jw-pipeline-rail {
+    top: 50%;
+    left: auto;
+    right: 18px;
+    width: auto;
+    height: auto;
+    transform: translateY(-50%);
+    pointer-events: auto;
+    padding: var(--space-3) var(--space-2);
+    border-radius: var(--radius-lg);
+    background: rgba(11, 14, 18, 0.82);
+    border: 1px solid rgba(251, 178, 0, 0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  .jw-pipeline-rail.is-dimmed {
+    opacity: 0.28;
+  }
+
+  .jw-pipeline-rail.is-dimmed:hover,
+  .jw-pipeline-rail.is-dimmed:focus-within {
+    opacity: 1;
+  }
+
+  .jw-pipeline-track {
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    right: 19px;
+    width: 2px;
+    height: auto;
+    background: rgba(251, 178, 0, 0.2);
+  }
+
+  .jw-pipeline-fill {
+    background: linear-gradient(180deg, rgba(251, 178, 0, 0.6) 0%, var(--jw-gold) 100%);
+    transform: scaleY(var(--pipeline-progress, 0));
+    transform-origin: top center;
+  }
+
+  .jw-pipeline-steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    position: relative;
+    z-index: 2;
+  }
+
+  .jw-pipeline-node {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 32px;
+    padding: 4px 6px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    color: var(--jw-muted);
+    transition: color var(--transition-fast);
+  }
+
+  .jw-pipeline-node:focus-visible {
+    outline: 2px solid var(--jw-gold);
+    outline-offset: 2px;
+  }
+
+  .jw-pipeline-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid rgba(251, 178, 0, 0.45);
+    background: var(--jw-bg);
+    flex: 0 0 auto;
+    transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .jw-pipeline-label {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    opacity: 0.72;
+    transition: opacity var(--transition-fast), color var(--transition-fast);
+  }
+
+  .jw-pipeline-node.is-passed .jw-pipeline-dot {
+    background: var(--jw-gold);
+    border-color: var(--jw-gold);
+  }
+
+  .jw-pipeline-node.is-active .jw-pipeline-dot {
+    background: var(--jw-gold);
+    border-color: #ffffff;
+    transform: scale(1.25);
+    box-shadow: 0 0 0 4px rgba(251, 178, 0, 0.24);
+  }
+
+  .jw-pipeline-node.is-active .jw-pipeline-label,
+  .jw-pipeline-node:hover .jw-pipeline-label,
+  .jw-pipeline-node:focus-visible .jw-pipeline-label {
+    opacity: 1;
+    color: var(--jw-gold);
+  }
+}
+
+/* Conector progresivo en Metodología (4 pasos: del dato a producción) */
+.jw-method-track {
+  --method-progress: 0;
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto var(--space-8);
+  padding: var(--space-2) 0;
+}
+
+.jw-method-track-line {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  right: 20px;
+  height: 3px;
+  transform: translateY(-50%);
+  background: rgba(138, 97, 0, 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.jw-method-track-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #8A6100 0%, var(--jw-gold) 100%);
+  transform: scaleX(var(--method-progress, 0));
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.jw-method-track-nodes {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jw-method-node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-extrabold);
+  font-variant-numeric: tabular-nums;
+  background: var(--jw-surface);
+  color: var(--jw-muted);
+  border: 2px solid rgba(138, 97, 0, 0.35);
+  transition: background-color var(--transition-base), color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.jw-method-node.is-passed,
+.jw-method-node.is-active {
+  background: var(--jw-gold);
+  color: #0B0E12;
+  border-color: var(--jw-gold);
+}
+
+.jw-method-node.is-active {
+  box-shadow: 0 0 0 5px rgba(251, 178, 0, 0.24);
+}
+
+.method-step.is-pipeline-lit {
+  border-color: var(--jw-gold);
+  box-shadow: 0 12px 28px rgba(251, 178, 0, 0.12);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aa-bento-lead:hover,
   .aa-bento-subcard:hover,
@@ -3733,6 +3712,30 @@ body.standalone-calc-active #dialog-tool-fx { position: fixed; inset: 0; width: 
   .aa-pill:hover,
   .footer-network-card:hover,
   .footer-network-card:hover .footer-network-ext {
+    transform: none;
+  }
+
+  .jw-pipeline-rail {
+    --pipeline-progress: 1;
+    transition: none;
+  }
+
+  .jw-pipeline-fill,
+  .jw-method-track-fill {
+    transition: none;
+  }
+
+  .jw-method-track {
+    --method-progress: 1;
+  }
+
+  .jw-pipeline-dot,
+  .jw-pipeline-label,
+  .jw-method-node {
+    transition: none;
+  }
+
+  .jw-pipeline-node.is-active .jw-pipeline-dot {
     transform: none;
   }
 }

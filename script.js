@@ -118,7 +118,8 @@
         'newsletter-email': ['Correo electrónico', 'Email address'],
         'cookie-banner': ['Consentimiento de cookies', 'Cookie consent'],
         'mobile-cta-bar': ['Acciones rápidas', 'Quick actions'],
-        'editorial-filters': ['Filtrar artículos por categoría', 'Filter articles by category']
+        'editorial-filters': ['Filtrar artículos por categoría', 'Filter articles by category'],
+        'jw-pipeline-rail': ['Recorrido del dato a producción', 'Data to production journey']
       };
       Object.keys(labels).forEach(id => {
         const el = document.getElementById(id);
@@ -451,6 +452,121 @@
           last.card.style.setProperty('--mouse-y', `${last.y - rect.top}px`);
         });
       }, { passive: true });
+    }
+
+    return { init };
+  })();
+
+  /* ─────────────────────────────────────────────────────────────────────────────
+     7d. RECORRIDO VIVO AL SCROLL (#inicio -> #metodologia)
+     ───────────────────────────────────────────────────────────────────────────── */
+  const PipelineScroll = (() => {
+    function clamp01(v) {
+      return v < 0 ? 0 : (v > 1 ? 1 : v);
+    }
+
+    function init() {
+      const rail = $('#jw-pipeline-rail');
+      const stages = $$('[data-pipeline-stage]');
+      if (!rail || stages.length === 0) return;
+
+      const nodes = $$('.jw-pipeline-node', rail);
+      const methodSection = $('#metodologia');
+      const methodTrack = $('#jw-method-track');
+      const methodNodes = methodTrack ? $$('.jw-method-node', methodTrack) : [];
+      const methodSteps = methodSection ? $$('.method-step[data-method-step]', methodSection) : [];
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function setActiveStage(stageIndex) {
+        rail.setAttribute('data-pipeline-active', String(stageIndex));
+        nodes.forEach((node) => {
+          const idx = Number(node.getAttribute('data-pipeline-target'));
+          const isCurrent = idx === stageIndex;
+          node.classList.toggle('is-active', isCurrent);
+          node.classList.toggle('is-passed', idx < stageIndex);
+          if (isCurrent) node.setAttribute('aria-current', 'step');
+          else node.removeAttribute('aria-current');
+        });
+      }
+
+      function setMethodProgress(progress) {
+        if (!methodTrack) return;
+        methodTrack.style.setProperty('--method-progress', progress.toFixed(4));
+        const activeStep = progress <= 0.05 ? 0 : Math.min(4, Math.ceil(progress * 4));
+        methodNodes.forEach((node) => {
+          const n = Number(node.getAttribute('data-method-node'));
+          node.classList.toggle('is-passed', n < activeStep);
+          node.classList.toggle('is-active', n === activeStep);
+        });
+        methodSteps.forEach((step) => {
+          const n = Number(step.getAttribute('data-method-step'));
+          step.classList.toggle('is-pipeline-lit', activeStep > 0 && n <= activeStep);
+        });
+      }
+
+      if (reduced) {
+        rail.style.setProperty('--pipeline-progress', '1');
+        setActiveStage(stages.length - 1);
+        setMethodProgress(1);
+        return;
+      }
+
+      const firstStage = stages[0];
+      const lastStage = stages[stages.length - 1];
+      let rafId = 0;
+
+      function syncProgress() {
+        rafId = 0;
+        const vh = window.innerHeight || 800;
+        const startTop = firstStage.offsetTop;
+        const endBottom = lastStage.offsetTop + lastStage.offsetHeight;
+        const span = Math.max(1, endBottom - startTop - vh * 0.45);
+        const progress = clamp01((window.scrollY - startTop) / span);
+        rail.style.setProperty('--pipeline-progress', progress.toFixed(4));
+
+        const pastPipeline = window.scrollY > endBottom - vh * 0.25;
+        rail.classList.toggle('is-dimmed', pastPipeline);
+
+        if (methodSection && methodTrack) {
+          const rect = methodSection.getBoundingClientRect();
+          const mSpan = Math.max(1, rect.height * 0.65);
+          const mProgress = clamp01((vh * 0.72 - rect.top) / mSpan);
+          setMethodProgress(mProgress);
+        }
+      }
+
+      function scheduleSync() {
+        if (rafId) return;
+        rafId = requestAnimationFrame(syncProgress);
+      }
+
+      if ('IntersectionObserver' in window) {
+        const visibleStages = new Map();
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const idx = Number(entry.target.getAttribute('data-pipeline-stage'));
+            if (entry.isIntersecting) visibleStages.set(idx, entry.intersectionRatio);
+            else visibleStages.delete(idx);
+          });
+          if (visibleStages.size > 0) {
+            let bestIdx = 0;
+            let bestRatio = -1;
+            visibleStages.forEach((ratio, idx) => {
+              if (ratio > bestRatio) {
+                bestRatio = ratio;
+                bestIdx = idx;
+              }
+            });
+            setActiveStage(bestIdx);
+          }
+        }, { rootMargin: '-25% 0px -45% 0px', threshold: [0, 0.2, 0.5, 0.8] });
+
+        stages.forEach((sec) => observer.observe(sec));
+      }
+
+      on(window, 'scroll', scheduleSync, { passive: true });
+      on(window, 'resize', throttle(scheduleSync, 200), { passive: true });
+      syncProgress();
     }
 
     return { init };
@@ -1030,7 +1146,7 @@
       });
     }
 
-    return { init };
+    return { init, open, close };
   })();
 
   /* ─────────────────────────────────────────────────────────────────────────────
@@ -1345,6 +1461,15 @@
       }
     }
 
+    function ensureLoaded() {
+      if (!root) return;
+      closeShare();
+      if (!started) {
+        started = true;
+        load();
+      }
+    }
+
     function init() {
       root = $('#fx-calc');
       if (!root) return;
@@ -1356,7 +1481,7 @@
       render();
       // Las tasas se consultan al abrir la modal por primera vez
       on(document, 'click', (e) => {
-        if (e.target.closest('[data-legal="tool-fx"]')) { closeShare(); if (!started) { started = true; load(); } }
+        if (e.target.closest('[data-legal="tool-fx"]')) ensureLoaded();
         if (e.target.closest('[data-modal-close]')) { shareEl.hidden = true; root.inert = false; token++; }
         if (e.target.closest('#lang-toggle')) setTimeout(() => { render(); if (!shareEl.hidden) { buildPicker(); refreshPreview(); } }, 0);
       });
@@ -1375,7 +1500,7 @@
       on(copyBtn, 'click', copy);
     }
 
-    return { init };
+    return { init, ensureLoaded };
   })();
 
   /* ─────────────────────────────────────────────────────────────────────────────
@@ -1403,14 +1528,16 @@
       return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
     }
 
-    // Modo calculadora a pantalla completa: oculta el sitio y deja solo la modal
+    // Modo calculadora a pantalla completa: oculta el sitio y deja solo la modal (desacoplado de #herramientas)
     function openFromHash() {
       if (!HASHES.includes(window.location.hash.toLowerCase()) && !isStandalone()) return;
       const modal = $('#modal-tool-fx');
-      const trigger = $('[data-legal="tool-fx"]');
-      if (!modal || !trigger) return;
+      if (!modal) return;
       document.body.classList.add('standalone-calc-active');
-      if (modal.hidden) trigger.click();
+      if (modal.hidden) {
+        LegalModals.open('tool-fx', null);
+        FxCalculator.ensureLoaded();
+      }
       document.body.style.overflow = 'hidden';
       if (!modal.dataset.standaloneWatch) {
         modal.dataset.standaloneWatch = '1';
@@ -1813,7 +1940,7 @@
     hideDecorativeIcons();
     const modules = [
       LangSwitcher, MobileMenu, HeaderScroll, Particles,
-      FAQAccordion, ScrollMotion, Spotlight, BackToTop, Forms, SmoothScroll, LazyImages,
+      FAQAccordion, ScrollMotion, Spotlight, PipelineScroll, BackToTop, Forms, SmoothScroll, LazyImages,
       CurrentYear, Analytics, Consent, LegalModals, FxCalculator, FxQuickAccess, MobileCTABar, PWA, Featured
     ];
 

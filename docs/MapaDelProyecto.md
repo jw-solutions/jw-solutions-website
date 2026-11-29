@@ -48,9 +48,9 @@
 | `.gitignore`, `.gitattributes` | Config | Exclusiones (`dist-public/`, `node_modules/`, `.pw-profile/`, `.claude/`) y normalización EOL | — | Git |
 | `.nojekyll`, `CNAME` | Despliegue | GitHub Pages sin Jekyll; dominio `jw-solutions.com` | — | Hosting |
 | `_headers` | Seguridad | CSP/cabeceras HTTP | HTML/JS externos | Todas las páginas |
-| `robots.txt`, `sitemap.xml`, `sitemap-code-formatter.xml` | SEO | Indexación; el segundo lo genera `build_public.py --sitemap` | `content/*`, `tools/` | Buscadores |
+| `robots.txt`, `sitemap.xml`, `sitemap-code-formatter.xml` | SEO | Indexación (`robots.txt` declara solo `sitemap.xml`; `sitemap-code-formatter.xml` se conserva en repo por compatibilidad CI mientras Cloudflare redirige `301` `/tools/code-formatter*`) | `content/*`, `tools/` | Buscadores |
 | `d4af37e9…a12.txt` | SEO | Clave de verificación IndexNow | `scripts/ping-indexnow.js` | IndexNow |
-| `index.html`, `styles.css`, `script.js` | Front sitio | Landing corporativa híbrida (Base Orion Innovation + Vitrina Editorial Android Authority, bloque `Explore More jw-solutions` en footer, referencias a `ratecents`/`formatter`/`codelab.jw-solutions.com`, CSP hash estricto, 0 `innerHTML`, WCAG 2.2 AA) | `assets/`, `content/articles.json`, `content/config.json` | UX/SEO, `/privacidad/`, `/terminos/`, `/blog/` |
+| `index.html`, `styles.css`, `script.js` | Front sitio | Landing corporativa híbrida (Base Orion Innovation + Vitrina Editorial Android Authority + recorrido visual vivo al scroll `#inicio` → `#metodologia` con `PipelineScroll`, bloque único `#ecosistema` `Explore More jw-solutions`, desacople `/#calculadora` en `FxQuickAccess`, `overflow-x: clip`, CSP hash estricto `frame-src 'none'`, 0 `innerHTML`, WCAG 2.2 AA) | `assets/`, `content/articles.json`, `content/config.json` | UX/SEO, `/privacidad/`, `/terminos/`, `/blog/` |
 | `404.html`, `favicon.ico`, `site.webmanifest`, `sw.js` | Front sitio | Error, iconos, PWA, service worker | `index.html` | Caché/offline |
 
 ### 2.2 Contenido (blog y Code Formatter)

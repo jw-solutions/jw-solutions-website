@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Seguridad: CSP vía meta (GitHub Pages no permite cabeceras HTTP). Limitaciones en README_DEPLOY.md -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-z2fS2cLOR9t6d0Xez4SOVBdI1uewf3tkgIoxx1mUEXU=' https://*.googletagmanager.com; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://api.jw-solutions.com https://ve.dolarapi.com https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://*.streamlit.app; form-action 'self' https://api.jw-solutions.com https://formspree.io; base-uri 'self'; object-src 'none'; manifest-src 'self'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-z2fS2cLOR9t6d0Xez4SOVBdI1uewf3tkgIoxx1mUEXU=' https://*.googletagmanager.com; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://api.jw-solutions.com https://ve.dolarapi.com https://formspree.io https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src 'none'; form-action 'self' https://api.jw-solutions.com https://formspree.io; base-uri 'self'; object-src 'none'; manifest-src 'self'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>JW Solutions | Transforma tus datos en decisiones estratégicas</title>
     <meta name="description" content="JW Solutions: Automatización de procesos, análisis de datos, dashboards Power BI, SEO local y consultoría estratégica para empresas globales.">
@@ -203,8 +203,8 @@
                 <ul class="nav-list">
                     <li><a href="#diferencial" class="nav-link" data-lang="es">Nosotros</a><a href="#diferencial" class="nav-link" data-lang="en">About</a></li>
                     <li><a href="#servicios" class="nav-link" data-lang="es">Servicios</a><a href="#servicios" class="nav-link" data-lang="en">Services</a></li>
-                    <li><a href="#herramientas" class="nav-link" data-lang="es">Herramientas</a><a href="#herramientas" class="nav-link" data-lang="en">Tools</a></li>
-                    <li><a href="#portfolio" class="nav-link" data-lang="es">Portfolio</a><a href="#portfolio" class="nav-link" data-lang="en">Portfolio</a></li>
+                    <li><a href="#metodologia" class="nav-link" data-lang="es">Metodología</a><a href="#metodologia" class="nav-link" data-lang="en">Methodology</a></li>
+                    <li><a href="#ecosistema" class="nav-link" data-lang="es">Ecosistema</a><a href="#ecosistema" class="nav-link" data-lang="en">Ecosystem</a></li>
                     <li><a href="#featured-articles" class="nav-link" data-lang="es">Insights</a><a href="#featured-articles" class="nav-link" data-lang="en">Insights</a></li>
                     <li><a href="#faq" class="nav-link" data-lang="es">FAQ</a><a href="#faq" class="nav-link" data-lang="en">FAQ</a></li>
                     <li><a href="#contacto" class="nav-link nav-link--cta" data-lang="es">Contacto</a><a href="#contacto" class="nav-link nav-link--cta" data-lang="en">Contact</a></li>
@@ -226,10 +226,54 @@
     </header>
 
     <main id="main">
+        <!-- Recorrido vivo ligado al scroll (#inicio -> #metodologia) -->
+        <aside class="jw-pipeline-rail" id="jw-pipeline-rail" aria-label="Recorrido del dato a producción" data-pipeline-active="0">
+            <div class="jw-pipeline-track" aria-hidden="true">
+                <span class="jw-pipeline-fill"></span>
+            </div>
+            <ol class="jw-pipeline-steps">
+                <li>
+                    <a href="#inicio" class="jw-pipeline-node" data-pipeline-target="0" aria-current="step">
+                        <span class="jw-pipeline-dot" aria-hidden="true"></span>
+                        <span class="jw-pipeline-label" data-lang="es">00 · Dato</span>
+                        <span class="jw-pipeline-label" data-lang="en">00 · Data</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#impacto" class="jw-pipeline-node" data-pipeline-target="1">
+                        <span class="jw-pipeline-dot" aria-hidden="true"></span>
+                        <span class="jw-pipeline-label" data-lang="es">01 · Impacto</span>
+                        <span class="jw-pipeline-label" data-lang="en">01 · Impact</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#diferencial" class="jw-pipeline-node" data-pipeline-target="2">
+                        <span class="jw-pipeline-dot" aria-hidden="true"></span>
+                        <span class="jw-pipeline-label" data-lang="es">02 · Estrategia</span>
+                        <span class="jw-pipeline-label" data-lang="en">02 · Strategy</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#servicios" class="jw-pipeline-node" data-pipeline-target="3">
+                        <span class="jw-pipeline-dot" aria-hidden="true"></span>
+                        <span class="jw-pipeline-label" data-lang="es">03 · Soluciones</span>
+                        <span class="jw-pipeline-label" data-lang="en">03 · Solutions</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#metodologia" class="jw-pipeline-node" data-pipeline-target="4">
+                        <span class="jw-pipeline-dot" aria-hidden="true"></span>
+                        <span class="jw-pipeline-label" data-lang="es">04 · Producción</span>
+                        <span class="jw-pipeline-label" data-lang="en">04 · Production</span>
+                    </a>
+                </li>
+            </ol>
+        </aside>
+
         <!-- ============================================ -->
         <!-- HERO SECTION                                 -->
         <!-- ============================================ -->
-        <section class="hero" id="inicio" aria-label="Hero">
+        <section class="hero" id="inicio" data-pipeline-stage="0" aria-label="Hero">
             <div class="hero-particles" id="particles"></div>
             <div class="container hero-container">
                 <div class="hero-content">
@@ -271,13 +315,13 @@
                     <div class="hero-stats">
                         <div class="stat">
                             <span class="stat-number">3</span>
-                            <span class="stat-label" data-lang="es">Apps analíticas en vivo</span>
-                            <span class="stat-label" data-lang="en">Live analytics apps</span>
+                            <span class="stat-label" data-lang="es">Plataformas en vivo</span>
+                            <span class="stat-label" data-lang="en">Live platforms</span>
                         </div>
                         <div class="stat">
-                            <span class="stat-number">4</span>
-                            <span class="stat-label" data-lang="es">Pasos de metodología</span>
-                            <span class="stat-label" data-lang="en">Methodology steps</span>
+                            <span class="stat-number">24h</span>
+                            <span class="stat-label" data-lang="es">Respuesta en diagnóstico</span>
+                            <span class="stat-label" data-lang="en">Diagnosis response</span>
                         </div>
                         <div class="stat">
                             <span class="stat-number">ES·EN</span>
@@ -333,17 +377,17 @@
         <!-- ============================================ -->
         <!-- BANDA DE MADURACIÓN E IMPACTO (ORION)        -->
         <!-- ============================================ -->
-        <section class="section section--dark orion-kpi-band" id="impacto" aria-labelledby="impacto-title">
+        <section class="section section--dark orion-kpi-band" id="impacto" data-pipeline-stage="1" aria-labelledby="impacto-title">
             <div class="container">
                 <h2 id="impacto-title" class="sr-only" data-lang="es">Indicadores clave de JW Solutions</h2>
                 <h2 class="sr-only" data-lang="en">JW Solutions key metrics</h2>
                 <div class="orion-kpi-grid">
                     <div class="orion-kpi-item reveal-on-scroll stagger-1">
-                        <span class="orion-kpi-value">3+</span>
-                        <span class="orion-kpi-label" data-lang="es">Apps Analíticas en Vivo</span>
-                        <span class="orion-kpi-label" data-lang="en">Live Analytics Apps</span>
-                        <span class="orion-kpi-sub" data-lang="es">Interactivas en Python y Streamlit</span>
-                        <span class="orion-kpi-sub" data-lang="en">Interactive Python &amp; Streamlit demos</span>
+                        <span class="orion-kpi-value">3</span>
+                        <span class="orion-kpi-label" data-lang="es">Plataformas Propias en Vivo</span>
+                        <span class="orion-kpi-label" data-lang="en">Live Proprietary Platforms</span>
+                        <span class="orion-kpi-sub" data-lang="es">CodeLab Studio · Code Formatter · RateCents</span>
+                        <span class="orion-kpi-sub" data-lang="en">CodeLab Studio · Code Formatter · RateCents</span>
                     </div>
                     <div class="orion-kpi-item reveal-on-scroll stagger-2">
                         <span class="orion-kpi-value">10+</span>
@@ -373,7 +417,7 @@
         <!-- ============================================ -->
         <!-- DIFERENCIAL JW SECTION (ORION 01 / 02 / 03)  -->
         <!-- ============================================ -->
-        <section class="section section--light" id="diferencial" aria-labelledby="diferencial-title">
+        <section class="section section--light" id="diferencial" data-pipeline-stage="2" aria-labelledby="diferencial-title">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
                     <span class="section-tag section-tag--accent" data-lang="es">El Diferencial JW</span>
@@ -437,7 +481,7 @@
         <!-- ============================================ -->
         <!-- SERVICIOS SECTION (3x2 MODULAR)              -->
         <!-- ============================================ -->
-        <section class="section section--dark" id="servicios" aria-labelledby="servicios-title">
+        <section class="section section--dark" id="servicios" data-pipeline-stage="3" aria-labelledby="servicios-title">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
                     <span class="section-tag" data-lang="es">Nuestros Servicios</span>
@@ -533,7 +577,7 @@
         <!-- ============================================ -->
         <!-- METODOLOGÍA SECTION                           -->
         <!-- ============================================ -->
-        <section class="section section--light" id="metodologia" aria-labelledby="metodologia-title">
+        <section class="section section--light" id="metodologia" data-pipeline-stage="4" aria-labelledby="metodologia-title">
             <div class="container">
                 <div class="section-header reveal-on-scroll">
                     <span class="section-tag section-tag--accent" data-lang="es">Metodología</span>
@@ -544,8 +588,20 @@
                     <p class="section-desc" data-lang="en">A structured, repeatable process that reduces risk and delivers measurable value at every stage.</p>
                 </div>
 
+                <div class="jw-method-track" id="jw-method-track" aria-hidden="true">
+                    <div class="jw-method-track-line">
+                        <span class="jw-method-track-fill"></span>
+                    </div>
+                    <div class="jw-method-track-nodes">
+                        <span class="jw-method-node" data-method-node="1">01</span>
+                        <span class="jw-method-node" data-method-node="2">02</span>
+                        <span class="jw-method-node" data-method-node="3">03</span>
+                        <span class="jw-method-node" data-method-node="4">04</span>
+                    </div>
+                </div>
+
                 <ol class="method-grid" role="list">
-                    <li class="method-step reveal-on-scroll stagger-1">
+                    <li class="method-step reveal-on-scroll stagger-1" data-method-step="1">
                         <div class="method-head">
                             <span class="method-number" aria-hidden="true">01</span>
                             <div class="method-icon" aria-hidden="true"><i class="fas fa-compass-drafting"></i></div>
@@ -557,7 +613,7 @@
                         <p class="method-desc" data-lang="es">Evaluamos la calidad de datos, infraestructura actual y flujos operativos para diseñar un roadmap analítico a medida.</p>
                         <p class="method-desc" data-lang="en">We assess data quality, current infrastructure, and operational workflows to design a tailored analytical roadmap.</p>
                     </li>
-                    <li class="method-step reveal-on-scroll stagger-2">
+                    <li class="method-step reveal-on-scroll stagger-2" data-method-step="2">
                         <div class="method-head">
                             <span class="method-number" aria-hidden="true">02</span>
                             <div class="method-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
@@ -569,7 +625,7 @@
                         <p class="method-desc" data-lang="es">Normalizamos, limpiamos y estructuramos datos heterogéneos garantizando integridad y consistencia semántica.</p>
                         <p class="method-desc" data-lang="en">We normalize, clean, and structure heterogeneous data ensuring integrity and semantic consistency.</p>
                     </li>
-                    <li class="method-step reveal-on-scroll stagger-1">
+                    <li class="method-step reveal-on-scroll stagger-1" data-method-step="3">
                         <div class="method-head">
                             <span class="method-number" aria-hidden="true">03</span>
                             <div class="method-icon" aria-hidden="true"><i class="fas fa-gears"></i></div>
@@ -581,7 +637,7 @@
                         <p class="method-desc" data-lang="es">Construimos dashboards ejecutivos, simuladores financieros y flujos automatizados con Python y modelos de IA.</p>
                         <p class="method-desc" data-lang="en">We build executive dashboards, financial simulators, and automated workflows using Python and AI models.</p>
                     </li>
-                    <li class="method-step reveal-on-scroll stagger-2">
+                    <li class="method-step reveal-on-scroll stagger-2" data-method-step="4">
                         <div class="method-head">
                             <span class="method-number" aria-hidden="true">04</span>
                             <div class="method-icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></div>
@@ -594,223 +650,6 @@
                         <p class="method-desc" data-lang="en">We deploy production-ready solutions under strict security, accessibility, and continuous monitoring standards.</p>
                     </li>
                 </ol>
-            </div>
-        </section>
-
-        <!-- ============================================ -->
-        <!-- HERRAMIENTAS / RECURSOS SECTION              -->
-        <!-- ============================================ -->
-        <section class="section section--dark" id="herramientas" aria-labelledby="herramientas-title">
-            <div class="container">
-                <div class="section-header reveal-on-scroll">
-                    <span class="section-tag" data-lang="es">Herramientas & Recursos</span>
-                    <span class="section-tag" data-lang="en">Tools & Resources</span>
-                    <h2 id="herramientas-title" class="section-title" data-lang="es">Tecnología que usamos y recomendamos</h2>
-                    <h2 class="section-title" data-lang="en">Technology we use and recommend</h2>
-                    <p class="section-desc" data-lang="es">Herramientas probadas en campo que potencian nuestros proyectos. Algunos enlaces incluyen referidos que nos apoyan sin costo extra para ti.</p>
-                    <p class="section-desc" data-lang="en">Battle-tested tools that power our projects. Some links include referrals that support us at no extra cost to you.</p>
-                </div>
-
-                <div class="tools-grid">
-                    <article class="tool-card spotlight-card reveal-on-scroll stagger-1">
-                        <div class="tool-logo" aria-hidden="true"><i class="fas fa-coins"></i></div>
-                        <h3 class="tool-name">Binance</h3>
-                        <p class="tool-desc" data-lang="es">Construye tu reserva financiera. La plataforma líder para trading y ahorro en cripto con las comisiones más bajas del mercado.</p>
-                        <p class="tool-desc" data-lang="en">Build your financial reserve. The leading platform for crypto trading and savings with the lowest market fees.</p>
-                        <a href="https://www.binance.com/es/activity/referral/offers?ref=GRO_28502_GWP8K" target="_blank" rel="noopener noreferrer sponsored" class="tool-link">
-                            <span data-lang="es">Descubre más</span>
-                            <span data-lang="en">Learn more</span>
-                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                        </a>
-                        <span class="tool-badge" data-lang="es">Referido</span>
-                        <span class="tool-badge" data-lang="en">Referral</span>
-                    </article>
-                    <article class="tool-card spotlight-card reveal-on-scroll stagger-2">
-                        <div class="tool-logo" aria-hidden="true"><i class="fas fa-money-bill-transfer"></i></div>
-                        <h3 class="tool-name" data-lang="es">RateCents · Calculadora de Cambio</h3>
-                        <h3 class="tool-name" data-lang="en">RateCents · Currency Calculator</h3>
-                        <p class="tool-desc" data-lang="es">Monitor de cotización VES / USD / EUR para convertir, comparar tasas en vivo y compartir tarjetas actualizadas.</p>
-                        <p class="tool-desc" data-lang="en">VES / USD / EUR rate monitor to convert, compare live exchange rates, and share updated rate cards.</p>
-                        <div class="tool-actions">
-                            <a href="https://ratecents.jw-solutions.com" target="_blank" rel="noopener noreferrer" class="tool-link">
-                                <span data-lang="es">Abrir RateCents</span>
-                                <span data-lang="en">Open RateCents</span>
-                                <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                <span class="sr-only" data-lang="es">(se abre en una pestaña nueva)</span>
-                                <span class="sr-only" data-lang="en">(opens in a new tab)</span>
-                            </a>
-                            <button type="button" class="tool-link tool-link--btn tool-link--subtle" data-legal="tool-fx" aria-haspopup="dialog">
-                                <span data-lang="es">Vista rápida</span>
-                                <span data-lang="en">Quick view</span>
-                                <i class="fas fa-calculator" aria-hidden="true"></i>
-                            </button>
-                        </div>
-                        <span class="tool-badge" data-lang="es">En vivo · Gratuito</span>
-                        <span class="tool-badge" data-lang="en">Live · Free</span>
-                    </article>
-                    <article class="tool-card spotlight-card reveal-on-scroll stagger-3">
-                        <div class="tool-logo" aria-hidden="true"><i class="fas fa-code"></i></div>
-                        <h3 class="tool-name">Code Formatter &amp; Auto-Doc AI</h3>
-                        <p class="tool-desc" data-lang="es">Formateador determinista y documentador automático de código con IA en 10 lenguajes (Python, JS, SQL, DAX y más).</p>
-                        <p class="tool-desc" data-lang="en">Deterministic code formatter and AI auto-documenter across 10 languages (Python, JS, SQL, DAX, and more).</p>
-                        <a href="https://formatter.jw-solutions.com/?lang=es" target="_blank" rel="noopener noreferrer" class="tool-link" data-lang="es">
-                            <span>Abrir Code Formatter</span>
-                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                            <span class="sr-only">(se abre en una pestaña nueva)</span>
-                        </a>
-                        <a href="https://formatter.jw-solutions.com/?lang=en" target="_blank" rel="noopener noreferrer" class="tool-link" data-lang="en">
-                            <span>Open Code Formatter</span>
-                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                            <span class="sr-only">(opens in a new tab)</span>
-                        </a>
-                        <span class="tool-badge" data-lang="es">En vivo · Gratis + Pro</span>
-                        <span class="tool-badge" data-lang="en">Live · Free + Pro</span>
-                    </article>
-                    <article class="tool-card spotlight-card reveal-on-scroll stagger-4">
-                        <div class="tool-logo" aria-hidden="true"><i class="fas fa-graduation-cap"></i></div>
-                        <h3 class="tool-name" data-lang="es">CodeLab Studio · Academia</h3>
-                        <h3 class="tool-name" data-lang="en">CodeLab Studio · Academy</h3>
-                        <p class="tool-desc" data-lang="es">Academia interactiva de código limpio con rutas profesionales, retos prácticos en el navegador y certificados verificables.</p>
-                        <p class="tool-desc" data-lang="en">Interactive clean-code academy with career paths, in-browser coding challenges, and verifiable certificates.</p>
-                        <a href="https://codelab.jw-solutions.com/?lang=es" target="_blank" rel="noopener noreferrer" class="tool-link" data-lang="es">
-                            <span>Entrar a CodeLab Studio</span>
-                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                            <span class="sr-only">(se abre en una pestaña nueva)</span>
-                        </a>
-                        <a href="https://codelab.jw-solutions.com/?lang=en" target="_blank" rel="noopener noreferrer" class="tool-link" data-lang="en">
-                            <span>Launch CodeLab Studio</span>
-                            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                            <span class="sr-only">(opens in a new tab)</span>
-                        </a>
-                        <span class="tool-badge" data-lang="es">En vivo · Gratis + Pro</span>
-                        <span class="tool-badge" data-lang="en">Live · Free + Pro</span>
-                    </article>
-                    <article class="tool-card spotlight-card reveal-on-scroll stagger-4">
-                        <div class="tool-logo" aria-hidden="true"><i class="fas fa-file-circle-check"></i></div>
-                        <h3 class="tool-name">JSON/CSV Data Validator</h3>
-                        <p class="tool-desc" data-lang="es">Validador y limpiador de datasets: detecta errores de esquema, duplicados y valores inconsistentes.</p>
-                        <p class="tool-desc" data-lang="en">Dataset validator and cleaner: detects schema errors, duplicates, and inconsistent values.</p>
-                        <button type="button" class="tool-link tool-link--btn" data-legal="tool-data" aria-haspopup="dialog">
-                            <span data-lang="es">Ver detalles</span>
-                            <span data-lang="en">View details</span>
-                            <i class="fas fa-circle-info" aria-hidden="true"></i>
-                        </button>
-                        <span class="tool-badge" data-lang="es">Beta privada</span>
-                        <span class="tool-badge" data-lang="en">Private Beta</span>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ============================================ -->
-        <!-- PORTFOLIO SECTION                            -->
-        <!-- ============================================ -->
-        <section class="section section--light" id="portfolio" aria-labelledby="portfolio-title">
-            <div class="container">
-                <div class="section-header reveal-on-scroll">
-                    <span class="section-tag" data-lang="es">Portafolio de IA y Automatización</span>
-                    <span class="section-tag" data-lang="en">AI & Automation Portfolio</span>
-                    <h2 id="portfolio-title" class="section-title" data-lang="es">Proyectos que puedes probar hoy</h2>
-                    <h2 class="section-title" data-lang="en">Projects you can try today</h2>
-                    <p class="section-desc" data-lang="es">Aplicaciones analíticas en vivo, desarrolladas con Python y orquestación de IA. Interactúa con ellas directamente.</p>
-                    <p class="section-desc" data-lang="en">Live analytics applications built with Python and AI orchestration. Interact with them directly.</p>
-                </div>
-
-                <div class="portfolio-grid">
-                    <article class="portfolio-card spotlight-card reveal-on-scroll stagger-1">
-                        <div class="portfolio-image portfolio-image--icon">
-                            <div class="portfolio-visual" aria-hidden="true"><i class="fas fa-chart-pie"></i></div>
-                            <div class="portfolio-overlay">
-                                <span class="portfolio-tag">Streamlit + Plotly</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-content">
-                            <h3 class="portfolio-title" data-lang="es">Executive Insurance Intelligence Dashboard</h3>
-                            <h3 class="portfolio-title" data-lang="en">Executive Insurance Intelligence Dashboard</h3>
-                            <p class="portfolio-desc" data-lang="es">Cuadro de mando ejecutivo para carteras de pólizas y siniestros: prima emitida vs. cobrada, Loss Ratio, efectividad de cobranza y exportación a CSV.</p>
-                            <p class="portfolio-desc" data-lang="en">Executive dashboard for policy and claims portfolios: written vs. collected premium, Loss Ratio, collection effectiveness and CSV export.</p>
-                            <div class="portfolio-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">Streamlit</span>
-                                <span class="tag">Plotly</span>
-                            </div>
-                            <div class="portfolio-result">
-                                <i class="fas fa-arrow-trend-up" aria-hidden="true"></i>
-                                <span data-lang="es">Alertas de siniestralidad &gt; 65%</span>
-                                <span data-lang="en">Loss-ratio alerts &gt; 65%</span>
-                            </div>
-                            <a href="https://executive-insurance-intelligence-dashboard-na4efqwiqn7kqhtrkxw.streamlit.app/" target="_blank" rel="noopener noreferrer" class="portfolio-link">
-                                <span data-lang="es">Abrir app en vivo</span>
-                                <span data-lang="en">Open live app</span>
-                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                                <span class="sr-only" data-lang="es">(se abre en una pestaña nueva)</span>
-                                <span class="sr-only" data-lang="en">(opens in a new tab)</span>
-                            </a>
-                        </div>
-                    </article>
-                    <article class="portfolio-card spotlight-card reveal-on-scroll stagger-2">
-                        <div class="portfolio-image portfolio-image--icon">
-                            <div class="portfolio-visual" aria-hidden="true"><i class="fas fa-shield-halved"></i></div>
-                            <div class="portfolio-overlay">
-                                <span class="portfolio-tag">Streamlit + Pandas</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-content">
-                            <h3 class="portfolio-title" data-lang="es">Validador y Limpiador de Datasets Financieros</h3>
-                            <h3 class="portfolio-title" data-lang="en">Financial Dataset Validator &amp; Cleaner</h3>
-                            <p class="portfolio-desc" data-lang="es">Auditoría automática de calidad de datos: reglas de negocio aseguradoras, detección de atípicos (IQR), Score de Calidad y descarga CSV/Excel.</p>
-                            <p class="portfolio-desc" data-lang="en">Automated data-quality audit: insurance business rules, outlier detection (IQR), Quality Score and CSV/Excel download.</p>
-                            <div class="portfolio-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">Pandas</span>
-                                <span class="tag">NumPy</span>
-                            </div>
-                            <div class="portfolio-result">
-                                <i class="fas fa-arrow-trend-up" aria-hidden="true"></i>
-                                <span data-lang="es">Score de calidad por fila</span>
-                                <span data-lang="en">Row-level quality score</span>
-                            </div>
-                            <a href="https://validador-datos-financieros-rdha4bcp2p5uyks5yx3kdi.streamlit.app/" target="_blank" rel="noopener noreferrer" class="portfolio-link">
-                                <span data-lang="es">Abrir app en vivo</span>
-                                <span data-lang="en">Open live app</span>
-                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                                <span class="sr-only" data-lang="es">(se abre en una pestaña nueva)</span>
-                                <span class="sr-only" data-lang="en">(opens in a new tab)</span>
-                            </a>
-                        </div>
-                    </article>
-                    <article class="portfolio-card spotlight-card reveal-on-scroll stagger-3">
-                        <div class="portfolio-image portfolio-image--icon">
-                            <div class="portfolio-visual" aria-hidden="true"><i class="fas fa-calculator"></i></div>
-                            <div class="portfolio-overlay">
-                                <span class="portfolio-tag">Streamlit + NumPy</span>
-                            </div>
-                        </div>
-                        <div class="portfolio-content">
-                            <h3 class="portfolio-title" data-lang="es">Simulador Financiero y Calculador de Siniestralidad</h3>
-                            <h3 class="portfolio-title" data-lang="en">Financial Simulator &amp; Loss Calculator</h3>
-                            <p class="portfolio-desc" data-lang="es">Modela el impacto de deducibles, coaseguros y topes en Gastos Médicos, Auto y Patrimoniales, con análisis de sensibilidad por escenario.</p>
-                            <p class="portfolio-desc" data-lang="en">Models the impact of deductibles, coinsurance and caps on medical, auto and property lines, with scenario sensitivity analysis.</p>
-                            <div class="portfolio-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">Dataclasses</span>
-                                <span class="tag">Plotly</span>
-                            </div>
-                            <div class="portfolio-result">
-                                <i class="fas fa-arrow-trend-up" aria-hidden="true"></i>
-                                <span data-lang="es">Cálculo determinista en tiempo real</span>
-                                <span data-lang="en">Deterministic real-time calculation</span>
-                            </div>
-                            <a href="https://portafolio-dcl5w8jm7z3xkzdppklnab.streamlit.app/" target="_blank" rel="noopener noreferrer" class="portfolio-link">
-                                <span data-lang="es">Abrir app en vivo</span>
-                                <span data-lang="en">Open live app</span>
-                                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                                <span class="sr-only" data-lang="es">(se abre en una pestaña nueva)</span>
-                                <span class="sr-only" data-lang="en">(opens in a new tab)</span>
-                            </a>
-                        </div>
-                    </article>
-                </div>
             </div>
         </section>
 
@@ -1209,10 +1048,10 @@
                     <h3 data-lang="en">Quick links</h3>
                     <ul>
                         <li><a href="#servicios" data-lang="es">Servicios</a><a href="#servicios" data-lang="en">Services</a></li>
-                        <li><a href="#portfolio" data-lang="es">Portfolio</a><a href="#portfolio" data-lang="en">Portfolio</a></li>
+                        <li><a href="#metodologia" data-lang="es">Metodología</a><a href="#metodologia" data-lang="en">Methodology</a></li>
+                        <li><a href="#ecosistema" data-lang="es">Ecosistema</a><a href="#ecosistema" data-lang="en">Ecosystem</a></li>
                         <li><a href="#faq" data-lang="es">FAQ</a><a href="#faq" data-lang="en">FAQ</a></li>
                         <li><a href="#contacto" data-lang="es">Contacto</a><a href="#contacto" data-lang="en">Contact</a></li>
-                        <li><a href="#herramientas" data-lang="es">Herramientas</a><a href="#herramientas" data-lang="en">Tools</a></li>
                     </ul>
                 </div>
 
@@ -1240,7 +1079,7 @@
                 </div>
             </div>
 
-            <section class="footer-network" aria-labelledby="footer-network-title">
+            <section class="footer-network" id="ecosistema" aria-labelledby="footer-network-title">
                 <div class="footer-network-head">
                     <h2 id="footer-network-title" class="footer-network-title">Explore More <span>jw-solutions</span></h2>
                     <p class="footer-network-subtitle" data-lang="es">Ecosistema de plataformas y recursos técnicos gratuitos de JW Solutions.</p>
@@ -1436,66 +1275,6 @@
         </div>
     </div>
 
-    <div class="modal" id="modal-tool-code" hidden>
-        <div class="modal-dialog" id="dialog-tool-code" role="dialog" aria-modal="true" aria-labelledby="dialog-tool-code-title" tabindex="-1">
-            <button type="button" class="modal-x" data-modal-close aria-label="Cerrar"><i class="fas fa-xmark" aria-hidden="true"></i></button>
-            <div class="modal-content">
-                    <h2 class="modal-title" id="dialog-tool-code-title" data-lang="es">Code Formatter &amp; Auto-Doc AI</h2>
-                    <h2 class="modal-title" id="dialog-tool-code-title-en" data-lang="en">Code Formatter &amp; Auto-Doc AI</h2>
-                    <p class="modal-updated" data-lang="es">Estado: En producción · Edición Gratuita + Academia &amp; Planes Pro</p>
-                    <p class="modal-updated" data-lang="en">Status: Live in production · Free Edition + Academy &amp; Pro Plans</p>
-                    <p data-lang="es">Formatea y documenta código en 10 lenguajes (Python, JavaScript, TypeScript, SQL, DAX, Java, C#, PHP, JSON y YAML), con Modo Academia interactivo y boletín técnico semanal.</p>
-                    <p data-lang="en">Format and document code across 10 languages (Python, JavaScript, TypeScript, SQL, DAX, Java, C#, PHP, JSON, and YAML), featuring interactive Academy Mode and a weekly technical newsletter.</p>
-                    <h3 data-lang="es">Qué incluye hoy</h3>
-                    <h3 data-lang="en">What is included today</h3>
-                    <p data-lang="es">Formateador determinista en el navegador, diagnóstico sintáctico, comparador Antes/Después, Academia de Código Limpio con rutas profesionales, certificados verificables y pases Pro prepago.</p>
-                    <p data-lang="en">In-browser deterministic formatting, syntax diagnostics, Before/After diff view, Clean Code Academy with career paths, verifiable certificates, and prepaid Pro passes.</p>
-            </div>
-            <div class="modal-actions">
-                <a href="https://formatter.jw-solutions.com/?lang=es" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-lang="es">
-                    <span>Abrir Code Formatter</span>
-                </a>
-                <a href="https://formatter.jw-solutions.com/?lang=en" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-lang="en">
-                    <span>Open Code Formatter</span>
-                </a>
-                <a href="https://codelab.jw-solutions.com/?lang=es" target="_blank" rel="noopener noreferrer" class="btn btn--secondary" data-lang="es">
-                    <span>Practicar en CodeLab Studio</span>
-                </a>
-                <a href="https://codelab.jw-solutions.com/?lang=en" target="_blank" rel="noopener noreferrer" class="btn btn--secondary" data-lang="en">
-                    <span>Practice in CodeLab Studio</span>
-                </a>
-                <button type="button" class="btn btn--secondary" data-modal-close data-lang="es">Cerrar</button>
-                <button type="button" class="btn btn--secondary" data-modal-close data-lang="en">Close</button>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal" id="modal-tool-data" hidden>
-        <div class="modal-dialog" id="dialog-tool-data" role="dialog" aria-modal="true" aria-labelledby="dialog-tool-data-title" tabindex="-1">
-            <button type="button" class="modal-x" data-modal-close aria-label="Cerrar"><i class="fas fa-xmark" aria-hidden="true"></i></button>
-            <div class="modal-content">
-                    <h2 class="modal-title" id="dialog-tool-data-title" data-lang="es">JSON/CSV Data Validator</h2>
-                    <h2 class="modal-title" data-lang="en">JSON/CSV Data Validator</h2>
-                    <p class="modal-updated" data-lang="es">Estado: en desarrollo · Beta privada por invitación</p>
-                    <p class="modal-updated" data-lang="en">Status: in development · Private beta by invitation</p>
-                    <p data-lang="es">Validador y limpiador de datasets en JSON y CSV para detectar problemas antes de que lleguen a producción.</p>
-                    <p data-lang="en">Dataset validator and cleaner for JSON and CSV to catch issues before they reach production.</p>
-                    <h3 data-lang="es">Qué incluirá</h3>
-                    <h3 data-lang="en">What it will include</h3>
-                    <p data-lang="es">Validación de esquema, detección de duplicados y nulos, y reporte de limpieza. Solicita acceso a la Beta privada.</p>
-                    <p data-lang="en">Schema validation, duplicate and null detection, and a cleanup report. Request access to the private Beta.</p>
-            </div>
-            <div class="modal-actions">
-                <a href="#contacto" class="btn btn--primary" data-modal-close>
-                    <span data-lang="es">Solicitar acceso a la Beta</span>
-                    <span data-lang="en">Request Beta access</span>
-                </a>
-                <button type="button" class="btn btn--secondary" data-modal-close data-lang="es">Cerrar</button>
-                <button type="button" class="btn btn--secondary" data-modal-close data-lang="en">Close</button>
-            </div>
-        </div>
-    </div>
-
     <div class="modal" id="modal-privacy" hidden>
         <div class="modal-dialog" id="dialog-privacy" role="dialog" aria-modal="true" aria-labelledby="dialog-privacy-title" tabindex="-1">
             <button type="button" class="modal-x" data-modal-close aria-label="Cerrar"><i class="fas fa-xmark" aria-hidden="true"></i></button>
@@ -1544,10 +1323,10 @@
                     <h3 data-lang="en">Terms of use</h3>
                     <p data-lang="es">El sitio se ofrece con fines informativos y comerciales. Te comprometes a usarlo de forma lícita, sin intentar vulnerar su seguridad ni interferir con su funcionamiento.</p>
                     <p data-lang="en">This site is provided for informational and commercial purposes. You agree to use it lawfully and not to attempt to breach its security or interfere with its operation.</p>
-                    <h3 data-lang="es">Aplicaciones de demostración y enlaces externos</h3>
-                    <h3 data-lang="en">Demo applications and external links</h3>
-                    <p data-lang="es">Las aplicaciones enlazadas en el portafolio se ofrecen con fines de demostración, tal cual están, y no constituyen asesoría financiera, actuarial ni legal. No somos responsables del contenido de sitios de terceros.</p>
-                    <p data-lang="en">The applications linked in the portfolio are provided for demonstration purposes, as is, and do not constitute financial, actuarial, or legal advice. We are not responsible for the content of third-party sites.</p>
+                    <h3 data-lang="es">Plataformas del ecosistema y enlaces externos</h3>
+                    <h3 data-lang="en">Ecosystem platforms and external links</h3>
+                    <p data-lang="es">Las plataformas y herramientas enlazadas en nuestro ecosistema se ofrecen tal cual están y no constituyen asesoría financiera, actuarial ni legal. No somos responsables del contenido de sitios de terceros.</p>
+                    <p data-lang="en">The platforms and tools linked in our ecosystem are provided as is and do not constitute financial, actuarial, or legal advice. We are not responsible for the content of third-party sites.</p>
                     <h3 data-lang="es">Modificaciones y contacto</h3>
                     <h3 data-lang="en">Changes and contact</h3>
                     <p data-lang="es">Podemos actualizar estos términos; el uso continuado del sitio implica su aceptación. Consultas: <a href="mailto:contact@jw-solutions.com">contact@jw-solutions.com</a>.</p>
