@@ -953,16 +953,50 @@
 
     const t = (es, en) => (LangSwitcher.getCurrent() === 'es' ? es : en);
 
+    function readCookie() {
+      try {
+        const parts = document.cookie ? document.cookie.split(';') : [];
+        for (let i = 0; i < parts.length; i++) {
+          const item = parts[i].trim();
+          if (item.indexOf(KEY + '=') === 0) {
+            const v = decodeURIComponent(item.slice(KEY.length + 1));
+            if (v === 'granted' || v === 'denied') return v;
+          }
+        }
+      } catch (e) { /* cookies no disponibles */ }
+      return null;
+    }
+
+    function writeCookie(value) {
+      try {
+        const host = location.hostname || '';
+        const isJwDomain = host === 'jw-solutions.com' || host.endsWith('.jw-solutions.com');
+        let attrs = '; Max-Age=31536000; Path=/; SameSite=Lax';
+        if (isJwDomain) attrs += '; Domain=.jw-solutions.com; Secure';
+        else if (location.protocol === 'https:') attrs += '; Secure';
+        document.cookie = KEY + '=' + encodeURIComponent(value) + attrs;
+      } catch (e) { /* sin persistencia en cookie */ }
+    }
+
     function read() {
+      const fromCookie = readCookie();
+      if (fromCookie) {
+        try { localStorage.setItem(KEY, fromCookie); } catch (e) {}
+        return fromCookie;
+      }
       try {
         const v = localStorage.getItem(KEY);
-        if (v === 'granted' || v === 'denied') return v;
+        if (v === 'granted' || v === 'denied') {
+          writeCookie(v);
+          return v;
+        }
       } catch (e) { /* almacenamiento bloqueado */ }
       return memory;
     }
 
     function write(value) {
       memory = value;
+      writeCookie(value);
       try { localStorage.setItem(KEY, value); } catch (e) { /* sin persistencia */ }
     }
 
