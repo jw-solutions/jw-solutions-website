@@ -236,12 +236,27 @@
   })();
 
   /* ─────────────────────────────────────────────────────────────────────────────
-     4. PARTICLES CANVAS (HERO BACKGROUND)
+     4. PARTICLES CANVAS (HERO NETWORK — PAUSA INTELIGENTE 60 FPS + HACES ANCLA)
      ───────────────────────────────────────────────────────────────────────────── */
   const Particles = (() => {
-    let canvas, ctx, particles = [];
-    let animationId;
+    let canvas, ctx, container;
+    let particles = [];
+    let animationId = 0;
     let isVisible = true;
+    let isTabHidden = false;
+    let width = 0;
+    let height = 0;
+    let beamStartTime = 0;
+    let beamsActive = false;
+    const BEAM_DURATION_MS = 1350;
+
+    function getNodeCount() {
+      return window.innerWidth < 768 ? 20 : 45;
+    }
+
+    function getConnectionDist() {
+      return window.innerWidth < 768 ? 95 : 135;
+    }
 
     class Particle {
       constructor(w, h) {
@@ -249,8 +264,8 @@
         this.y = Math.random() * h;
         this.vx = (Math.random() - 0.5) * CONFIG.particles.speed;
         this.vy = (Math.random() - 0.5) * CONFIG.particles.speed;
-        this.radius = Math.random() * 2 + 1;
-        this.opacity = Math.random() * 0.5 + 0.2;
+        this.radius = Math.random() * 2 + 1.1;
+        this.opacity = Math.random() * 0.45 + 0.25;
       }
 
       update(w, h) {
@@ -261,16 +276,16 @@
         if (this.y < 0 || this.y > h) this.vy *= -1;
       }
 
-      draw(ctx) {
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = CONFIG.particles.color.replace('0.4', this.opacity.toFixed(2));
-        ctx.fill();
+      draw(context) {
+        context.beginPath();
+        context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        context.fillStyle = `rgba(251, 178, 0, ${this.opacity.toFixed(2)})`;
+        context.fill();
       }
     }
 
     function drawLines() {
-      const { connectionDistance } = CONFIG.particles;
+      const connectionDistance = getConnectionDist();
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
@@ -278,93 +293,156 @@
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < connectionDistance) {
-            const opacity = (1 - dist / connectionDistance) * 0.2;
+            const opacity = (1 - dist / connectionDistance) * 0.22;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(251, 178, 0, ${opacity})`;
-            ctx.lineWidth = 0.5;
+            ctx.strokeStyle = `rgba(251, 178, 0, ${opacity.toFixed(3)})`;
+            ctx.lineWidth = 0.6;
             ctx.stroke();
           }
         }
       }
     }
 
-    function animate() {
-      if (!isVisible) {
-        animationId = requestAnimationFrame(animate);
+    function drawAnchorBeams(now) {
+      if (!beamsActive || width === 0 || height === 0) return;
+      const elapsed = now - beamStartTime;
+      if (elapsed >= BEAM_DURATION_MS) {
+        beamsActive = false;
+        return;
+      }
+      const p = elapsed / BEAM_DURATION_MS;
+      const alpha = p < 0.7 ? Math.min(1, p * 2.2) : Math.max(0, (1 - p) / 0.3);
+      const targets = [
+        { sx: width * 0.08, sy: height * 0.24, tx: width * 0.32, ty: height * 0.44 },
+        { sx: width * 0.14, sy: height * 0.76, tx: width * 0.34, ty: height * 0.5 },
+        { sx: width * 0.52, sy: height * 0.18, tx: width * 0.72, ty: height * 0.48 }
+      ];
+      targets.forEach((b) => {
+        const cx = b.sx + (b.tx - b.sx) * Math.min(1, p * 1.35);
+        const cy = b.sy + (b.ty - b.sy) * Math.min(1, p * 1.35);
+        const grad = ctx.createLinearGradient(b.sx, b.sy, cx, cy);
+        grad.addColorStop(0, 'rgba(251, 178, 0, 0)');
+        grad.addColorStop(0.7, `rgba(251, 178, 0, ${(alpha * 0.32).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(255, 224, 130, ${(alpha * 0.85).toFixed(3)})`);
+        ctx.beginPath();
+        ctx.moveTo(b.sx, b.sy);
+        ctx.lineTo(cx, cy);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(251, 178, 0, ${(alpha * 0.9).toFixed(3)})`;
+        ctx.fill();
+      });
+    }
+
+    function stopLoop() {
+      if (animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = 0;
+      }
+    }
+
+    function animate(now) {
+      if (!isVisible || isTabHidden) {
+        animationId = 0;
         return;
       }
 
-      const w = canvas.width;
-      const h = canvas.height;
+      ctx.clearRect(0, 0, width, height);
 
-      ctx.clearRect(0, 0, w, h);
-
-      particles.forEach(p => {
-        p.update(w, h);
-        p.draw(ctx);
-      });
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update(width, height);
+        particles[i].draw(ctx);
+      }
 
       drawLines();
+      drawAnchorBeams(now || performance.now());
       animationId = requestAnimationFrame(animate);
     }
 
+    function startLoop() {
+      if (!canvas || !ctx || animationId || !isVisible || isTabHidden) return;
+      animationId = requestAnimationFrame(animate);
+    }
+
+    function seedParticles() {
+      const targetCount = getNodeCount();
+      particles = [];
+      for (let i = 0; i < targetCount; i++) {
+        particles.push(new Particle(width, height));
+      }
+    }
+
     function resize() {
-      const container = canvas.parentElement;
-      if (!container) return;
+      if (!container || !canvas || !ctx) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = container.offsetWidth * dpr;
-      canvas.height = container.offsetHeight * dpr;
-      canvas.style.width = container.offsetWidth + 'px';
-      canvas.style.height = container.offsetHeight + 'px';
-      ctx.scale(dpr, dpr);
+      width = container.offsetWidth || window.innerWidth;
+      height = container.offsetHeight || window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function triggerBeams() {
+      if (!canvas || !ctx) return;
+      beamStartTime = performance.now();
+      beamsActive = true;
+      startLoop();
     }
 
     function init() {
-      const container = $('#particles');
+      container = $('#particles');
       if (!container) return;
 
-      // Check for reduced motion preference
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return;
       }
 
-      canvas = document.createElement('canvas');
-      canvas.style.position = 'absolute';
-      canvas.style.top = '0';
-      canvas.style.left = '0';
-      canvas.style.width = '100%';
-      canvas.style.height = '100%';
-      container.appendChild(canvas);
+      // Garantiza un único canvas dentro de #particles
+      canvas = container.querySelector('canvas');
+      if (!canvas) {
+        canvas = document.createElement('canvas');
+        canvas.setAttribute('aria-hidden', 'true');
+        container.appendChild(canvas);
+      }
       ctx = canvas.getContext('2d');
+      if (!ctx) return;
 
       resize();
-
-      const w = container.offsetWidth;
-      const h = container.offsetHeight;
-      for (let i = 0; i < CONFIG.particles.count; i++) {
-        particles.push(new Particle(w, h));
-      }
-
-      animate();
+      seedParticles();
+      isTabHidden = Boolean(document.hidden);
+      startLoop();
 
       on(window, 'resize', throttle(() => {
         resize();
-        particles = [];
-        for (let i = 0; i < CONFIG.particles.count; i++) {
-          particles.push(new Particle(container.offsetWidth, container.offsetHeight));
-        }
+        seedParticles();
       }, 250));
 
-      // Pause when not visible
-      const observer = new IntersectionObserver((entries) => {
-        isVisible = entries[0].isIntersecting;
-      }, { threshold: 0 });
-      observer.observe(container);
+      // Pausa inteligente al cambiar de pestaña
+      on(document, 'visibilitychange', () => {
+        isTabHidden = Boolean(document.hidden);
+        if (isTabHidden) stopLoop();
+        else startLoop();
+      });
+
+      // Pausa inteligente cuando #inicio sale del viewport
+      const heroSection = $('#inicio') || container;
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          isVisible = Boolean(entries[0] && entries[0].isIntersecting);
+          if (isVisible) startLoop();
+          else stopLoop();
+        }, { threshold: 0 });
+        observer.observe(heroSection);
+      }
     }
 
-    return { init };
+    return { init, triggerBeams, isRunning: () => animationId !== 0 };
   })();
 
   /* ─────────────────────────────────────────────────────────────────────────────
@@ -458,115 +536,647 @@
   })();
 
   /* ─────────────────────────────────────────────────────────────────────────────
-     7d. RECORRIDO VIVO AL SCROLL (#inicio -> #metodologia)
+     7d. SCENE ORCHESTRATOR — JW DATA FLOW EXPERIENCE v2 (#inicio -> #metodologia)
      ───────────────────────────────────────────────────────────────────────────── */
-  const PipelineScroll = (() => {
-    function clamp01(v) {
-      return v < 0 ? 0 : (v > 1 ? 1 : v);
+  const SceneOrchestrator = (() => {
+    const CARD_STEP_MS = 240;
+    const TYPEWRITER_CHAR_MS = 15;
+    const COUNTER_DURATION_MS = 1050;
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function createTimerBag() {
+      const timeouts = new Set();
+      const rafs = new Set();
+      return {
+        later(fn, ms) {
+          const id = window.setTimeout(() => {
+            timeouts.delete(id);
+            fn();
+          }, ms);
+          timeouts.add(id);
+          return id;
+        },
+        raf(fn) {
+          const id = requestAnimationFrame((ts) => {
+            rafs.delete(id);
+            fn(ts);
+          });
+          rafs.add(id);
+          return id;
+        },
+        clear() {
+          timeouts.forEach((id) => window.clearTimeout(id));
+          timeouts.clear();
+          rafs.forEach((id) => cancelAnimationFrame(id));
+          rafs.clear();
+        }
+      };
+    }
+
+    function animateCounter(el, target, opts, timers) {
+      const { duration = COUNTER_DURATION_MS, prefix = '', suffix = '', decimals = 0, suffixAtEnd = false } = opts;
+      const start = performance.now();
+
+      function tick(now) {
+        const p = Math.min(1, (now - start) / duration);
+        const val = target * easeOutCubic(p);
+        const formatted = decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
+        if (p < 1) {
+          el.textContent = suffixAtEnd ? `${prefix}${formatted}` : `${prefix}${formatted}${suffix}`;
+          timers.raf(tick);
+        } else {
+          const finalText = decimals > 0 ? target.toFixed(decimals) : String(target);
+          el.textContent = `${prefix}${finalText}${suffix}`;
+        }
+      }
+      timers.raf(tick);
     }
 
     function init() {
       const rail = $('#jw-pipeline-rail');
-      const stages = $$('[data-pipeline-stage]');
-      if (!rail || stages.length === 0) return;
+      const heroSec = $('#inicio');
+      const impactoSec = $('#impacto');
+      const difSec = $('#diferencial');
+      const servSec = $('#servicios');
+      const metSec = $('#metodologia');
+      const stages = [heroSec, impactoSec, difSec, servSec, metSec].filter(Boolean);
+      if (stages.length === 0) return;
 
-      const nodes = $$('.jw-pipeline-node', rail);
-      const methodSection = $('#metodologia');
+      const railNodes = rail ? $$('.jw-pipeline-node', rail) : [];
       const methodTrack = $('#jw-method-track');
       const methodNodes = methodTrack ? $$('.jw-method-node', methodTrack) : [];
-      const methodSteps = methodSection ? $$('.method-step[data-method-step]', methodSection) : [];
+      const methodSteps = metSec ? $$('.method-step[data-method-step]', metSec) : [];
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      function setActiveStage(stageIndex) {
-        rail.setAttribute('data-pipeline-active', String(stageIndex));
-        nodes.forEach((node) => {
+      let highestStageReached = 1;
+      let methodologyDone = false;
+
+      function updateRail(activeStage) {
+        if (!rail) return;
+        const clamped = Math.max(1, Math.min(5, activeStage));
+        if (clamped > highestStageReached) highestStageReached = clamped;
+        rail.setAttribute('data-pipeline-active', String(clamped));
+        rail.setAttribute('data-pipeline-done', methodologyDone ? 'true' : 'false');
+
+        railNodes.forEach((node) => {
           const idx = Number(node.getAttribute('data-pipeline-target'));
-          const isCurrent = idx === stageIndex;
-          node.classList.toggle('is-active', isCurrent);
-          node.classList.toggle('is-passed', idx < stageIndex);
-          if (isCurrent) node.setAttribute('aria-current', 'step');
+          let state = 'pending';
+          if (methodologyDone) {
+            state = 'completed';
+          } else if (idx === clamped) {
+            state = 'active';
+          } else if (idx < clamped || idx <= highestStageReached) {
+            state = 'completed';
+          }
+          node.setAttribute('data-stage-state', state);
+          if (state === 'active') node.setAttribute('aria-current', 'step');
           else node.removeAttribute('aria-current');
         });
       }
 
-      function setMethodProgress(progress) {
+      function setMethodTrackState(activeStep, allDone) {
         if (!methodTrack) return;
-        methodTrack.style.setProperty('--method-progress', progress.toFixed(4));
-        const activeStep = progress <= 0.05 ? 0 : Math.min(4, Math.ceil(progress * 4));
+        const progressStep = allDone ? 4 : Math.max(0, Math.min(4, activeStep));
+        methodTrack.setAttribute('data-method-progress-step', String(progressStep));
         methodNodes.forEach((node) => {
           const n = Number(node.getAttribute('data-method-node'));
-          node.classList.toggle('is-passed', n < activeStep);
-          node.classList.toggle('is-active', n === activeStep);
-        });
-        methodSteps.forEach((step) => {
-          const n = Number(step.getAttribute('data-method-step'));
-          step.classList.toggle('is-pipeline-lit', activeStep > 0 && n <= activeStep);
+          let state = 'pending';
+          if (allDone || n < activeStep) state = 'completed';
+          else if (n === activeStep) state = 'active';
+          node.setAttribute('data-node-state', state);
         });
       }
 
-      if (reduced) {
-        rail.style.setProperty('--pipeline-progress', '1');
-        setActiveStage(stages.length - 1);
-        setMethodProgress(1);
+      function clearAllTypewriterOverlays() {
+        if (!metSec) return;
+        $$('.jw-typewriter-overlay', metSec).forEach((ov) => ov.remove());
+        $$('.method-desc.is-typing-base', metSec).forEach((p) => p.classList.remove('is-typing-base'));
+      }
+
+      // Modo reducido o sin IntersectionObserver: todo estático y completo
+      if (reduced || !('IntersectionObserver' in window)) {
+        methodologyDone = true;
+        stages.forEach((sec) => sec.setAttribute('data-kinetic-state', 'done'));
+        updateRail(5);
+        setMethodTrackState(4, true);
+        methodSteps.forEach((step) => step.setAttribute('data-step-state', 'completed'));
+        if (heroSec) {
+          $$('.jw-kinetic-el', heroSec).forEach((el) => el.classList.add('is-visible'));
+          $$('.chart-bar', heroSec).forEach((bar) => bar.classList.add('is-grown'));
+          $$('.jw-flow-connector', heroSec).forEach((c) => c.classList.add('is-lit'));
+        }
+        if (impactoSec) {
+          $$('.orion-kpi-item', impactoSec).forEach((el) => el.classList.add('is-revealed'));
+          $$('.jw-flow-connector', impactoSec).forEach((c) => c.classList.add('is-lit'));
+        }
+        if (difSec) {
+          $$('.jw-kinetic-header, .orion-pillar-card, .jw-kinetic-quote', difSec).forEach((el) => el.classList.add('is-revealed'));
+          $$('.jw-circuit-link', difSec).forEach((c) => c.classList.add('is-traced'));
+        }
+        if (servSec) {
+          $$('.jw-kinetic-header, .service-card', servSec).forEach((el) => el.classList.add('is-revealed'));
+          const mesh = $('.jw-services-mesh', servSec);
+          if (mesh) mesh.classList.add('is-linked');
+        }
+        if (metSec) {
+          $$('.jw-kinetic-header', metSec).forEach((el) => el.classList.add('is-revealed'));
+        }
         return;
       }
 
-      const firstStage = stages[0];
-      const lastStage = stages[stages.length - 1];
-      let rafId = 0;
+      // Armado de cinética (solo cuando JS corre y movimiento está habilitado)
+      document.documentElement.classList.add('jw-kinetic-armed');
 
-      function syncProgress() {
-        rafId = 0;
-        const vh = window.innerHeight || 800;
-        const startTop = firstStage.offsetTop;
-        const endBottom = lastStage.offsetTop + lastStage.offsetHeight;
-        const span = Math.max(1, endBottom - startTop - vh * 0.45);
-        const progress = clamp01((window.scrollY - startTop) / span);
-        rail.style.setProperty('--pipeline-progress', progress.toFixed(4));
+      const scenes = new Map();
 
-        const pastPipeline = window.scrollY > endBottom - vh * 0.25;
-        rail.classList.toggle('is-dimmed', pastPipeline);
+      function completePreviousScenes(beforeIndex) {
+        scenes.forEach((scene, idx) => {
+          if (idx < beforeIndex && scene.state !== 'done') {
+            scene.completeImmediately();
+          }
+        });
+      }
 
-        if (methodSection && methodTrack) {
-          const rect = methodSection.getBoundingClientRect();
-          const mSpan = Math.max(1, rect.height * 0.65);
-          const mProgress = clamp01((vh * 0.72 - rect.top) / mSpan);
-          setMethodProgress(mProgress);
+      /* ── ESCENA 1: HERO (#inicio) ── */
+      if (heroSec) {
+        const timers = createTimerBag();
+        const accents = $$('.hero-title--accent', heroSec);
+        const subtitles = $$('[data-kinetic-role="hero-subtitle"]', heroSec);
+        const mockup = $('[data-kinetic-role="hero-mockup"]', heroSec);
+        const bars = $$('[data-kinetic-bar]', heroSec);
+        const revKpi = $('[data-mockup-kpi="revenue"]', heroSec);
+        const effKpi = $('[data-mockup-kpi="efficiency"]', heroSec);
+        const cta = $('[data-kinetic-role="hero-cta"]', heroSec);
+        const stats = $('[data-kinetic-role="hero-stats"]', heroSec);
+        const outConn = $('.jw-flow-connector--hero-out', heroSec);
+
+        const heroScene = {
+          state: 'idle',
+          el: heroSec,
+          completeImmediately() {
+            if (heroScene.state === 'done') return;
+            timers.clear();
+            heroScene.state = 'done';
+            heroSec.setAttribute('data-kinetic-state', 'done');
+            accents.forEach((a) => a.classList.add('is-energized'));
+            subtitles.forEach((s) => s.classList.add('is-visible'));
+            if (mockup) {
+              mockup.classList.add('is-visible');
+              mockup.classList.remove('is-sweeping');
+            }
+            bars.forEach((b) => b.classList.add('is-grown'));
+            if (revKpi) revKpi.textContent = '+$124K';
+            if (effKpi) effKpi.textContent = '94.2%';
+            if (cta) cta.classList.add('is-visible');
+            if (stats) stats.classList.add('is-visible');
+            if (outConn) outConn.classList.add('is-lit');
+          },
+          start() {
+            if (heroScene.state !== 'idle') return;
+            heroScene.state = 'running';
+            heroSec.setAttribute('data-kinetic-state', 'running');
+            Particles.triggerBeams();
+
+            timers.later(() => {
+              accents.forEach((a) => a.classList.add('is-energized'));
+            }, 90);
+
+            timers.later(() => {
+              subtitles.forEach((s) => s.classList.add('is-visible'));
+            }, 190);
+
+            timers.later(() => {
+              if (mockup) {
+                mockup.classList.add('is-visible', 'is-sweeping');
+              }
+            }, 300);
+
+            bars.forEach((bar, i) => {
+              timers.later(() => {
+                bar.classList.add('is-grown');
+              }, 440 + i * 90);
+            });
+
+            timers.later(() => {
+              if (revKpi) animateCounter(revKpi, 124, { duration: 820, prefix: '+$', suffix: 'K', decimals: 0 }, timers);
+              if (effKpi) animateCounter(effKpi, 94.2, { duration: 820, suffix: '%', decimals: 1 }, timers);
+            }, 720);
+
+            timers.later(() => {
+              if (cta) cta.classList.add('is-visible');
+            }, 520);
+
+            timers.later(() => {
+              if (stats) stats.classList.add('is-visible');
+            }, 700);
+
+            timers.later(() => {
+              if (outConn) outConn.classList.add('is-lit');
+            }, 1050);
+
+            timers.later(() => {
+              heroScene.completeImmediately();
+            }, 1600);
+          }
+        };
+
+        // Respuesta inmediata si el usuario interactúa con un CTA antes de que termine
+        if (cta) {
+          on(cta, 'pointerdown', () => heroScene.completeImmediately(), { passive: true });
+          on(cta, 'focusin', () => heroScene.completeImmediately());
         }
+
+        scenes.set(1, heroScene);
       }
 
-      function scheduleSync() {
-        if (rafId) return;
-        rafId = requestAnimationFrame(syncProgress);
-      }
+      /* ── ESCENA 2: IMPACTO (#impacto) ── */
+      if (impactoSec) {
+        const timers = createTimerBag();
+        const topConn = $('.jw-flow-connector--top', impactoSec);
+        const botConn = $('.jw-flow-connector--bottom', impactoSec);
+        const items = $$('.orion-kpi-item.jw-kinetic-item', impactoSec);
 
-      if ('IntersectionObserver' in window) {
-        const visibleStages = new Map();
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            const idx = Number(entry.target.getAttribute('data-pipeline-stage'));
-            if (entry.isIntersecting) visibleStages.set(idx, entry.intersectionRatio);
-            else visibleStages.delete(idx);
-          });
-          if (visibleStages.size > 0) {
-            let bestIdx = 0;
-            let bestRatio = -1;
-            visibleStages.forEach((ratio, idx) => {
-              if (ratio > bestRatio) {
-                bestRatio = ratio;
-                bestIdx = idx;
+        const impactoScene = {
+          state: 'idle',
+          el: impactoSec,
+          completeImmediately() {
+            if (impactoScene.state === 'done') return;
+            timers.clear();
+            impactoScene.state = 'done';
+            impactoSec.setAttribute('data-kinetic-state', 'done');
+            if (topConn) topConn.classList.add('is-lit');
+            items.forEach((item) => {
+              item.classList.add('is-revealed');
+              item.classList.remove('is-pulsing');
+              const valEl = $('.orion-kpi-value', item);
+              if (valEl) {
+                const target = valEl.getAttribute('data-counter-target') || '';
+                const suffix = valEl.getAttribute('data-counter-suffix') || '';
+                valEl.textContent = `${target}${suffix}`;
               }
             });
-            setActiveStage(bestIdx);
-          }
-        }, { rootMargin: '-25% 0px -45% 0px', threshold: [0, 0.2, 0.5, 0.8] });
+            if (botConn) botConn.classList.add('is-lit');
+          },
+          start() {
+            if (impactoScene.state !== 'idle') return;
+            completePreviousScenes(2);
+            impactoScene.state = 'running';
+            impactoSec.setAttribute('data-kinetic-state', 'running');
+            if (topConn) topConn.classList.add('is-lit');
 
-        stages.forEach((sec) => observer.observe(sec));
+            items.forEach((item, idx) => {
+              timers.later(() => {
+                item.classList.add('is-revealed', 'is-pulsing');
+                const valEl = $('.orion-kpi-value', item);
+                if (valEl) {
+                  const target = Number(valEl.getAttribute('data-counter-target')) || 0;
+                  const suffix = valEl.getAttribute('data-counter-suffix') || '';
+                  animateCounter(valEl, target, {
+                    duration: COUNTER_DURATION_MS,
+                    suffix,
+                    suffixAtEnd: suffix === '+'
+                  }, timers);
+                }
+                timers.later(() => item.classList.remove('is-pulsing'), 520);
+              }, 110 + idx * CARD_STEP_MS);
+            });
+
+            const bottomDelay = 110 + items.length * CARD_STEP_MS + 240;
+            timers.later(() => {
+              if (botConn) botConn.classList.add('is-lit');
+            }, bottomDelay);
+
+            timers.later(() => {
+              impactoScene.completeImmediately();
+            }, bottomDelay + COUNTER_DURATION_MS);
+          }
+        };
+
+        scenes.set(2, impactoScene);
       }
 
-      on(window, 'scroll', scheduleSync, { passive: true });
-      on(window, 'resize', throttle(scheduleSync, 200), { passive: true });
-      syncProgress();
+      /* ── ESCENA 3: DIFERENCIAL (#diferencial) ── */
+      if (difSec) {
+        const timers = createTimerBag();
+        const header = $('.jw-kinetic-header', difSec);
+        const pillars = $$('[data-kinetic-pillar]', difSec);
+        const circuits = $$('[data-kinetic-circuit]', difSec);
+        const quote = $('.jw-kinetic-quote', difSec);
+
+        const difScene = {
+          state: 'idle',
+          el: difSec,
+          completeImmediately() {
+            if (difScene.state === 'done') return;
+            timers.clear();
+            difScene.state = 'done';
+            difSec.setAttribute('data-kinetic-state', 'done');
+            if (header) header.classList.add('is-revealed');
+            pillars.forEach((p) => p.classList.add('is-revealed', 'is-elevated'));
+            circuits.forEach((c) => c.classList.add('is-traced'));
+            if (quote) quote.classList.add('is-revealed');
+          },
+          start() {
+            if (difScene.state !== 'idle') return;
+            completePreviousScenes(3);
+            difScene.state = 'running';
+            difSec.setAttribute('data-kinetic-state', 'running');
+            if (header) header.classList.add('is-revealed');
+
+            timers.later(() => {
+              if (pillars[0]) pillars[0].classList.add('is-revealed');
+            }, 180);
+
+            timers.later(() => {
+              if (circuits[0]) circuits[0].classList.add('is-traced');
+            }, 420);
+
+            timers.later(() => {
+              if (pillars[1]) pillars[1].classList.add('is-revealed');
+            }, 640);
+
+            timers.later(() => {
+              if (circuits[1]) circuits[1].classList.add('is-traced');
+            }, 880);
+
+            timers.later(() => {
+              if (pillars[2]) pillars[2].classList.add('is-revealed');
+            }, 1100);
+
+            timers.later(() => {
+              pillars.forEach((p) => p.classList.add('is-elevated'));
+            }, 1340);
+
+            timers.later(() => {
+              if (quote) quote.classList.add('is-revealed');
+              difScene.state = 'done';
+              difSec.setAttribute('data-kinetic-state', 'done');
+            }, 1520);
+          }
+        };
+
+        scenes.set(3, difScene);
+      }
+
+      /* ── ESCENA 4: SERVICIOS (#servicios) ── */
+      if (servSec) {
+        const timers = createTimerBag();
+        const header = $('.jw-kinetic-header', servSec);
+        const cards = $$('[data-kinetic-service]', servSec);
+        const mesh = $('.jw-services-mesh', servSec);
+
+        const servScene = {
+          state: 'idle',
+          el: servSec,
+          completeImmediately() {
+            if (servScene.state === 'done') return;
+            timers.clear();
+            servScene.state = 'done';
+            servSec.setAttribute('data-kinetic-state', 'done');
+            if (header) header.classList.add('is-revealed');
+            cards.forEach((card) => card.classList.add('is-revealed'));
+            if (mesh) mesh.classList.add('is-linked');
+          },
+          start() {
+            if (servScene.state !== 'idle') return;
+            completePreviousScenes(4);
+            servScene.state = 'running';
+            servSec.setAttribute('data-kinetic-state', 'running');
+            if (header) header.classList.add('is-revealed');
+
+            cards.forEach((card, idx) => {
+              timers.later(() => {
+                card.classList.add('is-revealed');
+              }, 160 + idx * CARD_STEP_MS);
+            });
+
+            const linkDelay = 160 + cards.length * CARD_STEP_MS + 120;
+            timers.later(() => {
+              if (mesh) mesh.classList.add('is-linked');
+              servScene.state = 'done';
+              servSec.setAttribute('data-kinetic-state', 'done');
+            }, linkDelay);
+          }
+        };
+
+        scenes.set(4, servScene);
+      }
+
+      /* ── ESCENA 5: METODOLOGÍA (#metodologia — Track Sticky + Typewriter CLS = 0) ── */
+      if (metSec) {
+        const timers = createTimerBag();
+        const header = $('.jw-kinetic-header', metSec);
+        let currentStepIdx = -1;
+
+        function runTypewriter(stepEl, onDone) {
+          const lang = LangSwitcher.getCurrent();
+          const wrap = $('.method-desc-wrap', stepEl);
+          const baseP = wrap ? wrap.querySelector(`.method-desc[data-lang="${lang}"]`) : null;
+          if (!wrap || !baseP) {
+            onDone();
+            return;
+          }
+
+          const fullText = (baseP.textContent || '').trim();
+          if (!fullText) {
+            onDone();
+            return;
+          }
+
+          clearAllTypewriterOverlays();
+          baseP.classList.add('is-typing-base');
+
+          const overlay = document.createElement('p');
+          overlay.className = 'jw-typewriter-overlay';
+          overlay.setAttribute('aria-hidden', 'true');
+
+          const textSpan = document.createElement('span');
+          const cursor = document.createElement('span');
+          cursor.className = 'jw-typewriter-cursor';
+          cursor.setAttribute('aria-hidden', 'true');
+
+          overlay.append(textSpan, cursor);
+          wrap.appendChild(overlay);
+
+          let charIndex = 0;
+          function nextChar() {
+            charIndex += 1;
+            textSpan.textContent = fullText.slice(0, charIndex);
+            if (charIndex < fullText.length) {
+              timers.later(nextChar, TYPEWRITER_CHAR_MS);
+            } else {
+              timers.later(() => {
+                overlay.remove();
+                baseP.classList.remove('is-typing-base');
+                onDone();
+              }, 160);
+            }
+          }
+          timers.later(nextChar, TYPEWRITER_CHAR_MS);
+        }
+
+        function runStep(index) {
+          if (index >= methodSteps.length) {
+            metScene.completeImmediately();
+            return;
+          }
+          currentStepIdx = index;
+          const stepNum = index + 1;
+          setMethodTrackState(stepNum, false);
+
+          methodSteps.forEach((step, i) => {
+            if (i < index) step.setAttribute('data-step-state', 'completed');
+            else if (i === index) step.setAttribute('data-step-state', 'active');
+            else step.setAttribute('data-step-state', 'idle');
+          });
+
+          runTypewriter(methodSteps[index], () => {
+            methodSteps[index].setAttribute('data-step-state', 'completed');
+            timers.later(() => runStep(index + 1), 180);
+          });
+        }
+
+        const metScene = {
+          state: 'idle',
+          el: metSec,
+          completeImmediately() {
+            if (metScene.state === 'done') return;
+            timers.clear();
+            clearAllTypewriterOverlays();
+            metScene.state = 'done';
+            methodologyDone = true;
+            metSec.setAttribute('data-kinetic-state', 'done');
+            if (header) header.classList.add('is-revealed');
+            setMethodTrackState(4, true);
+            methodSteps.forEach((step) => step.setAttribute('data-step-state', 'completed'));
+            updateRail(5);
+          },
+          handleLangChange() {
+            if (metScene.state === 'running') {
+              // Cancela el typewriter en curso sin dejar textos rotos ni mezclados
+              timers.clear();
+              clearAllTypewriterOverlays();
+              if (currentStepIdx >= 0 && methodSteps[currentStepIdx]) {
+                methodSteps[currentStepIdx].setAttribute('data-step-state', 'completed');
+                timers.later(() => runStep(currentStepIdx + 1), 160);
+              } else {
+                metScene.completeImmediately();
+              }
+            } else {
+              clearAllTypewriterOverlays();
+            }
+          },
+          start() {
+            if (metScene.state !== 'idle') return;
+            completePreviousScenes(5);
+            metScene.state = 'running';
+            metSec.setAttribute('data-kinetic-state', 'running');
+            if (header) header.classList.add('is-revealed');
+            setMethodTrackState(0, false);
+            timers.later(() => runStep(0), 200);
+          }
+        };
+
+        scenes.set(5, metScene);
+      }
+
+      /* ── OBSERVADOR DE DISPARO ÚNICO (25-30% VISIBILIDAD) PARA ESCENAS 2-5 ── */
+      const triggerObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const idx = Number(entry.target.getAttribute('data-pipeline-stage'));
+          const scene = scenes.get(idx);
+          if (scene && scene.state === 'idle') {
+            scene.start();
+          }
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.26 });
+
+      [impactoSec, difSec, servSec, metSec].filter(Boolean).forEach((sec) => {
+        triggerObserver.observe(sec);
+      });
+
+      /* ── SINCRONIZACIÓN DEL RIEL TRANSVERSAL 01-05 ── */
+      const visibleStages = new Map();
+      const railObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const idx = Number(entry.target.getAttribute('data-pipeline-stage'));
+          if (entry.isIntersecting) visibleStages.set(idx, entry.intersectionRatio);
+          else visibleStages.delete(idx);
+        });
+        if (visibleStages.size > 0) {
+          let bestIdx = 1;
+          let bestRatio = -1;
+          visibleStages.forEach((ratio, idx) => {
+            if (ratio > bestRatio) {
+              bestRatio = ratio;
+              bestIdx = idx;
+            }
+          });
+          updateRail(bestIdx);
+        }
+      }, { rootMargin: '-20% 0px -40% 0px', threshold: [0, 0.2, 0.5, 0.8] });
+
+      stages.forEach((sec) => railObserver.observe(sec));
+
+      /* ── CIERRE RÁPIDO ANTI-IMPACIENCIA Y ATENUACIÓN POST-METODOLOGÍA ── */
+      const lastStage = stages[stages.length - 1];
+      const checkScrollFastFinish = throttle(() => {
+        const vh = window.innerHeight || 800;
+        const scrollY = window.scrollY;
+
+        scenes.forEach((scene) => {
+          if (scene.state === 'done') return;
+          const rect = scene.el.getBoundingClientRect();
+          // Si el usuario ya pasó la sección al hacer scroll rápido, completar al instante
+          if (rect.bottom < vh * 0.25) {
+            scene.completeImmediately();
+          }
+        });
+
+        if (rail && lastStage) {
+          const pastPipeline = scrollY > (lastStage.offsetTop + lastStage.offsetHeight - vh * 0.25);
+          rail.classList.toggle('is-dimmed', pastPipeline);
+          if (pastPipeline && !methodologyDone) {
+            const met = scenes.get(5);
+            if (met) met.completeImmediately();
+          }
+        }
+      }, 120);
+
+      on(window, 'scroll', checkScrollFastFinish, { passive: true });
+
+      // Navegación desde el riel lateral: completa escenas anteriores al destino
+      railNodes.forEach((node) => {
+        on(node, 'click', () => {
+          const targetIdx = Number(node.getAttribute('data-pipeline-target')) || 1;
+          completePreviousScenes(targetIdx);
+        });
+      });
+
+      // Cambio de idioma en vivo (ES <-> EN)
+      on(window, 'jw:langchange', () => {
+        const met = scenes.get(5);
+        if (met && met.handleLangChange) {
+          met.handleLangChange();
+        }
+      });
+
+      // Inicio inmediato de Escena 1 (Hero) con LCP = 0ms
+      updateRail(1);
+      const hero = scenes.get(1);
+      if (hero) {
+        if (window.scrollY > (heroSec.offsetHeight * 0.6)) {
+          hero.completeImmediately();
+        } else {
+          hero.start();
+        }
+      }
+      checkScrollFastFinish();
     }
 
     return { init };
@@ -1974,7 +2584,7 @@
     hideDecorativeIcons();
     const modules = [
       LangSwitcher, MobileMenu, HeaderScroll, Particles,
-      FAQAccordion, ScrollMotion, Spotlight, PipelineScroll, BackToTop, Forms, SmoothScroll, LazyImages,
+      FAQAccordion, ScrollMotion, Spotlight, SceneOrchestrator, BackToTop, Forms, SmoothScroll, LazyImages,
       CurrentYear, Analytics, Consent, LegalModals, FxCalculator, FxQuickAccess, MobileCTABar, PWA, Featured
     ];
 
