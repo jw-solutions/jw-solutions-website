@@ -1,6 +1,21 @@
 {
   "articles": [
     {
+      "slug": "procesamiento-facturas-pdf-n8n-ia",
+      "date": "2026-12-01",
+      "tag": "Automatización",
+      "status": "published",
+      "featured": true,
+      "es": {
+        "title": "Procesamiento de facturas no estructuradas con n8n e IA: Guía práctica para PYMEs",
+        "excerpt": "Descubre cómo construir un flujo automatizado con n8n y agentes de IA para procesar documentos no estructurados y sincronizarlos con tu ERP sin errores."
+      },
+      "en": {
+        "title": "Automating Unstructured PDF Invoices with n8n and AI: Practical SME Guide",
+        "excerpt": "Discover how to build an automated workflow using n8n and AI agents to process unstructured documents and sync them with your ERP accurately."
+      }
+    },
+    {
       "slug": "auditoria-datos-pymes-limpieza-sin-big-data",
       "date": "2026-11-28",
       "tag": "Calidad de Datos",

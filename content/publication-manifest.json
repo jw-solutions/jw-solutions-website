@@ -60,6 +60,17 @@
         "attempts": 1,
         "last_attempt": "2026-11-28T15:08:17.531Z"
       }
+    },
+    {
+      "slug": "procesamiento-facturas-pdf-n8n-ia",
+      "status": "COMPILED",
+      "published_at": "2026-12-01T14:00:00Z",
+      "url": "https://jw-solutions.com/blog/procesamiento-facturas-pdf-n8n-ia/",
+      "notification": {
+        "event_id": "jw-blog-20261201-procesamiento-facturas-pdf-n8n-ia",
+        "status": "PENDING",
+        "attempts": 0
+      }
     }
   ]
 }
