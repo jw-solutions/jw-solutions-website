@@ -68,8 +68,9 @@
       "url": "https://jw-solutions.com/blog/procesamiento-facturas-pdf-n8n-ia/",
       "notification": {
         "event_id": "jw-blog-20261201-procesamiento-facturas-pdf-n8n-ia",
-        "status": "PENDING",
-        "attempts": 0
+        "status": "NOTIFIED",
+        "attempts": 1,
+        "last_attempt": "2026-12-01T04:20:50.295Z"
       }
     }
   ]
