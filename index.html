@@ -226,61 +226,12 @@
     </header>
 
     <main id="main">
-        <!-- Recorrido vivo ligado al scroll (#inicio -> #metodologia) -->
-        <aside class="jw-pipeline-rail" id="jw-pipeline-rail" aria-label="Recorrido del dato a producción" data-pipeline-active="1" data-pipeline-done="false">
-            <div class="jw-pipeline-track" aria-hidden="true">
-                <span class="jw-pipeline-fill"></span>
-            </div>
-            <ol class="jw-pipeline-steps">
-                <li>
-                    <a href="#inicio" class="jw-pipeline-node" data-pipeline-target="1" data-stage-state="active" aria-current="step">
-                        <span class="jw-pipeline-dot" aria-hidden="true"></span>
-                        <span class="jw-pipeline-num" aria-hidden="true">01</span>
-                        <span class="jw-pipeline-label" data-lang="es">01 · Inicio</span>
-                        <span class="jw-pipeline-label" data-lang="en">01 · Home</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#impacto" class="jw-pipeline-node" data-pipeline-target="2" data-stage-state="pending">
-                        <span class="jw-pipeline-dot" aria-hidden="true"></span>
-                        <span class="jw-pipeline-num" aria-hidden="true">02</span>
-                        <span class="jw-pipeline-label" data-lang="es">02 · Impacto</span>
-                        <span class="jw-pipeline-label" data-lang="en">02 · Impact</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#diferencial" class="jw-pipeline-node" data-pipeline-target="3" data-stage-state="pending">
-                        <span class="jw-pipeline-dot" aria-hidden="true"></span>
-                        <span class="jw-pipeline-num" aria-hidden="true">03</span>
-                        <span class="jw-pipeline-label" data-lang="es">03 · Diferencial</span>
-                        <span class="jw-pipeline-label" data-lang="en">03 · Difference</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#servicios" class="jw-pipeline-node" data-pipeline-target="4" data-stage-state="pending">
-                        <span class="jw-pipeline-dot" aria-hidden="true"></span>
-                        <span class="jw-pipeline-num" aria-hidden="true">04</span>
-                        <span class="jw-pipeline-label" data-lang="es">04 · Servicios</span>
-                        <span class="jw-pipeline-label" data-lang="en">04 · Services</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#metodologia" class="jw-pipeline-node" data-pipeline-target="5" data-stage-state="pending">
-                        <span class="jw-pipeline-dot" aria-hidden="true"></span>
-                        <span class="jw-pipeline-num" aria-hidden="true">05</span>
-                        <span class="jw-pipeline-label" data-lang="es">05 · Metodología</span>
-                        <span class="jw-pipeline-label" data-lang="en">05 · Methodology</span>
-                    </a>
-                </li>
-            </ol>
-        </aside>
-
         <!-- ============================================ -->
         <!-- HERO SECTION (ESCENA 1)                      -->
         <!-- ============================================ -->
         <section class="hero jw-kinetic-scene" id="inicio" data-pipeline-stage="1" data-kinetic-scene="hero" data-kinetic-state="idle" aria-label="Hero">
             <div class="hero-sticky-stage">
-                <div class="hero-particles" id="particles" aria-hidden="true"></div>
+                <canvas class="hero-particles" id="particles" aria-hidden="true"></canvas>
                 <div class="container hero-container">
                     <div class="hero-content">
                         <div class="hero-badge" data-lang="es">🚀 Consultoría Data-Driven</div>
@@ -293,12 +244,15 @@
                             <span class="hero-title--accent" data-lang="en">strategic decisions</span>
                         </h1>
 
-                        <p class="hero-subtitle jw-kinetic-el" data-kinetic-role="hero-subtitle" data-lang="es">
-                            Automatización · Análisis · Dashboards · SEO Local
-                        </p>
-                        <p class="hero-subtitle jw-kinetic-el" data-kinetic-role="hero-subtitle" data-lang="en">
-                            Automation · Analytics · Dashboards · Local SEO
-                        </p>
+                        <div class="hero-value-wrap" data-kinetic-role="hero-value-wrap">
+                            <p class="hero-subtitle jw-kinetic-el" data-kinetic-role="hero-subtitle" data-lang="es">
+                                Automatización · Análisis · Dashboards · SEO Local
+                            </p>
+                            <p class="hero-subtitle jw-kinetic-el" data-kinetic-role="hero-subtitle" data-lang="en">
+                                Automation · Analytics · Dashboards · Local SEO
+                            </p>
+                            <span class="sweep-cursor" aria-hidden="true"></span>
+                        </div>
 
                         <div class="hero-cta jw-kinetic-el" data-kinetic-role="hero-cta">
                             <a href="#contacto" class="btn btn--primary" data-lang="es">
@@ -339,11 +293,16 @@
 
                     <div class="hero-visual">
                         <div class="dashboard-mockup jw-kinetic-el" data-kinetic-role="hero-mockup">
+                            <div class="dash-scanline" aria-hidden="true"></div>
                             <div class="mockup-header">
                                 <div class="mockup-dot red"></div>
                                 <div class="mockup-dot yellow"></div>
                                 <div class="mockup-dot green"></div>
                                 <span class="mockup-title">JW Analytics Dashboard</span>
+                                <span class="mockup-live-pill">
+                                    <span class="mockup-live-dot" aria-hidden="true"></span>
+                                    <span>LIVE</span>
+                                </span>
                             </div>
                             <div class="mockup-body">
                                 <div class="mockup-chart">
@@ -355,12 +314,12 @@
                                     <div class="chart-bar active bar-h-95" data-kinetic-bar="5"></div>
                                 </div>
                                 <div class="mockup-kpis">
-                                    <div class="kpi-card">
+                                    <div class="kpi-card" data-kinetic-dash-kpi="0">
                                         <span class="kpi-label">Revenue</span>
                                         <span class="kpi-value" data-mockup-kpi="revenue" data-kpi-target="124">+$124K</span>
                                         <span class="kpi-trend up"><i class="fas fa-arrow-up"></i> 23%</span>
                                     </div>
-                                    <div class="kpi-card">
+                                    <div class="kpi-card" data-kinetic-dash-kpi="1">
                                         <span class="kpi-label">Efficiency</span>
                                         <span class="kpi-value" data-mockup-kpi="efficiency" data-kpi-target="94.2">94.2%</span>
                                         <span class="kpi-trend up"><i class="fas fa-arrow-up"></i> 12%</span>
@@ -378,66 +337,77 @@
                         </div>
                     </a>
                 </div>
-                <div class="jw-flow-connector jw-flow-connector--hero-out" aria-hidden="true">
-                    <span class="jw-flow-connector-line"></span>
-                    <span class="jw-flow-connector-pulse"></span>
-                </div>
             </div>
         </section>
+
+        <!-- Conducto 1 -> 2 -->
+        <div class="jw-conduit" id="conduit-1-2" aria-hidden="true">
+            <div class="jw-conduit-rail">
+                <div class="jw-conduit-beam"></div>
+                <div class="jw-conduit-pulse"></div>
+            </div>
+        </div>
 
         <!-- ============================================ -->
         <!-- BANDA DE MADURACIÓN E IMPACTO (ESCENA 2)     -->
         <!-- ============================================ -->
         <section class="section section--dark orion-kpi-band jw-kinetic-scene" id="impacto" data-pipeline-stage="2" data-kinetic-scene="impacto" data-kinetic-state="idle" aria-labelledby="impacto-title">
-            <div class="jw-flow-connector jw-flow-connector--top" aria-hidden="true">
-                <span class="jw-flow-connector-line"></span>
-                <span class="jw-flow-connector-pulse"></span>
-            </div>
-            <div class="container">
-                <h2 id="impacto-title" class="sr-only" data-lang="es">Indicadores clave de JW Solutions</h2>
-                <h2 class="sr-only" data-lang="en">JW Solutions key metrics</h2>
+            <div class="jw-sticky-stage">
+                <div class="container">
+                <div class="section-header jw-kinetic-header">
+                    <span class="section-tag" data-lang="es">02 · Impacto Real</span>
+                    <span class="section-tag" data-lang="en">02 · Real Impact</span>
+                    <h2 id="impacto-title" class="section-title" data-lang="es">Resultados respaldados por tecnología en vivo</h2>
+                    <h2 class="section-title" data-lang="en">Results backed by live technology</h2>
+                </div>
                 <div class="orion-kpi-grid">
                     <div class="orion-kpi-item jw-kinetic-item" data-kinetic-idx="0">
-                        <span class="orion-kpi-value" data-counter-target="3" data-counter-suffix="">3</span>
+                        <span class="orion-kpi-value"><span class="orion-kpi-num" data-counter-target="3">3</span></span>
                         <span class="orion-kpi-label" data-lang="es">Plataformas Propias en Vivo</span>
                         <span class="orion-kpi-label" data-lang="en">Live Proprietary Platforms</span>
                         <span class="orion-kpi-sub" data-lang="es">CodeLab Studio · Code Formatter · RateCents</span>
                         <span class="orion-kpi-sub" data-lang="en">CodeLab Studio · Code Formatter · RateCents</span>
                     </div>
                     <div class="orion-kpi-item jw-kinetic-item" data-kinetic-idx="1">
-                        <span class="orion-kpi-value" data-counter-target="10" data-counter-suffix="+">10+</span>
+                        <span class="orion-kpi-value"><span class="orion-kpi-num" data-counter-target="10" data-counter-has-plus="true">10</span><span class="impact-plus" aria-hidden="true">+</span></span>
                         <span class="orion-kpi-label" data-lang="es">Lenguajes con IA</span>
                         <span class="orion-kpi-label" data-lang="en">AI-Supported Languages</span>
                         <span class="orion-kpi-sub" data-lang="es">Formateo, diagnóstico y auto-doc</span>
                         <span class="orion-kpi-sub" data-lang="en">Formatting, diagnostics &amp; auto-docs</span>
                     </div>
                     <div class="orion-kpi-item jw-kinetic-item" data-kinetic-idx="2">
-                        <span class="orion-kpi-value" data-counter-target="7" data-counter-suffix="">7</span>
+                        <span class="orion-kpi-value"><span class="orion-kpi-num" data-counter-target="7">7</span></span>
                         <span class="orion-kpi-label" data-lang="es">Idiomas en Ecosistema Dev</span>
                         <span class="orion-kpi-label" data-lang="en">Dev Ecosystem Languages</span>
                         <span class="orion-kpi-sub" data-lang="es">ES · EN · PT-BR · PT-PT · FR · DE · IT</span>
                         <span class="orion-kpi-sub" data-lang="en">ES · EN · PT-BR · PT-PT · FR · DE · IT</span>
                     </div>
                     <div class="orion-kpi-item jw-kinetic-item" data-kinetic-idx="3">
-                        <span class="orion-kpi-value" data-counter-target="4" data-counter-suffix="">4</span>
+                        <span class="orion-kpi-value"><span class="orion-kpi-num" data-counter-target="4">4</span></span>
                         <span class="orion-kpi-label" data-lang="es">Fases de Metodología</span>
                         <span class="orion-kpi-label" data-lang="en">Methodology Phases</span>
                         <span class="orion-kpi-sub" data-lang="es">Del diagnóstico al despliegue seguro</span>
                         <span class="orion-kpi-sub" data-lang="en">From diagnosis to secure deployment</span>
                     </div>
                 </div>
-            </div>
-            <div class="jw-flow-connector jw-flow-connector--bottom" aria-hidden="true">
-                <span class="jw-flow-connector-line"></span>
-                <span class="jw-flow-connector-pulse"></span>
+                </div>
             </div>
         </section>
+
+        <!-- Conducto 2 -> 3 -->
+        <div class="jw-conduit jw-conduit--to-light" id="conduit-2-3" aria-hidden="true">
+            <div class="jw-conduit-rail">
+                <div class="jw-conduit-beam"></div>
+                <div class="jw-conduit-pulse"></div>
+            </div>
+        </div>
 
         <!-- ============================================ -->
         <!-- DIFERENCIAL JW SECTION (ESCENA 3)            -->
         <!-- ============================================ -->
         <section class="section section--light jw-kinetic-scene" id="diferencial" data-pipeline-stage="3" data-kinetic-scene="diferencial" data-kinetic-state="idle" aria-labelledby="diferencial-title">
-            <div class="container">
+            <div class="jw-sticky-stage">
+                <div class="container">
                 <div class="section-header jw-kinetic-header">
                     <span class="section-tag section-tag--accent" data-lang="es">El Diferencial JW</span>
                     <span class="section-tag section-tag--accent" data-lang="en">The JW Difference</span>
@@ -504,14 +474,24 @@
                         <p data-lang="en">"Technology without strategy is just noise. Strategy without data is just opinion. We unite both."</p>
                     </blockquote>
                 </div>
+                </div>
             </div>
         </section>
+
+        <!-- Conducto 3 -> 4 -->
+        <div class="jw-conduit jw-conduit--to-dark" id="conduit-3-4" aria-hidden="true">
+            <div class="jw-conduit-rail">
+                <div class="jw-conduit-beam"></div>
+                <div class="jw-conduit-pulse"></div>
+            </div>
+        </div>
 
         <!-- ============================================ -->
         <!-- SERVICIOS SECTION (ESCENA 4 — 3x2 MODULAR)   -->
         <!-- ============================================ -->
         <section class="section section--dark jw-kinetic-scene" id="servicios" data-pipeline-stage="4" data-kinetic-scene="servicios" data-kinetic-state="idle" aria-labelledby="servicios-title">
-            <div class="container">
+            <div class="jw-sticky-stage">
+                <div class="container">
                 <div class="section-header jw-kinetic-header">
                     <span class="section-tag" data-lang="es">Nuestros Servicios</span>
                     <span class="section-tag" data-lang="en">Our Services</span>
@@ -600,14 +580,24 @@
                         <a href="#contacto" class="service-link" data-lang="en">Learn more <i class="fas fa-arrow-right"></i></a>
                     </article>
                 </div>
+                </div>
             </div>
         </section>
+
+        <!-- Conducto 4 -> 5 -->
+        <div class="jw-conduit jw-conduit--to-light" id="conduit-4-5" aria-hidden="true">
+            <div class="jw-conduit-rail">
+                <div class="jw-conduit-beam"></div>
+                <div class="jw-conduit-pulse"></div>
+            </div>
+        </div>
 
         <!-- ============================================ -->
         <!-- METODOLOGÍA SECTION (ESCENA 5)               -->
         <!-- ============================================ -->
         <section class="section section--light jw-kinetic-scene" id="metodologia" data-pipeline-stage="5" data-kinetic-scene="metodologia" data-kinetic-state="idle" aria-labelledby="metodologia-title">
-            <div class="container">
+            <div class="jw-sticky-stage">
+                <div class="container">
                 <div class="section-header jw-kinetic-header">
                     <span class="section-tag section-tag--accent" data-lang="es">Metodología</span>
                     <span class="section-tag section-tag--accent" data-lang="en">Methodology</span>
@@ -617,20 +607,36 @@
                     <p class="section-desc" data-lang="en">A structured, repeatable process that reduces risk and delivers measurable value at every stage.</p>
                 </div>
 
-                <div class="jw-method-track" id="jw-method-track" data-method-progress-step="0" aria-hidden="true">
-                    <div class="jw-method-track-line">
+                <div class="jw-method-track" id="jw-method-track" data-method-progress-step="0" aria-label="Progreso de metodología">
+                    <div class="jw-method-track-line" aria-hidden="true">
                         <span class="jw-method-track-fill"></span>
                     </div>
                     <div class="jw-method-track-nodes">
-                        <span class="jw-method-node" data-method-node="1" data-node-state="pending">01</span>
-                        <span class="jw-method-node" data-method-node="2" data-node-state="pending">02</span>
-                        <span class="jw-method-node" data-method-node="3" data-node-state="pending">03</span>
-                        <span class="jw-method-node" data-method-node="4" data-node-state="pending">04</span>
+                        <button type="button" class="jw-method-node" data-method-node="1" data-node-state="pending">
+                            <span class="jw-method-circle">01</span>
+                            <span class="jw-method-node-lbl" data-lang="es">Diagnóstico</span>
+                            <span class="jw-method-node-lbl" data-lang="en">Diagnosis</span>
+                        </button>
+                        <button type="button" class="jw-method-node" data-method-node="2" data-node-state="pending">
+                            <span class="jw-method-circle">02</span>
+                            <span class="jw-method-node-lbl" data-lang="es">Ingesta</span>
+                            <span class="jw-method-node-lbl" data-lang="en">Ingestion</span>
+                        </button>
+                        <button type="button" class="jw-method-node" data-method-node="3" data-node-state="pending">
+                            <span class="jw-method-circle">03</span>
+                            <span class="jw-method-node-lbl" data-lang="es">Automatización</span>
+                            <span class="jw-method-node-lbl" data-lang="en">Automation</span>
+                        </button>
+                        <button type="button" class="jw-method-node" data-method-node="4" data-node-state="pending">
+                            <span class="jw-method-circle">04</span>
+                            <span class="jw-method-node-lbl" data-lang="es">Producción</span>
+                            <span class="jw-method-node-lbl" data-lang="en">Production</span>
+                        </button>
                     </div>
                 </div>
 
                 <ol class="method-grid" role="list">
-                    <li class="method-step jw-kinetic-item" data-method-step="1" data-step-state="idle">
+                    <li class="method-step jw-kinetic-item" id="mcard-1" data-method-step="1" data-step-state="idle">
                         <div class="method-head">
                             <span class="method-number" aria-hidden="true">01</span>
                             <div class="method-icon" aria-hidden="true"><i class="fas fa-compass-drafting"></i></div>
@@ -640,11 +646,12 @@
                             <span data-lang="en">Diagnosis &amp; Architecture</span>
                         </h3>
                         <div class="method-desc-wrap">
-                            <p class="method-desc" data-lang="es">Evaluamos la calidad de datos, infraestructura actual y flujos operativos para diseñar un roadmap analítico a medida.</p>
-                            <p class="method-desc" data-lang="en">We assess data quality, current infrastructure, and operational workflows to design a tailored analytical roadmap.</p>
+                            <p class="method-desc method-desc-base" data-lang="es">Evaluamos la calidad de datos, infraestructura actual y flujos operativos para diseñar un roadmap analítico a medida.</p>
+                            <p class="method-desc method-desc-base" data-lang="en">We assess data quality, current infrastructure, and operational workflows to design a tailored analytical roadmap.</p>
+                            <span class="method-desc-typed" aria-hidden="true"></span>
                         </div>
                     </li>
-                    <li class="method-step jw-kinetic-item" data-method-step="2" data-step-state="idle">
+                    <li class="method-step jw-kinetic-item" id="mcard-2" data-method-step="2" data-step-state="idle">
                         <div class="method-head">
                             <span class="method-number" aria-hidden="true">02</span>
                             <div class="method-icon" aria-hidden="true"><i class="fas fa-database"></i></div>
@@ -654,11 +661,12 @@
                             <span data-lang="en">Ingestion &amp; Modeling</span>
                         </h3>
                         <div class="method-desc-wrap">
-                            <p class="method-desc" data-lang="es">Normalizamos, limpiamos y estructuramos datos heterogéneos garantizando integridad y consistencia semántica.</p>
-                            <p class="method-desc" data-lang="en">We normalize, clean, and structure heterogeneous data ensuring integrity and semantic consistency.</p>
+                            <p class="method-desc method-desc-base" data-lang="es">Normalizamos, limpiamos y estructuramos datos heterogéneos garantizando integridad y consistencia semántica.</p>
+                            <p class="method-desc method-desc-base" data-lang="en">We normalize, clean, and structure heterogeneous data ensuring integrity and semantic consistency.</p>
+                            <span class="method-desc-typed" aria-hidden="true"></span>
                         </div>
                     </li>
-                    <li class="method-step jw-kinetic-item" data-method-step="3" data-step-state="idle">
+                    <li class="method-step jw-kinetic-item" id="mcard-3" data-method-step="3" data-step-state="idle">
                         <div class="method-head">
                             <span class="method-number" aria-hidden="true">03</span>
                             <div class="method-icon" aria-hidden="true"><i class="fas fa-gears"></i></div>
@@ -668,11 +676,12 @@
                             <span data-lang="en">Development &amp; Automation</span>
                         </h3>
                         <div class="method-desc-wrap">
-                            <p class="method-desc" data-lang="es">Construimos dashboards ejecutivos, simuladores financieros y flujos automatizados con Python y modelos de IA.</p>
-                            <p class="method-desc" data-lang="en">We build executive dashboards, financial simulators, and automated workflows using Python and AI models.</p>
+                            <p class="method-desc method-desc-base" data-lang="es">Construimos dashboards ejecutivos, simuladores financieros y flujos automatizados con Python y modelos de IA.</p>
+                            <p class="method-desc method-desc-base" data-lang="en">We build executive dashboards, financial simulators, and automated workflows using Python and AI models.</p>
+                            <span class="method-desc-typed" aria-hidden="true"></span>
                         </div>
                     </li>
-                    <li class="method-step jw-kinetic-item" data-method-step="4" data-step-state="idle">
+                    <li class="method-step jw-kinetic-item" id="mcard-4" data-method-step="4" data-step-state="idle">
                         <div class="method-head">
                             <span class="method-number" aria-hidden="true">04</span>
                             <div class="method-icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></div>
@@ -682,11 +691,20 @@
                             <span data-lang="en">Governance &amp; Deployment</span>
                         </h3>
                         <div class="method-desc-wrap">
-                            <p class="method-desc" data-lang="es">Implementamos soluciones en producción bajo estándares de seguridad, accesibilidad y monitoreo continuo.</p>
-                            <p class="method-desc" data-lang="en">We deploy production-ready solutions under strict security, accessibility, and continuous monitoring standards.</p>
+                            <p class="method-desc method-desc-base" data-lang="es">Implementamos soluciones en producción bajo estándares de seguridad, accesibilidad y monitoreo continuo.</p>
+                            <p class="method-desc method-desc-base" data-lang="en">We deploy production-ready solutions under strict security, accessibility, and continuous monitoring standards.</p>
+                            <span class="method-desc-typed" aria-hidden="true"></span>
                         </div>
                     </li>
                 </ol>
+
+                <div class="prod-ready-wrap">
+                    <div class="prod-ready-badge" id="prod-ready-badge">
+                        <span class="prod-ready-dot" aria-hidden="true"></span>
+                        <span>PRODUCTION READY · <span class="prod-ready-accent">100%</span></span>
+                    </div>
+                </div>
+                </div>
             </div>
         </section>
 
@@ -1118,7 +1136,7 @@
 
             <section class="footer-network" id="ecosistema" aria-labelledby="footer-network-title">
                 <div class="footer-network-head">
-                    <h2 id="footer-network-title" class="footer-network-title">Explore More <span>jw-solutions</span></h2>
+                    <h2 id="footer-network-title" class="footer-network-title"><span class="footer-network-plus" aria-hidden="true">+</span><span class="sr-only">+ </span><span class="footer-network-brand">jw-solutions</span></h2>
                     <p class="footer-network-subtitle" data-lang="es">Ecosistema de plataformas y recursos técnicos gratuitos de JW Solutions.</p>
                     <p class="footer-network-subtitle" data-lang="en">JW Solutions ecosystem of platforms and free technical resources.</p>
                 </div>

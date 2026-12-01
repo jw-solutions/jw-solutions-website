@@ -119,7 +119,7 @@
         'cookie-banner': ['Consentimiento de cookies', 'Cookie consent'],
         'mobile-cta-bar': ['Acciones rápidas', 'Quick actions'],
         'editorial-filters': ['Filtrar artículos por categoría', 'Filter articles by category'],
-        'jw-pipeline-rail': ['Recorrido del dato a producción', 'Data to production journey']
+        'jw-method-track': ['Progreso de metodología', 'Methodology progress']
       };
       Object.keys(labels).forEach(id => {
         const el = document.getElementById(id);
@@ -236,108 +236,190 @@
   })();
 
   /* ─────────────────────────────────────────────────────────────────────────────
-     4. PARTICLES CANVAS (HERO NETWORK — PAUSA INTELIGENTE 60 FPS + HACES ANCLA)
+     4. PARTICLES CANVAS (SIMULACIÓN CINÉTICA v2 — 45 DESKTOP / 20 MÓVIL + PAUSA)
      ───────────────────────────────────────────────────────────────────────────── */
   const Particles = (() => {
-    let canvas, ctx, container;
-    let particles = [];
+    let canvas, ctx, hostEl;
+    let ambientNodes = [];
+    let activeBeams = [];
     let animationId = 0;
     let isVisible = true;
     let isTabHidden = false;
+    let isReduced = false;
     let width = 0;
     let height = 0;
-    let beamStartTime = 0;
-    let beamsActive = false;
-    const BEAM_DURATION_MS = 1350;
+
+    const anchors = [
+      { bx: 0.10, by: 0.22, rx: 12, ry: 10, sp: 0.0014, ph: 0.3, x: 0, y: 0, glow: 0.4, ripple: 0 },
+      { bx: 0.28, by: 0.44, rx: 12, ry: 12, sp: 0.0012, ph: 1.6, x: 0, y: 0, glow: 0.35, ripple: 0 },
+      { bx: 0.68, by: 0.44, rx: 14, ry: 12, sp: 0.0011, ph: 3.0, x: 0, y: 0, glow: 0.35, ripple: 0 },
+      { bx: 0.30, by: 0.68, rx: 12, ry: 10, sp: 0.0015, ph: 4.4, x: 0, y: 0, glow: 0.35, ripple: 0 }
+    ];
+
+    function isMobileViewport() {
+      return window.innerWidth <= 768;
+    }
 
     function getNodeCount() {
-      return window.innerWidth < 768 ? 20 : 45;
+      return isMobileViewport() ? 20 : 45;
     }
 
     function getConnectionDist() {
-      return window.innerWidth < 768 ? 95 : 135;
+      return isMobileViewport() ? 92 : 136;
     }
 
-    class Particle {
-      constructor(w, h) {
-        this.x = Math.random() * w;
-        this.y = Math.random() * h;
-        this.vx = (Math.random() - 0.5) * CONFIG.particles.speed;
-        this.vy = (Math.random() - 0.5) * CONFIG.particles.speed;
-        this.radius = Math.random() * 2 + 1.1;
-        this.opacity = Math.random() * 0.45 + 0.25;
-      }
-
-      update(w, h) {
-        this.x += this.vx;
-        this.y += this.vy;
-
-        if (this.x < 0 || this.x > w) this.vx *= -1;
-        if (this.y < 0 || this.y > h) this.vy *= -1;
-      }
-
-      draw(context) {
-        context.beginPath();
-        context.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        context.fillStyle = `rgba(251, 178, 0, ${this.opacity.toFixed(2)})`;
-        context.fill();
+    function seedNodes() {
+      const targetCount = getNodeCount();
+      ambientNodes = [];
+      for (let i = 0; i < targetCount; i++) {
+        ambientNodes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.68,
+          vy: (Math.random() - 0.5) * 0.68,
+          r: 1.5 + Math.random() * 2.0,
+          alpha: 0.32 + Math.random() * 0.52
+        });
       }
     }
 
-    function drawLines() {
-      const connectionDistance = getConnectionDist();
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+    function renderFrame(now, staticOnly) {
+      if (!ctx || width <= 0 || height <= 0) return;
+      ctx.clearRect(0, 0, width, height);
 
-          if (dist < connectionDistance) {
-            const opacity = (1 - dist / connectionDistance) * 0.22;
+      const maxDist = getConnectionDist();
+
+      for (let i = 0; i < ambientNodes.length; i++) {
+        const n = ambientNodes[i];
+        if (!staticOnly && !isReduced) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < -10) n.x = width + 10;
+          if (n.x > width + 10) n.x = -10;
+          if (n.y < -10) n.y = height + 10;
+          if (n.y > height + 10) n.y = -10;
+        }
+
+        for (let j = i + 1; j < ambientNodes.length; j++) {
+          const m = ambientNodes[j];
+          const dist = Math.hypot(n.x - m.x, n.y - m.y);
+          if (dist < maxDist) {
+            const alpha = (1 - dist / maxDist) * 0.24;
+            ctx.strokeStyle = `rgba(251, 178, 0, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 1;
             ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(251, 178, 0, ${opacity.toFixed(3)})`;
-            ctx.lineWidth = 0.6;
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
             ctx.stroke();
           }
         }
       }
-    }
 
-    function drawAnchorBeams(now) {
-      if (!beamsActive || width === 0 || height === 0) return;
-      const elapsed = now - beamStartTime;
-      if (elapsed >= BEAM_DURATION_MS) {
-        beamsActive = false;
-        return;
-      }
-      const p = elapsed / BEAM_DURATION_MS;
-      const alpha = p < 0.7 ? Math.min(1, p * 2.2) : Math.max(0, (1 - p) / 0.3);
-      const targets = [
-        { sx: width * 0.08, sy: height * 0.24, tx: width * 0.32, ty: height * 0.44 },
-        { sx: width * 0.14, sy: height * 0.76, tx: width * 0.34, ty: height * 0.5 },
-        { sx: width * 0.52, sy: height * 0.18, tx: width * 0.72, ty: height * 0.48 }
-      ];
-      targets.forEach((b) => {
-        const cx = b.sx + (b.tx - b.sx) * Math.min(1, p * 1.35);
-        const cy = b.sy + (b.ty - b.sy) * Math.min(1, p * 1.35);
-        const grad = ctx.createLinearGradient(b.sx, b.sy, cx, cy);
-        grad.addColorStop(0, 'rgba(251, 178, 0, 0)');
-        grad.addColorStop(0.7, `rgba(251, 178, 0, ${(alpha * 0.32).toFixed(3)})`);
-        grad.addColorStop(1, `rgba(255, 224, 130, ${(alpha * 0.85).toFixed(3)})`);
+      for (let i = 0; i < ambientNodes.length; i++) {
+        const n = ambientNodes[i];
+        ctx.fillStyle = `rgba(251, 178, 0, ${n.alpha.toFixed(2)})`;
         ctx.beginPath();
-        ctx.moveTo(b.sx, b.sy);
-        ctx.lineTo(cx, cy);
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = 0; i < anchors.length; i++) {
+        const a = anchors[i];
+        const t = (staticOnly || isReduced) ? 0 : now * a.sp + a.ph;
+        a.x = width * a.bx + Math.cos(t) * a.rx;
+        a.y = height * a.by + Math.sin(t * 1.15) * a.ry;
+
+        if (!staticOnly && !isReduced) {
+          if (a.glow > 0.35) a.glow = Math.max(0.35, a.glow - 0.01);
+          if (a.ripple > 0) a.ripple = Math.max(0, a.ripple - 0.026);
+        }
+      }
+
+      for (let i = activeBeams.length - 1; i >= 0; i--) {
+        const b = activeBeams[i];
+        const p = Math.min(1, (now - b.start) / b.duration);
+        const A = anchors[b.from];
+        const B = anchors[b.to];
+        const cx = A.x + (B.x - A.x) * p;
+        const cy = A.y + (B.y - A.y) * p;
+
+        const grad = ctx.createLinearGradient(A.x, A.y, cx, cy);
+        grad.addColorStop(0, 'rgba(251, 178, 0, 0.16)');
+        grad.addColorStop(1, 'rgba(255, 212, 92, 0.96)');
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(A.x, A.y);
+        ctx.lineTo(cx, cy);
         ctx.stroke();
 
+        ctx.fillStyle = 'rgba(251, 178, 0, 0.32)';
         ctx.beginPath();
-        ctx.arc(cx, cy, 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(251, 178, 0, ${(alpha * 0.9).toFixed(3)})`;
+        ctx.arc(cx, cy, 10, 0, Math.PI * 2);
         ctx.fill();
+
+        ctx.fillStyle = '#FFF3C4';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 4.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p >= 1) {
+          if (!b.hit) {
+            b.hit = true;
+            anchors[b.to].glow = 1.0;
+            anchors[b.to].ripple = 1.0;
+          }
+          if (now - b.start > b.duration + 650) {
+            activeBeams.splice(i, 1);
+          }
+        }
+      }
+
+      for (let i = 0; i < anchors.length; i++) {
+        const a = anchors[i];
+        if (a.ripple > 0) {
+          const rad = 10 + (1 - a.ripple) * 38;
+          ctx.strokeStyle = `rgba(251, 178, 0, ${(a.ripple * 0.8).toFixed(3)})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = `rgba(251, 178, 0, ${(0.25 + a.glow * 0.45).toFixed(3)})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, 10 + a.glow * 3.5, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(251, 178, 0, ${(0.22 * a.glow).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, 9 + a.glow * 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FBB200';
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, 4.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function launchAnchorBeam(fromIdx, toIdx, durationMs) {
+      if (isReduced || !ctx || !anchors[fromIdx] || !anchors[toIdx]) return;
+      anchors[fromIdx].glow = 1.0;
+      anchors[fromIdx].ripple = 1.0;
+      activeBeams.push({
+        from: fromIdx,
+        to: toIdx,
+        start: performance.now(),
+        duration: Math.max(120, durationMs || 300),
+        hit: false
       });
+      startLoop();
+    }
+
+    function clearBeams() {
+      activeBeams.length = 0;
     }
 
     function stopLoop() {
@@ -348,101 +430,88 @@
     }
 
     function animate(now) {
-      if (!isVisible || isTabHidden) {
+      if (isReduced || !isVisible || isTabHidden) {
         animationId = 0;
         return;
       }
-
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < particles.length; i++) {
-        particles[i].update(width, height);
-        particles[i].draw(ctx);
-      }
-
-      drawLines();
-      drawAnchorBeams(now || performance.now());
+      renderFrame(now || performance.now(), false);
       animationId = requestAnimationFrame(animate);
     }
 
     function startLoop() {
-      if (!canvas || !ctx || animationId || !isVisible || isTabHidden) return;
+      if (isReduced || !canvas || !ctx || animationId || !isVisible || isTabHidden) return;
       animationId = requestAnimationFrame(animate);
     }
 
-    function seedParticles() {
-      const targetCount = getNodeCount();
-      particles = [];
-      for (let i = 0; i < targetCount; i++) {
-        particles.push(new Particle(width, height));
-      }
-    }
-
     function resize() {
-      if (!container || !canvas || !ctx) return;
+      if (!hostEl || !canvas || !ctx) return;
+      const parent = canvas.parentElement || hostEl;
+      const rect = parent.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = container.offsetWidth || window.innerWidth;
-      height = container.offsetHeight || window.innerHeight;
+      width = Math.max(280, Math.round(rect.width || window.innerWidth));
+      height = Math.max(380, Math.round(rect.height || window.innerHeight));
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
 
-    function triggerBeams() {
-      if (!canvas || !ctx) return;
-      beamStartTime = performance.now();
-      beamsActive = true;
-      startLoop();
+      if (ambientNodes.length !== getNodeCount()) {
+        seedNodes();
+      }
+      renderFrame(performance.now(), true);
     }
 
     function init() {
-      container = $('#particles');
-      if (!container) return;
+      hostEl = $('#particles');
+      if (!hostEl) return;
 
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        return;
-      }
+      isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // Garantiza un único canvas dentro de #particles
-      canvas = container.querySelector('canvas');
-      if (!canvas) {
-        canvas = document.createElement('canvas');
-        canvas.setAttribute('aria-hidden', 'true');
-        container.appendChild(canvas);
+      if (hostEl.tagName === 'CANVAS') {
+        canvas = hostEl;
+      } else {
+        canvas = hostEl.querySelector('canvas');
+        if (!canvas) {
+          canvas = document.createElement('canvas');
+          canvas.setAttribute('aria-hidden', 'true');
+          hostEl.appendChild(canvas);
+        }
       }
       ctx = canvas.getContext('2d');
       if (!ctx) return;
 
       resize();
-      seedParticles();
       isTabHidden = Boolean(document.hidden);
-      startLoop();
 
-      on(window, 'resize', throttle(() => {
-        resize();
-        seedParticles();
-      }, 250));
+      if (!isReduced) {
+        startLoop();
+      }
 
-      // Pausa inteligente al cambiar de pestaña
+      on(window, 'resize', throttle(resize, 200));
+
       on(document, 'visibilitychange', () => {
         isTabHidden = Boolean(document.hidden);
         if (isTabHidden) stopLoop();
         else startLoop();
       });
 
-      // Pausa inteligente cuando #inicio sale del viewport
-      const heroSection = $('#inicio') || container;
+      const heroSection = $('#inicio') || hostEl;
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver((entries) => {
           isVisible = Boolean(entries[0] && entries[0].isIntersecting);
           if (isVisible) startLoop();
           else stopLoop();
-        }, { threshold: 0 });
+        }, { threshold: 0.02 });
         observer.observe(heroSection);
       }
     }
 
-    return { init, triggerBeams, isRunning: () => animationId !== 0 };
+    return {
+      init,
+      launchAnchorBeam,
+      clearBeams,
+      isRunning: () => animationId !== 0,
+      getNodeCount: () => ambientNodes.length
+    };
   })();
 
   /* ─────────────────────────────────────────────────────────────────────────────
@@ -536,67 +605,14 @@
   })();
 
   /* ─────────────────────────────────────────────────────────────────────────────
-     7d. SCENE ORCHESTRATOR — JW DATA FLOW EXPERIENCE v2 (#inicio -> #metodologia)
+     7d. SCENE ORCHESTRATOR — SCROLL-DRIVEN 1:1 (OPCIÓN B · #inicio -> #metodologia)
      ───────────────────────────────────────────────────────────────────────────── */
   const SceneOrchestrator = (() => {
-    const CARD_STEP_MS = 240;
-    const TYPEWRITER_CHAR_MS = 15;
-    const COUNTER_DURATION_MS = 1050;
-
-    function easeOutCubic(t) {
-      return 1 - Math.pow(1 - t, 3);
-    }
-
-    function createTimerBag() {
-      const timeouts = new Set();
-      const rafs = new Set();
-      return {
-        later(fn, ms) {
-          const id = window.setTimeout(() => {
-            timeouts.delete(id);
-            fn();
-          }, ms);
-          timeouts.add(id);
-          return id;
-        },
-        raf(fn) {
-          const id = requestAnimationFrame((ts) => {
-            rafs.delete(id);
-            fn(ts);
-          });
-          rafs.add(id);
-          return id;
-        },
-        clear() {
-          timeouts.forEach((id) => window.clearTimeout(id));
-          timeouts.clear();
-          rafs.forEach((id) => cancelAnimationFrame(id));
-          rafs.clear();
-        }
-      };
-    }
-
-    function animateCounter(el, target, opts, timers) {
-      const { duration = COUNTER_DURATION_MS, prefix = '', suffix = '', decimals = 0, suffixAtEnd = false } = opts;
-      const start = performance.now();
-
-      function tick(now) {
-        const p = Math.min(1, (now - start) / duration);
-        const val = target * easeOutCubic(p);
-        const formatted = decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
-        if (p < 1) {
-          el.textContent = suffixAtEnd ? `${prefix}${formatted}` : `${prefix}${formatted}${suffix}`;
-          timers.raf(tick);
-        } else {
-          const finalText = decimals > 0 ? target.toFixed(decimals) : String(target);
-          el.textContent = `${prefix}${finalText}${suffix}`;
-        }
-      }
-      timers.raf(tick);
-    }
+    const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+    const sliceP = (p, start, end) => clamp01((p - start) / Math.max(0.001, end - start));
 
     function init() {
-      const rail = $('#jw-pipeline-rail');
       const heroSec = $('#inicio');
       const impactoSec = $('#impacto');
       const difSec = $('#diferencial');
@@ -605,79 +621,66 @@
       const stages = [heroSec, impactoSec, difSec, servSec, metSec].filter(Boolean);
       if (stages.length === 0) return;
 
-      const railNodes = rail ? $$('.jw-pipeline-node', rail) : [];
       const methodTrack = $('#jw-method-track');
       const methodNodes = methodTrack ? $$('.jw-method-node', methodTrack) : [];
       const methodSteps = metSec ? $$('.method-step[data-method-step]', metSec) : [];
+      const prodReadyBadge = $('#prod-ready-badge');
+      const conduits = {
+        1: $('#conduit-1-2'),
+        2: $('#conduit-2-3'),
+        3: $('#conduit-3-4'),
+        4: $('#conduit-4-5')
+      };
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      let highestStageReached = 1;
-      let methodologyDone = false;
+      const currentProgress = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
 
-      function updateRail(activeStage) {
-        if (!rail) return;
-        const clamped = Math.max(1, Math.min(5, activeStage));
-        if (clamped > highestStageReached) highestStageReached = clamped;
-        rail.setAttribute('data-pipeline-active', String(clamped));
-        rail.setAttribute('data-pipeline-done', methodologyDone ? 'true' : 'false');
+      // Referencia de solo lectura para inspección QA (sin mutaciones ni PII)
+      window.JWDataFlow = Object.freeze({
+        isParticlesRunning: () => Particles.isRunning(),
+        getParticleCount: () => Particles.getNodeCount(),
+        getProgress: () => ({ ...currentProgress })
+      });
 
-        railNodes.forEach((node) => {
-          const idx = Number(node.getAttribute('data-pipeline-target'));
-          let state = 'pending';
-          if (methodologyDone) {
-            state = 'completed';
-          } else if (idx === clamped) {
-            state = 'active';
-          } else if (idx < clamped || idx <= highestStageReached) {
-            state = 'completed';
-          }
-          node.setAttribute('data-stage-state', state);
-          if (state === 'active') node.setAttribute('aria-current', 'step');
-          else node.removeAttribute('aria-current');
-        });
+      function clearTypedNode(typedEl) {
+        if (!typedEl) return;
+        while (typedEl.firstChild) {
+          typedEl.removeChild(typedEl.firstChild);
+        }
       }
 
-      function setMethodTrackState(activeStep, allDone) {
-        if (!methodTrack) return;
-        const progressStep = allDone ? 4 : Math.max(0, Math.min(4, activeStep));
-        methodTrack.setAttribute('data-method-progress-step', String(progressStep));
-        methodNodes.forEach((node) => {
-          const n = Number(node.getAttribute('data-method-node'));
-          let state = 'pending';
-          if (allDone || n < activeStep) state = 'completed';
-          else if (n === activeStep) state = 'active';
-          node.setAttribute('data-node-state', state);
-        });
-      }
-
-      function clearAllTypewriterOverlays() {
-        if (!metSec) return;
-        $$('.jw-typewriter-overlay', metSec).forEach((ov) => ov.remove());
-        $$('.method-desc.is-typing-base', metSec).forEach((p) => p.classList.remove('is-typing-base'));
-      }
-
-      // Modo reducido o sin IntersectionObserver: todo estático y completo
-      if (reduced || !('IntersectionObserver' in window)) {
-        methodologyDone = true;
+      // Modo reducido: todo estático, completo y visible (CLS = 0)
+      if (reduced) {
         stages.forEach((sec) => sec.setAttribute('data-kinetic-state', 'done'));
-        updateRail(5);
-        setMethodTrackState(4, true);
+        Object.values(conduits).forEach((c) => { if (c) c.classList.add('is-lit'); });
+        if (methodTrack) {
+          methodTrack.classList.add('is-revealed');
+          methodTrack.style.setProperty('--jw-method-p', '1');
+        }
+        methodNodes.forEach((node) => {
+          node.setAttribute('data-node-state', 'completed');
+          const circle = $('.jw-method-circle', node);
+          if (circle) circle.textContent = '✓';
+        });
         methodSteps.forEach((step) => step.setAttribute('data-step-state', 'completed'));
+        if (prodReadyBadge) prodReadyBadge.classList.add('is-live');
         if (heroSec) {
-          $$('.jw-kinetic-el', heroSec).forEach((el) => el.classList.add('is-visible'));
+          $$('.hero-badge, .hero-title--accent', heroSec).forEach((el) => el.classList.add('is-energized'));
+          $$('.jw-kinetic-el, .hero-stats .stat, [data-kinetic-dash-kpi]', heroSec).forEach((el) => el.classList.add('is-visible'));
           $$('.chart-bar', heroSec).forEach((bar) => bar.classList.add('is-grown'));
-          $$('.jw-flow-connector', heroSec).forEach((c) => c.classList.add('is-lit'));
         }
         if (impactoSec) {
-          $$('.orion-kpi-item', impactoSec).forEach((el) => el.classList.add('is-revealed'));
-          $$('.jw-flow-connector', impactoSec).forEach((c) => c.classList.add('is-lit'));
+          $$('.jw-kinetic-header', impactoSec).forEach((el) => el.classList.add('is-revealed'));
+          $$('.orion-kpi-item', impactoSec).forEach((el) => el.classList.add('is-revealed', 'is-plus-ready'));
         }
         if (difSec) {
-          $$('.jw-kinetic-header, .orion-pillar-card, .jw-kinetic-quote', difSec).forEach((el) => el.classList.add('is-revealed'));
+          $$('.jw-kinetic-header, .jw-kinetic-quote', difSec).forEach((el) => el.classList.add('is-revealed'));
+          $$('.orion-pillar-card', difSec).forEach((el) => el.classList.add('is-revealed', 'is-icon', 'is-title', 'is-desc', 'is-elevated'));
           $$('.jw-circuit-link', difSec).forEach((c) => c.classList.add('is-traced'));
         }
         if (servSec) {
-          $$('.jw-kinetic-header, .service-card', servSec).forEach((el) => el.classList.add('is-revealed'));
+          $$('.jw-kinetic-header', servSec).forEach((el) => el.classList.add('is-revealed'));
+          $$('.service-card', servSec).forEach((el) => el.classList.add('is-revealed', 'is-icon', 'is-title', 'is-desc'));
           const mesh = $('.jw-services-mesh', servSec);
           if (mesh) mesh.classList.add('is-linked');
         }
@@ -687,496 +690,345 @@
         return;
       }
 
-      // Armado de cinética (solo cuando JS corre y movimiento está habilitado)
+      // Armado de cinética 1:1
       document.documentElement.classList.add('jw-kinetic-armed');
 
-      const scenes = new Map();
+      // Referencias DOM cacheadas por escena
+      const heroRefs = heroSec ? {
+        badges: $$('.hero-badge', heroSec),
+        accents: $$('.hero-title--accent', heroSec),
+        valueWrap: $('[data-kinetic-role="hero-value-wrap"]', heroSec),
+        subtitles: $$('[data-kinetic-role="hero-subtitle"]', heroSec),
+        mockup: $('[data-kinetic-role="hero-mockup"]', heroSec),
+        bars: $$('[data-kinetic-bar]', heroSec),
+        dashKpis: $$('[data-kinetic-dash-kpi]', heroSec),
+        revKpi: $('[data-mockup-kpi="revenue"]', heroSec),
+        effKpi: $('[data-mockup-kpi="efficiency"]', heroSec),
+        cta: $('[data-kinetic-role="hero-cta"]', heroSec),
+        statsWrap: $('[data-kinetic-role="hero-stats"]', heroSec),
+        statItems: $$('[data-kinetic-role="hero-stats"] .stat', heroSec)
+      } : null;
 
-      function completePreviousScenes(beforeIndex) {
-        scenes.forEach((scene, idx) => {
-          if (idx < beforeIndex && scene.state !== 'done') {
-            scene.completeImmediately();
-          }
-        });
-      }
+      const impRefs = impactoSec ? {
+        header: $('.jw-kinetic-header', impactoSec),
+        items: $$('.orion-kpi-item.jw-kinetic-item', impactoSec).map((item) => ({
+          el: item,
+          numEl: $('.orion-kpi-num', item),
+          plusEl: $('.impact-plus', item),
+          target: Number($('.orion-kpi-num', item)?.getAttribute('data-counter-target')) || 0,
+          hasPlus: $('.orion-kpi-num', item)?.getAttribute('data-counter-has-plus') === 'true'
+        }))
+      } : null;
 
-      /* ── ESCENA 1: HERO (#inicio) ── */
-      if (heroSec) {
-        const timers = createTimerBag();
-        const accents = $$('.hero-title--accent', heroSec);
-        const subtitles = $$('[data-kinetic-role="hero-subtitle"]', heroSec);
-        const mockup = $('[data-kinetic-role="hero-mockup"]', heroSec);
-        const bars = $$('[data-kinetic-bar]', heroSec);
-        const revKpi = $('[data-mockup-kpi="revenue"]', heroSec);
-        const effKpi = $('[data-mockup-kpi="efficiency"]', heroSec);
-        const cta = $('[data-kinetic-role="hero-cta"]', heroSec);
-        const stats = $('[data-kinetic-role="hero-stats"]', heroSec);
-        const outConn = $('.jw-flow-connector--hero-out', heroSec);
+      const difRefs = difSec ? {
+        header: $('.jw-kinetic-header', difSec),
+        pillars: $$('[data-kinetic-pillar]', difSec),
+        circuits: $$('[data-kinetic-circuit]', difSec),
+        quote: $('.jw-kinetic-quote', difSec)
+      } : null;
 
-        const heroScene = {
-          state: 'idle',
-          el: heroSec,
-          completeImmediately() {
-            if (heroScene.state === 'done') return;
-            timers.clear();
-            heroScene.state = 'done';
-            heroSec.setAttribute('data-kinetic-state', 'done');
-            accents.forEach((a) => a.classList.add('is-energized'));
-            subtitles.forEach((s) => s.classList.add('is-visible'));
-            if (mockup) {
-              mockup.classList.add('is-visible');
-              mockup.classList.remove('is-sweeping');
-            }
-            bars.forEach((b) => b.classList.add('is-grown'));
-            if (revKpi) revKpi.textContent = '+$124K';
-            if (effKpi) effKpi.textContent = '94.2%';
-            if (cta) cta.classList.add('is-visible');
-            if (stats) stats.classList.add('is-visible');
-            if (outConn) outConn.classList.add('is-lit');
-          },
-          start() {
-            if (heroScene.state !== 'idle') return;
-            heroScene.state = 'running';
-            heroSec.setAttribute('data-kinetic-state', 'running');
-            Particles.triggerBeams();
+      const servRefs = servSec ? {
+        header: $('.jw-kinetic-header', servSec),
+        cards: $$('[data-kinetic-service]', servSec),
+        mesh: $('.jw-services-mesh', servSec)
+      } : null;
 
-            timers.later(() => {
-              accents.forEach((a) => a.classList.add('is-energized'));
-            }, 90);
-
-            timers.later(() => {
-              subtitles.forEach((s) => s.classList.add('is-visible'));
-            }, 190);
-
-            timers.later(() => {
-              if (mockup) {
-                mockup.classList.add('is-visible', 'is-sweeping');
-              }
-            }, 300);
-
-            bars.forEach((bar, i) => {
-              timers.later(() => {
-                bar.classList.add('is-grown');
-              }, 440 + i * 90);
-            });
-
-            timers.later(() => {
-              if (revKpi) animateCounter(revKpi, 124, { duration: 820, prefix: '+$', suffix: 'K', decimals: 0 }, timers);
-              if (effKpi) animateCounter(effKpi, 94.2, { duration: 820, suffix: '%', decimals: 1 }, timers);
-            }, 720);
-
-            timers.later(() => {
-              if (cta) cta.classList.add('is-visible');
-            }, 520);
-
-            timers.later(() => {
-              if (stats) stats.classList.add('is-visible');
-            }, 700);
-
-            timers.later(() => {
-              if (outConn) outConn.classList.add('is-lit');
-            }, 1050);
-
-            timers.later(() => {
-              heroScene.completeImmediately();
-            }, 1600);
-          }
-        };
-
-        // Respuesta inmediata si el usuario interactúa con un CTA antes de que termine
-        if (cta) {
-          on(cta, 'pointerdown', () => heroScene.completeImmediately(), { passive: true });
-          on(cta, 'focusin', () => heroScene.completeImmediately());
-        }
-
-        scenes.set(1, heroScene);
-      }
-
-      /* ── ESCENA 2: IMPACTO (#impacto) ── */
-      if (impactoSec) {
-        const timers = createTimerBag();
-        const topConn = $('.jw-flow-connector--top', impactoSec);
-        const botConn = $('.jw-flow-connector--bottom', impactoSec);
-        const items = $$('.orion-kpi-item.jw-kinetic-item', impactoSec);
-
-        const impactoScene = {
-          state: 'idle',
-          el: impactoSec,
-          completeImmediately() {
-            if (impactoScene.state === 'done') return;
-            timers.clear();
-            impactoScene.state = 'done';
-            impactoSec.setAttribute('data-kinetic-state', 'done');
-            if (topConn) topConn.classList.add('is-lit');
-            items.forEach((item) => {
-              item.classList.add('is-revealed');
-              item.classList.remove('is-pulsing');
-              const valEl = $('.orion-kpi-value', item);
-              if (valEl) {
-                const target = valEl.getAttribute('data-counter-target') || '';
-                const suffix = valEl.getAttribute('data-counter-suffix') || '';
-                valEl.textContent = `${target}${suffix}`;
-              }
-            });
-            if (botConn) botConn.classList.add('is-lit');
-          },
-          start() {
-            if (impactoScene.state !== 'idle') return;
-            completePreviousScenes(2);
-            impactoScene.state = 'running';
-            impactoSec.setAttribute('data-kinetic-state', 'running');
-            if (topConn) topConn.classList.add('is-lit');
-
-            items.forEach((item, idx) => {
-              timers.later(() => {
-                item.classList.add('is-revealed', 'is-pulsing');
-                const valEl = $('.orion-kpi-value', item);
-                if (valEl) {
-                  const target = Number(valEl.getAttribute('data-counter-target')) || 0;
-                  const suffix = valEl.getAttribute('data-counter-suffix') || '';
-                  animateCounter(valEl, target, {
-                    duration: COUNTER_DURATION_MS,
-                    suffix,
-                    suffixAtEnd: suffix === '+'
-                  }, timers);
-                }
-                timers.later(() => item.classList.remove('is-pulsing'), 520);
-              }, 110 + idx * CARD_STEP_MS);
-            });
-
-            const bottomDelay = 110 + items.length * CARD_STEP_MS + 240;
-            timers.later(() => {
-              if (botConn) botConn.classList.add('is-lit');
-            }, bottomDelay);
-
-            timers.later(() => {
-              impactoScene.completeImmediately();
-            }, bottomDelay + COUNTER_DURATION_MS);
-          }
-        };
-
-        scenes.set(2, impactoScene);
-      }
-
-      /* ── ESCENA 3: DIFERENCIAL (#diferencial) ── */
-      if (difSec) {
-        const timers = createTimerBag();
-        const header = $('.jw-kinetic-header', difSec);
-        const pillars = $$('[data-kinetic-pillar]', difSec);
-        const circuits = $$('[data-kinetic-circuit]', difSec);
-        const quote = $('.jw-kinetic-quote', difSec);
-
-        const difScene = {
-          state: 'idle',
-          el: difSec,
-          completeImmediately() {
-            if (difScene.state === 'done') return;
-            timers.clear();
-            difScene.state = 'done';
-            difSec.setAttribute('data-kinetic-state', 'done');
-            if (header) header.classList.add('is-revealed');
-            pillars.forEach((p) => p.classList.add('is-revealed', 'is-elevated'));
-            circuits.forEach((c) => c.classList.add('is-traced'));
-            if (quote) quote.classList.add('is-revealed');
-          },
-          start() {
-            if (difScene.state !== 'idle') return;
-            completePreviousScenes(3);
-            difScene.state = 'running';
-            difSec.setAttribute('data-kinetic-state', 'running');
-            if (header) header.classList.add('is-revealed');
-
-            timers.later(() => {
-              if (pillars[0]) pillars[0].classList.add('is-revealed');
-            }, 180);
-
-            timers.later(() => {
-              if (circuits[0]) circuits[0].classList.add('is-traced');
-            }, 420);
-
-            timers.later(() => {
-              if (pillars[1]) pillars[1].classList.add('is-revealed');
-            }, 640);
-
-            timers.later(() => {
-              if (circuits[1]) circuits[1].classList.add('is-traced');
-            }, 880);
-
-            timers.later(() => {
-              if (pillars[2]) pillars[2].classList.add('is-revealed');
-            }, 1100);
-
-            timers.later(() => {
-              pillars.forEach((p) => p.classList.add('is-elevated'));
-            }, 1340);
-
-            timers.later(() => {
-              if (quote) quote.classList.add('is-revealed');
-              difScene.state = 'done';
-              difSec.setAttribute('data-kinetic-state', 'done');
-            }, 1520);
-          }
-        };
-
-        scenes.set(3, difScene);
-      }
-
-      /* ── ESCENA 4: SERVICIOS (#servicios) ── */
-      if (servSec) {
-        const timers = createTimerBag();
-        const header = $('.jw-kinetic-header', servSec);
-        const cards = $$('[data-kinetic-service]', servSec);
-        const mesh = $('.jw-services-mesh', servSec);
-
-        const servScene = {
-          state: 'idle',
-          el: servSec,
-          completeImmediately() {
-            if (servScene.state === 'done') return;
-            timers.clear();
-            servScene.state = 'done';
-            servSec.setAttribute('data-kinetic-state', 'done');
-            if (header) header.classList.add('is-revealed');
-            cards.forEach((card) => card.classList.add('is-revealed'));
-            if (mesh) mesh.classList.add('is-linked');
-          },
-          start() {
-            if (servScene.state !== 'idle') return;
-            completePreviousScenes(4);
-            servScene.state = 'running';
-            servSec.setAttribute('data-kinetic-state', 'running');
-            if (header) header.classList.add('is-revealed');
-
-            cards.forEach((card, idx) => {
-              timers.later(() => {
-                card.classList.add('is-revealed');
-              }, 160 + idx * CARD_STEP_MS);
-            });
-
-            const linkDelay = 160 + cards.length * CARD_STEP_MS + 120;
-            timers.later(() => {
-              if (mesh) mesh.classList.add('is-linked');
-              servScene.state = 'done';
-              servSec.setAttribute('data-kinetic-state', 'done');
-            }, linkDelay);
-          }
-        };
-
-        scenes.set(4, servScene);
-      }
-
-      /* ── ESCENA 5: METODOLOGÍA (#metodologia — Track Sticky + Typewriter CLS = 0) ── */
-      if (metSec) {
-        const timers = createTimerBag();
-        const header = $('.jw-kinetic-header', metSec);
-        let currentStepIdx = -1;
-
-        function runTypewriter(stepEl, onDone) {
-          const lang = LangSwitcher.getCurrent();
+      const metRefs = metSec ? {
+        header: $('.jw-kinetic-header', metSec),
+        steps: methodSteps.map((stepEl, idx) => {
           const wrap = $('.method-desc-wrap', stepEl);
-          const baseP = wrap ? wrap.querySelector(`.method-desc[data-lang="${lang}"]`) : null;
-          if (!wrap || !baseP) {
-            onDone();
-            return;
+          const typedEl = wrap ? $('.method-desc-typed', wrap) : null;
+          return {
+            idx,
+            stepEl,
+            wrap,
+            typedEl,
+            node: methodNodes[idx] || null,
+            circle: methodNodes[idx] ? $('.jw-method-circle', methodNodes[idx]) : null,
+            textNode: null,
+            lastChars: -1,
+            lastLang: ''
+          };
+        })
+      } : null;
+
+      let lastHeroP = -1;
+
+      function renderHero(p) {
+        if (!heroRefs) return;
+        currentProgress[1] = p;
+        heroSec.setAttribute('data-kinetic-state', p >= 0.96 ? 'done' : p > 0 ? 'running' : 'idle');
+
+        // Disparar haces dorados al cruzar umbrales en ascenso
+        if (lastHeroP < 0.05 && p >= 0.05) Particles.launchAnchorBeam(0, 1, 460);
+        if (lastHeroP < 0.18 && p >= 0.18) Particles.launchAnchorBeam(1, 2, 480);
+        if (lastHeroP < 0.72 && p >= 0.72) Particles.launchAnchorBeam(2, 3, 440);
+        lastHeroP = p;
+
+        const beat1 = p >= 0.05;
+        heroRefs.badges.forEach((b) => b.classList.toggle('is-energized', beat1));
+        heroRefs.accents.forEach((a) => a.classList.toggle('is-energized', beat1));
+        if (heroRefs.valueWrap) heroRefs.valueWrap.classList.toggle('is-sweeping', p >= 0.05 && p < 0.25);
+        heroRefs.subtitles.forEach((s) => s.classList.toggle('is-visible', beat1));
+
+        const beat2 = p >= 0.18;
+        if (heroRefs.mockup) {
+          heroRefs.mockup.classList.toggle('is-visible', beat2);
+          heroRefs.mockup.classList.toggle('is-sweeping', p >= 0.18 && p < 0.42);
+        }
+
+        // 6 barras crecen 1 a 1 en [0.26, 0.56]
+        heroRefs.bars.forEach((bar, i) => {
+          const threshold = 0.26 + i * 0.05;
+          bar.classList.toggle('is-grown', p >= threshold);
+        });
+
+        // KPIs del dashboard cuentan 1:1 con el scroll en [0.52, 0.76]
+        const kpi1P = easeOutCubic(sliceP(p, 0.52, 0.72));
+        const kpi2P = easeOutCubic(sliceP(p, 0.58, 0.78));
+        if (heroRefs.dashKpis[0]) heroRefs.dashKpis[0].classList.toggle('is-visible', p >= 0.52);
+        if (heroRefs.dashKpis[1]) heroRefs.dashKpis[1].classList.toggle('is-visible', p >= 0.58);
+        if (heroRefs.revKpi) heroRefs.revKpi.textContent = `+$${Math.round(124 * kpi1P)}K`;
+        if (heroRefs.effKpi) heroRefs.effKpi.textContent = `${(94.2 * kpi2P).toFixed(1)}%`;
+
+        // CTAs y 3 mini-métricas
+        if (heroRefs.cta) heroRefs.cta.classList.toggle('is-visible', p >= 0.72);
+        if (heroRefs.statsWrap) heroRefs.statsWrap.classList.toggle('is-visible', p >= 0.78);
+        heroRefs.statItems.forEach((st, idx) => {
+          st.classList.toggle('is-visible', p >= 0.78 + idx * 0.05);
+        });
+
+        if (conduits[1]) conduits[1].classList.toggle('is-lit', p >= 0.92);
+      }
+
+      function renderImpacto(p) {
+        if (!impRefs) return;
+        currentProgress[2] = p;
+        impactoSec.setAttribute('data-kinetic-state', p >= 0.96 ? 'done' : p > 0 ? 'running' : 'idle');
+
+        if (impRefs.header) impRefs.header.classList.toggle('is-revealed', p >= 0.04);
+
+        impRefs.items.forEach((item, idx) => {
+          const start = 0.12 + idx * 0.19;
+          const end = start + 0.20;
+          const localP = sliceP(p, start, end);
+          const revealed = p >= start;
+          item.el.classList.toggle('is-revealed', revealed);
+          item.el.classList.toggle('is-pulsing', p >= start && p < end);
+          if (item.numEl) {
+            const val = Math.round(item.target * easeOutCubic(localP));
+            item.numEl.textContent = String(val);
           }
-
-          const fullText = (baseP.textContent || '').trim();
-          if (!fullText) {
-            onDone();
-            return;
-          }
-
-          clearAllTypewriterOverlays();
-          baseP.classList.add('is-typing-base');
-
-          const overlay = document.createElement('p');
-          overlay.className = 'jw-typewriter-overlay';
-          overlay.setAttribute('aria-hidden', 'true');
-
-          const textSpan = document.createElement('span');
-          const cursor = document.createElement('span');
-          cursor.className = 'jw-typewriter-cursor';
-          cursor.setAttribute('aria-hidden', 'true');
-
-          overlay.append(textSpan, cursor);
-          wrap.appendChild(overlay);
-
-          let charIndex = 0;
-          function nextChar() {
-            charIndex += 1;
-            textSpan.textContent = fullText.slice(0, charIndex);
-            if (charIndex < fullText.length) {
-              timers.later(nextChar, TYPEWRITER_CHAR_MS);
-            } else {
-              timers.later(() => {
-                overlay.remove();
-                baseP.classList.remove('is-typing-base');
-                onDone();
-              }, 160);
+          if (item.hasPlus) {
+            const plusReady = localP >= 0.95;
+            item.el.classList.toggle('is-plus-ready', plusReady);
+            if (item.plusEl) {
+              item.plusEl.classList.toggle('is-pop', plusReady && p < end + 0.08);
             }
           }
-          timers.later(nextChar, TYPEWRITER_CHAR_MS);
+        });
+
+        if (conduits[2]) conduits[2].classList.toggle('is-lit', p >= 0.92);
+      }
+
+      function renderDiferencial(p) {
+        if (!difRefs) return;
+        currentProgress[3] = p;
+        difSec.setAttribute('data-kinetic-state', p >= 0.96 ? 'done' : p > 0 ? 'running' : 'idle');
+
+        if (difRefs.header) difRefs.header.classList.toggle('is-revealed', p >= 0.04);
+
+        const pillarStarts = [0.12, 0.38, 0.64];
+        difRefs.pillars.forEach((el, idx) => {
+          const s = pillarStarts[idx];
+          el.classList.toggle('is-revealed', p >= s);
+          el.classList.toggle('is-icon', p >= s + 0.04);
+          el.classList.toggle('is-title', p >= s + 0.08);
+          el.classList.toggle('is-desc', p >= s + 0.12);
+          el.classList.toggle('is-flashing', p >= s && p < s + 0.18);
+          el.classList.toggle('is-elevated', p >= 0.84);
+        });
+
+        if (difRefs.circuits[0]) difRefs.circuits[0].classList.toggle('is-traced', p >= 0.30);
+        if (difRefs.circuits[1]) difRefs.circuits[1].classList.toggle('is-traced', p >= 0.56);
+        if (difRefs.quote) difRefs.quote.classList.toggle('is-revealed', p >= 0.84);
+
+        if (conduits[3]) conduits[3].classList.toggle('is-lit', p >= 0.92);
+      }
+
+      function renderServicios(p) {
+        if (!servRefs) return;
+        currentProgress[4] = p;
+        servSec.setAttribute('data-kinetic-state', p >= 0.96 ? 'done' : p > 0 ? 'running' : 'idle');
+
+        if (servRefs.header) servRefs.header.classList.toggle('is-revealed', p >= 0.04);
+
+        servRefs.cards.forEach((card, idx) => {
+          const s = 0.10 + idx * 0.13;
+          card.classList.toggle('is-revealed', p >= s);
+          card.classList.toggle('is-icon', p >= s + 0.03);
+          card.classList.toggle('is-title', p >= s + 0.06);
+          card.classList.toggle('is-desc', p >= s + 0.09);
+          card.classList.toggle('is-flashing', p >= s && p < s + 0.12);
+        });
+
+        if (servRefs.mesh) servRefs.mesh.classList.toggle('is-linked', p >= 0.90);
+        if (conduits[4]) conduits[4].classList.toggle('is-lit', p >= 0.90);
+      }
+
+      function renderMetodologia(p) {
+        if (!metRefs) return;
+        currentProgress[5] = p;
+        metSec.setAttribute('data-kinetic-state', p >= 0.95 ? 'done' : p > 0 ? 'running' : 'idle');
+
+        if (metRefs.header) metRefs.header.classList.toggle('is-revealed', p >= 0.03);
+        if (methodTrack) {
+          methodTrack.classList.toggle('is-revealed', p >= 0.03);
+          const trackP = sliceP(p, 0.08, 0.92);
+          methodTrack.style.setProperty('--jw-method-p', trackP.toFixed(3));
         }
 
-        function runStep(index) {
-          if (index >= methodSteps.length) {
-            metScene.completeImmediately();
-            return;
-          }
-          currentStepIdx = index;
-          const stepNum = index + 1;
-          setMethodTrackState(stepNum, false);
+        const lang = LangSwitcher.getCurrent();
 
-          methodSteps.forEach((step, i) => {
-            if (i < index) step.setAttribute('data-step-state', 'completed');
-            else if (i === index) step.setAttribute('data-step-state', 'active');
-            else step.setAttribute('data-step-state', 'idle');
-          });
+        metRefs.steps.forEach((st) => {
+          const start = 0.08 + st.idx * 0.21;
+          const end = start + 0.21;
 
-          runTypewriter(methodSteps[index], () => {
-            methodSteps[index].setAttribute('data-step-state', 'completed');
-            timers.later(() => runStep(index + 1), 180);
-          });
-        }
+          if (p < start) {
+            st.stepEl.setAttribute('data-step-state', 'idle');
+            if (st.node) st.node.setAttribute('data-node-state', 'pending');
+            if (st.circle) st.circle.textContent = `0${st.idx + 1}`;
+            if (st.wrap && st.wrap.classList.contains('is-typing')) {
+              st.wrap.classList.remove('is-typing');
+              clearTypedNode(st.typedEl);
+              st.textNode = null;
+              st.lastChars = -1;
+            }
+          } else if (p < end) {
+            st.stepEl.setAttribute('data-step-state', 'active');
+            if (st.node) st.node.setAttribute('data-node-state', 'active');
+            if (st.circle) st.circle.textContent = `0${st.idx + 1}`;
 
-        const metScene = {
-          state: 'idle',
-          el: metSec,
-          completeImmediately() {
-            if (metScene.state === 'done') return;
-            timers.clear();
-            clearAllTypewriterOverlays();
-            metScene.state = 'done';
-            methodologyDone = true;
-            metSec.setAttribute('data-kinetic-state', 'done');
-            if (header) header.classList.add('is-revealed');
-            setMethodTrackState(4, true);
-            methodSteps.forEach((step) => step.setAttribute('data-step-state', 'completed'));
-            updateRail(5);
-          },
-          handleLangChange() {
-            if (metScene.state === 'running') {
-              // Cancela el typewriter en curso sin dejar textos rotos ni mezclados
-              timers.clear();
-              clearAllTypewriterOverlays();
-              if (currentStepIdx >= 0 && methodSteps[currentStepIdx]) {
-                methodSteps[currentStepIdx].setAttribute('data-step-state', 'completed');
-                timers.later(() => runStep(currentStepIdx + 1), 160);
-              } else {
-                metScene.completeImmediately();
+            const baseP = st.wrap ? st.wrap.querySelector(`.method-desc-base[data-lang="${lang}"]`) : null;
+            const fullText = baseP ? (baseP.textContent || '').trim() : '';
+            const localP = sliceP(p, start + 0.02, end - 0.01);
+            const chars = Math.min(fullText.length, Math.max(0, Math.round(localP * fullText.length)));
+
+            if (st.wrap && st.typedEl && fullText) {
+              if (!st.wrap.classList.contains('is-typing') || st.lastLang !== lang) {
+                clearTypedNode(st.typedEl);
+                st.textNode = document.createTextNode('');
+                const cursor = document.createElement('span');
+                cursor.className = 'jw-typewriter-cursor';
+                cursor.setAttribute('aria-hidden', 'true');
+                st.typedEl.appendChild(st.textNode);
+                st.typedEl.appendChild(cursor);
+                st.wrap.classList.add('is-typing');
+                st.lastLang = lang;
+                st.lastChars = -1;
               }
-            } else {
-              clearAllTypewriterOverlays();
+              if (st.lastChars !== chars && st.textNode) {
+                st.textNode.nodeValue = fullText.slice(0, chars);
+                st.lastChars = chars;
+              }
             }
-          },
-          start() {
-            if (metScene.state !== 'idle') return;
-            completePreviousScenes(5);
-            metScene.state = 'running';
-            metSec.setAttribute('data-kinetic-state', 'running');
-            if (header) header.classList.add('is-revealed');
-            setMethodTrackState(0, false);
-            timers.later(() => runStep(0), 200);
+          } else {
+            st.stepEl.setAttribute('data-step-state', 'completed');
+            if (st.node) st.node.setAttribute('data-node-state', 'completed');
+            if (st.circle) st.circle.textContent = '✓';
+            if (st.wrap && st.wrap.classList.contains('is-typing')) {
+              st.wrap.classList.remove('is-typing');
+              clearTypedNode(st.typedEl);
+              st.textNode = null;
+              st.lastChars = -1;
+            }
           }
-        };
+        });
 
-        scenes.set(5, metScene);
+        if (prodReadyBadge) {
+          prodReadyBadge.classList.toggle('is-live', p >= 0.94);
+        }
       }
 
-      /* ── OBSERVADOR DE DISPARO ÚNICO (25-30% VISIBILIDAD) PARA ESCENAS 2-5 ── */
-      const triggerObserver = new IntersectionObserver((entries, obs) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const idx = Number(entry.target.getAttribute('data-pipeline-stage'));
-          const scene = scenes.get(idx);
-          if (scene && scene.state === 'idle') {
-            scene.start();
-          }
-          obs.unobserve(entry.target);
-        });
-      }, { threshold: 0.26 });
-
-      [impactoSec, difSec, servSec, metSec].filter(Boolean).forEach((sec) => {
-        triggerObserver.observe(sec);
-      });
-
-      /* ── SINCRONIZACIÓN DEL RIEL TRANSVERSAL 01-05 ── */
-      const visibleStages = new Map();
-      const railObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          const idx = Number(entry.target.getAttribute('data-pipeline-stage'));
-          if (entry.isIntersecting) visibleStages.set(idx, entry.intersectionRatio);
-          else visibleStages.delete(idx);
-        });
-        if (visibleStages.size > 0) {
-          let bestIdx = 1;
-          let bestRatio = -1;
-          visibleStages.forEach((ratio, idx) => {
-            if (ratio > bestRatio) {
-              bestRatio = ratio;
-              bestIdx = idx;
-            }
-          });
-          updateRail(bestIdx);
-        }
-      }, { rootMargin: '-20% 0px -40% 0px', threshold: [0, 0.2, 0.5, 0.8] });
-
-      stages.forEach((sec) => railObserver.observe(sec));
-
-      /* ── CIERRE RÁPIDO ANTI-IMPACIENCIA Y ATENUACIÓN POST-METODOLOGÍA ── */
-      const lastStage = stages[stages.length - 1];
-      const checkScrollFastFinish = throttle(() => {
+      function computeSceneProgress(sec, stageIdx) {
         const vh = window.innerHeight || 800;
-        const scrollY = window.scrollY;
+        const rect = sec.getBoundingClientRect();
+        const isDesktopSticky = window.innerWidth >= 1024;
 
-        scenes.forEach((scene) => {
-          if (scene.state === 'done') return;
-          const rect = scene.el.getBoundingClientRect();
-          // Si el usuario ya pasó la sección al hacer scroll rápido, completar al instante
-          if (rect.bottom < vh * 0.25) {
-            scene.completeImmediately();
-          }
-        });
-
-        if (rail && lastStage) {
-          const pastPipeline = scrollY > (lastStage.offsetTop + lastStage.offsetHeight - vh * 0.25);
-          rail.classList.toggle('is-dimmed', pastPipeline);
-          if (pastPipeline && !methodologyDone) {
-            const met = scenes.get(5);
-            if (met) met.completeImmediately();
-          }
+        if (isDesktopSticky) {
+          const topOffset = stageIdx === 1 ? 0 : 72;
+          const scrollable = Math.max(1, sec.offsetHeight - (vh - topOffset));
+          return clamp01((topOffset - rect.top) / scrollable);
         }
-      }, 120);
 
-      on(window, 'scroll', checkScrollFastFinish, { passive: true });
-
-      // Navegación desde el riel lateral: completa escenas anteriores al destino
-      railNodes.forEach((node) => {
-        on(node, 'click', () => {
-          const targetIdx = Number(node.getAttribute('data-pipeline-target')) || 1;
-          completePreviousScenes(targetIdx);
-        });
-      });
-
-      // Cambio de idioma en vivo (ES <-> EN)
-      on(window, 'jw:langchange', () => {
-        const met = scenes.get(5);
-        if (met && met.handleLangChange) {
-          met.handleLangChange();
+        // Móvil / Tablet (<1024px): progresión natural sin sticky bloqueante
+        if (stageIdx === 1) {
+          return clamp01(0.35 + (-rect.top / Math.max(1, rect.height * 0.45)) * 0.65);
         }
-      });
-
-      // Inicio inmediato de Escena 1 (Hero) con LCP = 0ms
-      updateRail(1);
-      const hero = scenes.get(1);
-      if (hero) {
-        if (window.scrollY > (heroSec.offsetHeight * 0.6)) {
-          hero.completeImmediately();
-        } else {
-          hero.start();
-        }
+        return clamp01((vh * 0.88 - rect.top) / Math.max(1, rect.height * 0.72));
       }
-      checkScrollFastFinish();
+
+      function renderAll() {
+        const vh = window.innerHeight || 800;
+        const p1 = heroSec ? computeSceneProgress(heroSec, 1) : 1;
+        const p2 = impactoSec ? computeSceneProgress(impactoSec, 2) : 1;
+        const p3 = difSec ? computeSceneProgress(difSec, 3) : 1;
+        const p4 = servSec ? computeSceneProgress(servSec, 4) : 1;
+        const p5 = metSec ? computeSceneProgress(metSec, 5) : 1;
+
+        renderHero(p1);
+        renderImpacto(p2);
+        renderDiferencial(p3);
+        renderServicios(p4);
+        renderMetodologia(p5);
+      }
+
+      let rafPending = false;
+      function scheduleRender() {
+        renderAll();
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          rafPending = false;
+          renderAll();
+        });
+      }
+
+      on(window, 'scroll', scheduleRender, { passive: true });
+      on(window, 'resize', throttle(scheduleRender, 120));
+
+      // Nodos clicables de #jw-method-track: navegan al punto exacto del paso
+      methodNodes.forEach((btn) => {
+        on(btn, 'click', () => {
+          const idx = (Number(btn.getAttribute('data-method-node')) || 1) - 1;
+          if (window.innerWidth >= 1024 && metSec) {
+            const vh = window.innerHeight || 800;
+            const scrollable = Math.max(1, metSec.offsetHeight - (vh - 72));
+            const targetP = Math.min(0.95, 0.29 + idx * 0.21);
+            const targetY = Math.max(0, metSec.offsetTop - 72 + scrollable * targetP);
+            window.scrollTo({ top: targetY, behavior: scrollBehavior() });
+          } else {
+            const target = $(`#mcard-${idx + 1}`);
+            if (target) target.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
+          }
+        });
+      });
+
+      // Cambio de idioma ES <-> EN: re-renderiza el slice exacto en el nuevo idioma sin overlays huérfanos
+      on(window, 'jw:langchange', () => {
+        if (metRefs) {
+          metRefs.steps.forEach((st) => {
+            if (st.wrap) st.wrap.classList.remove('is-typing');
+            clearTypedNode(st.typedEl);
+            st.textNode = null;
+            st.lastChars = -1;
+            st.lastLang = '';
+          });
+        }
+        renderAll();
+      });
+
+      renderAll();
     }
 
     return { init };
