@@ -635,6 +635,8 @@
 
       const currentProgress = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
       const maxProgress = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      const displayProgress = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      const MAX_STEP_PER_FRAME = 0.032; // Garantiza aparición 1 a 1 incluso con giros rápidos de rueda
 
       // Referencia de solo lectura para inspección QA (sin mutaciones ni PII)
       window.JWDataFlow = Object.freeze({
@@ -760,46 +762,46 @@
         currentProgress[1] = p;
         heroSec.setAttribute('data-kinetic-state', p >= 0.96 ? 'done' : p > 0 ? 'running' : 'idle');
 
-        // Disparar haces dorados al cruzar umbrales en ascenso
-        if (lastHeroP < 0.05 && p >= 0.05) Particles.launchAnchorBeam(0, 1, 460);
-        if (lastHeroP < 0.18 && p >= 0.18) Particles.launchAnchorBeam(1, 2, 480);
-        if (lastHeroP < 0.72 && p >= 0.72) Particles.launchAnchorBeam(2, 3, 440);
+        // Disparar haces dorados al cruzar umbrales estrictamente secuenciales
+        if (lastHeroP < 0.04 && p >= 0.04) Particles.launchAnchorBeam(0, 1, 460);
+        if (lastHeroP < 0.16 && p >= 0.16) Particles.launchAnchorBeam(1, 2, 480);
+        if (lastHeroP < 0.79 && p >= 0.79) Particles.launchAnchorBeam(2, 3, 440);
         lastHeroP = p;
 
-        const beat1 = p >= 0.05;
+        const beat1 = p >= 0.04;
         heroRefs.badges.forEach((b) => b.classList.toggle('is-energized', beat1));
         heroRefs.accents.forEach((a) => a.classList.toggle('is-energized', beat1));
-        if (heroRefs.valueWrap) heroRefs.valueWrap.classList.toggle('is-sweeping', p >= 0.05 && p < 0.25);
+        if (heroRefs.valueWrap) heroRefs.valueWrap.classList.toggle('is-sweeping', p >= 0.04 && p < 0.16);
         heroRefs.subtitles.forEach((s) => s.classList.toggle('is-visible', beat1));
 
-        const beat2 = p >= 0.18;
+        const beat2 = p >= 0.16;
         if (heroRefs.mockup) {
           heroRefs.mockup.classList.toggle('is-visible', beat2);
-          heroRefs.mockup.classList.toggle('is-sweeping', p >= 0.18 && p < 0.42);
+          heroRefs.mockup.classList.toggle('is-sweeping', p >= 0.16 && p < 0.28);
         }
 
-        // 6 barras crecen 1 a 1 en [0.26, 0.56]
+        // 6 barras crecen estrictamente 1 a 1 en [0.26, 0.56]
         heroRefs.bars.forEach((bar, i) => {
           const threshold = 0.26 + i * 0.05;
           bar.classList.toggle('is-grown', p >= threshold);
         });
 
-        // KPIs del dashboard cuentan 1:1 con el scroll en [0.52, 0.76]
-        const kpi1P = easeOutCubic(sliceP(p, 0.52, 0.72));
-        const kpi2P = easeOutCubic(sliceP(p, 0.58, 0.78));
-        if (heroRefs.dashKpis[0]) heroRefs.dashKpis[0].classList.toggle('is-visible', p >= 0.52);
-        if (heroRefs.dashKpis[1]) heroRefs.dashKpis[1].classList.toggle('is-visible', p >= 0.58);
+        // KPIs del dashboard 1 a 1 sin solapamiento: KPI 1 [0.58..0.67], KPI 2 [0.68..0.77]
+        const kpi1P = easeOutCubic(sliceP(p, 0.58, 0.67));
+        const kpi2P = easeOutCubic(sliceP(p, 0.68, 0.77));
+        if (heroRefs.dashKpis[0]) heroRefs.dashKpis[0].classList.toggle('is-visible', p >= 0.58);
+        if (heroRefs.dashKpis[1]) heroRefs.dashKpis[1].classList.toggle('is-visible', p >= 0.68);
         if (heroRefs.revKpi) heroRefs.revKpi.textContent = `+$${Math.round(124 * kpi1P)}K`;
         if (heroRefs.effKpi) heroRefs.effKpi.textContent = `${(94.2 * kpi2P).toFixed(1)}%`;
 
-        // CTAs y 3 mini-métricas
-        if (heroRefs.cta) heroRefs.cta.classList.toggle('is-visible', p >= 0.72);
-        if (heroRefs.statsWrap) heroRefs.statsWrap.classList.toggle('is-visible', p >= 0.78);
+        // CTAs [0.79] y luego 3 mini-métricas 1 a 1 [0.84, 0.88, 0.92]
+        if (heroRefs.cta) heroRefs.cta.classList.toggle('is-visible', p >= 0.79);
+        if (heroRefs.statsWrap) heroRefs.statsWrap.classList.toggle('is-visible', p >= 0.84);
         heroRefs.statItems.forEach((st, idx) => {
-          st.classList.toggle('is-visible', p >= 0.78 + idx * 0.05);
+          st.classList.toggle('is-visible', p >= 0.84 + idx * 0.04);
         });
 
-        if (conduits[1]) conduits[1].classList.toggle('is-lit', p >= 0.92);
+        if (conduits[1]) conduits[1].classList.toggle('is-lit', p >= 0.95);
       }
 
       function renderImpacto(p) {
@@ -809,8 +811,9 @@
 
         if (impRefs.header) impRefs.header.classList.toggle('is-revealed', p >= 0.04);
 
+        // 4 KPIs estrictamente 1 a 1 sin solaparse: [0.10..0.30], [0.31..0.51], [0.52..0.72], [0.73..0.93]
         impRefs.items.forEach((item, idx) => {
-          const start = 0.12 + idx * 0.19;
+          const start = 0.10 + idx * 0.21;
           const end = start + 0.20;
           const localP = sliceP(p, start, end);
           const revealed = p >= start;
@@ -824,12 +827,12 @@
             const plusReady = localP >= 0.95;
             item.el.classList.toggle('is-plus-ready', plusReady);
             if (item.plusEl) {
-              item.plusEl.classList.toggle('is-pop', plusReady && p < end + 0.08);
+              item.plusEl.classList.toggle('is-pop', plusReady && p < end + 0.06);
             }
           }
         });
 
-        if (conduits[2]) conduits[2].classList.toggle('is-lit', p >= 0.92);
+        if (conduits[2]) conduits[2].classList.toggle('is-lit', p >= 0.95);
       }
 
       function renderDiferencial(p) {
@@ -839,22 +842,23 @@
 
         if (difRefs.header) difRefs.header.classList.toggle('is-revealed', p >= 0.04);
 
-        const pillarStarts = [0.12, 0.38, 0.64];
+        // Pilar 01 [0.10..0.24] -> Circuito 1 [0.28] -> Pilar 02 [0.36..0.50] -> Circuito 2 [0.54] -> Pilar 03 [0.62..0.76] -> Cita [0.84]
+        const pillarStarts = [0.10, 0.36, 0.62];
         difRefs.pillars.forEach((el, idx) => {
           const s = pillarStarts[idx];
           el.classList.toggle('is-revealed', p >= s);
           el.classList.toggle('is-icon', p >= s + 0.04);
           el.classList.toggle('is-title', p >= s + 0.08);
           el.classList.toggle('is-desc', p >= s + 0.12);
-          el.classList.toggle('is-flashing', p >= s && p < s + 0.18);
+          el.classList.toggle('is-flashing', p >= s && p < s + 0.16);
           el.classList.toggle('is-elevated', p >= 0.84);
         });
 
-        if (difRefs.circuits[0]) difRefs.circuits[0].classList.toggle('is-traced', p >= 0.30);
-        if (difRefs.circuits[1]) difRefs.circuits[1].classList.toggle('is-traced', p >= 0.56);
+        if (difRefs.circuits[0]) difRefs.circuits[0].classList.toggle('is-traced', p >= 0.28);
+        if (difRefs.circuits[1]) difRefs.circuits[1].classList.toggle('is-traced', p >= 0.54);
         if (difRefs.quote) difRefs.quote.classList.toggle('is-revealed', p >= 0.84);
 
-        if (conduits[3]) conduits[3].classList.toggle('is-lit', p >= 0.92);
+        if (conduits[3]) conduits[3].classList.toggle('is-lit', p >= 0.94);
       }
 
       function renderServicios(p) {
@@ -864,8 +868,9 @@
 
         if (servRefs.header) servRefs.header.classList.toggle('is-revealed', p >= 0.04);
 
+        // 6 tarjetas estrictamente 1 a 1 sin solaparse: ventanas exclusivas de 0.14 en [0.08..0.92]
         servRefs.cards.forEach((card, idx) => {
-          const s = 0.10 + idx * 0.13;
+          const s = 0.08 + idx * 0.14;
           card.classList.toggle('is-revealed', p >= s);
           card.classList.toggle('is-icon', p >= s + 0.03);
           card.classList.toggle('is-title', p >= s + 0.06);
@@ -873,8 +878,8 @@
           card.classList.toggle('is-flashing', p >= s && p < s + 0.12);
         });
 
-        if (servRefs.mesh) servRefs.mesh.classList.toggle('is-linked', p >= 0.90);
-        if (conduits[4]) conduits[4].classList.toggle('is-lit', p >= 0.90);
+        if (servRefs.mesh) servRefs.mesh.classList.toggle('is-linked', p >= 0.93);
+        if (conduits[4]) conduits[4].classList.toggle('is-lit', p >= 0.93);
       }
 
       function renderMetodologia(p) {
@@ -969,14 +974,14 @@
         return clamp01((vh * 0.88 - rect.top) / Math.max(1, rect.height * 0.72));
       }
 
-      function renderAll() {
+      function sampleTargets() {
         const raw1 = heroSec ? computeSceneProgress(heroSec, 1) : 1;
         const raw2 = impactoSec ? computeSceneProgress(impactoSec, 2) : 1;
         const raw3 = difSec ? computeSceneProgress(difSec, 3) : 1;
         const raw4 = servSec ? computeSceneProgress(servSec, 4) : 1;
         const raw5 = metSec ? computeSceneProgress(metSec, 5) : 1;
 
-        // Patrón Monotonic High-Water Mark: avanza 1:1 al bajar y nunca retrocede al subir (solo reinicia al recargar)
+        // Patrón Monotonic High-Water Mark: avanza 1 a 1 al bajar y nunca retrocede al subir (solo reinicia al recargar)
         maxProgress[1] = Math.max(maxProgress[1], raw1);
         maxProgress[2] = Math.max(maxProgress[2], raw2);
         maxProgress[3] = Math.max(maxProgress[3], raw3);
@@ -989,23 +994,54 @@
           maxProgress[3] = 1;
           maxProgress[4] = 1;
         }
-
-        renderHero(maxProgress[1]);
-        renderImpacto(maxProgress[2]);
-        renderDiferencial(maxProgress[3]);
-        renderServicios(maxProgress[4]);
-        renderMetodologia(maxProgress[5]);
       }
 
-      let rafPending = false;
+      function applyDisplay(instant) {
+        let needsMore = false;
+        for (let i = 1; i <= 5; i++) {
+          const target = maxProgress[i];
+          if (instant || displayProgress[i] >= target) {
+            displayProgress[i] = target;
+          } else {
+            const diff = target - displayProgress[i];
+            if (diff <= 0.002) {
+              displayProgress[i] = target;
+            } else {
+              displayProgress[i] = Math.min(target, displayProgress[i] + Math.min(MAX_STEP_PER_FRAME, Math.max(0.006, diff * 0.22)));
+              if (displayProgress[i] < target) needsMore = true;
+            }
+          }
+        }
+
+        renderHero(displayProgress[1]);
+        renderImpacto(displayProgress[2]);
+        renderDiferencial(displayProgress[3]);
+        renderServicios(displayProgress[4]);
+        renderMetodologia(displayProgress[5]);
+        return needsMore;
+      }
+
+      let rafId = 0;
+      function tickChase() {
+        rafId = 0;
+        sampleTargets();
+        const needsMore = applyDisplay(false);
+        if (needsMore) {
+          rafId = requestAnimationFrame(tickChase);
+        }
+      }
+
       function scheduleRender() {
-        renderAll();
-        if (rafPending) return;
-        rafPending = true;
-        requestAnimationFrame(() => {
-          rafPending = false;
-          renderAll();
-        });
+        sampleTargets();
+        const needsMore = applyDisplay(false);
+        if (needsMore && !rafId) {
+          rafId = requestAnimationFrame(tickChase);
+        }
+      }
+
+      function renderAll() {
+        sampleTargets();
+        applyDisplay(true);
       }
 
       on(window, 'scroll', scheduleRender, { passive: true });
