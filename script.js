@@ -634,6 +634,7 @@
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const currentProgress = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      const maxProgress = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
 
       // Referencia de solo lectura para inspección QA (sin mutaciones ni PII)
       window.JWDataFlow = Object.freeze({
@@ -969,18 +970,31 @@
       }
 
       function renderAll() {
-        const vh = window.innerHeight || 800;
-        const p1 = heroSec ? computeSceneProgress(heroSec, 1) : 1;
-        const p2 = impactoSec ? computeSceneProgress(impactoSec, 2) : 1;
-        const p3 = difSec ? computeSceneProgress(difSec, 3) : 1;
-        const p4 = servSec ? computeSceneProgress(servSec, 4) : 1;
-        const p5 = metSec ? computeSceneProgress(metSec, 5) : 1;
+        const raw1 = heroSec ? computeSceneProgress(heroSec, 1) : 1;
+        const raw2 = impactoSec ? computeSceneProgress(impactoSec, 2) : 1;
+        const raw3 = difSec ? computeSceneProgress(difSec, 3) : 1;
+        const raw4 = servSec ? computeSceneProgress(servSec, 4) : 1;
+        const raw5 = metSec ? computeSceneProgress(metSec, 5) : 1;
 
-        renderHero(p1);
-        renderImpacto(p2);
-        renderDiferencial(p3);
-        renderServicios(p4);
-        renderMetodologia(p5);
+        // Patrón Monotonic High-Water Mark: avanza 1:1 al bajar y nunca retrocede al subir (solo reinicia al recargar)
+        maxProgress[1] = Math.max(maxProgress[1], raw1);
+        maxProgress[2] = Math.max(maxProgress[2], raw2);
+        maxProgress[3] = Math.max(maxProgress[3], raw3);
+        maxProgress[4] = Math.max(maxProgress[4], raw4);
+        maxProgress[5] = Math.max(maxProgress[5], raw5);
+
+        if (maxProgress[5] >= 0.94) {
+          maxProgress[1] = 1;
+          maxProgress[2] = 1;
+          maxProgress[3] = 1;
+          maxProgress[4] = 1;
+        }
+
+        renderHero(maxProgress[1]);
+        renderImpacto(maxProgress[2]);
+        renderDiferencial(maxProgress[3]);
+        renderServicios(maxProgress[4]);
+        renderMetodologia(maxProgress[5]);
       }
 
       let rafPending = false;
