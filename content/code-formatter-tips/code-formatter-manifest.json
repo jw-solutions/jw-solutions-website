@@ -1685,7 +1685,7 @@
       ],
       "date": "2026-12-04",
       "published_at": "2026-12-04",
-      "status": "COMPILED",
+      "status": "DEPLOYED",
       "locales": [
         "es",
         "de",
@@ -1805,6 +1805,41 @@
           ],
           "file": "published/java-21-virtual-threads-structured-concurrency.pt-PT.md",
           "sha256": "4ba4b9e26103e817640cf1afa61fa5a70b27f206200298e21e6abd8a542fde0a"
+        }
+      },
+      "deployed_at": "2026-12-04T08:31:32.214Z",
+      "indexnow_pinged_at": "2026-12-04T08:31:33.345Z",
+      "syndication": {
+        "devto": {
+          "status": "published",
+          "id": 5182206,
+          "url": "https://dev.to/jwsolutions/java-21-structured-concurrency-and-virtual-threads-for-clean-code-532f",
+          "publishedAt": "2026-12-04T08:31:33.703Z"
+        },
+        "social": {
+          "bluesky": {
+            "status": "published",
+            "uri": "at://did:plc:5jwsbtfbjrgzgnvphjcxaqgi/app.bsky.feed.post/3n3teu5oive27",
+            "cid": "bafyreihcxaywu5wirjjknkurgqo6lnfwfzbjxxiru3tms4ng6nikfb77ki",
+            "publishedAt": "2026-12-04T08:31:35.830Z"
+          },
+          "telegram": {
+            "status": "published",
+            "messageId": 15,
+            "publishedAt": "2026-12-04T08:31:38.962Z"
+          },
+          "discord": {
+            "status": "published",
+            "messageId": "1578327924405182556",
+            "publishedAt": "2026-12-04T08:31:41.305Z"
+          },
+          "github_discussions": {
+            "status": "published",
+            "id": "D_kwDOSheTeM4ArwJD",
+            "url": "https://github.com/jw-solutions/jw-solutions-website/discussions/31",
+            "number": 31,
+            "publishedAt": "2026-12-04T08:31:44.421Z"
+          }
         }
       }
     }
