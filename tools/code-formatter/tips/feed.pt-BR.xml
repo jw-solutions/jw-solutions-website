@@ -5,7 +5,7 @@
     <link>https://jw-solutions.com/tools/code-formatter/</link>
     <description>Practical syntax guides, refactoring patterns and Auto-Doc AI workflows.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Thu, 26 Nov 2026 22:57:16 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 08:30:56 +0000</lastBuildDate>
     <image>
       <url>https://jw-solutions.com/assets/images/og/code-formatter-default.png</url>
       <title>Code Formatter &amp; Auto-Doc AI — Technical Tips</title>
@@ -19,6 +19,27 @@
     <atom:link rel="alternate" type="application/rss+xml" hreflang="fr" href="https://jw-solutions.com/tools/code-formatter/tips/feed.fr.xml"/>
     <atom:link rel="alternate" type="application/rss+xml" hreflang="de" href="https://jw-solutions.com/tools/code-formatter/tips/feed.de.xml"/>
     <atom:link rel="alternate" type="application/rss+xml" hreflang="it" href="https://jw-solutions.com/tools/code-formatter/tips/feed.it.xml"/>
+    <item>
+      <title>Java 21+: Concorrência Estruturada e Virtual Threads para Código Limpo</title>
+      <link>https://jw-solutions.com/tools/code-formatter/tips/java/java-21-virtual-threads-structured-concurrency/pt-BR/</link>
+      <guid isPermaLink="true">https://jw-solutions.com/tools/code-formatter/tips/java/java-21-virtual-threads-structured-concurrency/pt-BR/</guid>
+      <pubDate>Fri, 04 Dec 2026 14:00:00 +0000</pubDate>
+      <category>JAVA</category>
+      <media:content url="https://jw-solutions.com/assets/images/og/tips/java-21-virtual-threads-structured-concurrency-pt-BR.png" medium="image" />
+      <description>Aprenda a refatorar código legado baseado em threads pesadas e callbacks usando Virtual Threads e Structured Concurrency no Java 21+.</description>
+      <content:encoded><![CDATA[<p>Aprenda a refatorar código legado baseado em threads pesadas e callbacks usando Virtual Threads e Structured Concurrency no Java 21+.</p><pre><code>// Código herdado antes do Java 21
+public class LegacyOrderProcessor {
+    private final ExecutorService executor = Executors.newFixedThreadPool(10);
+
+    public OrderDetails processOrder(String orderId) throws Exception {
+        Future&lt;Customer&gt; custFuture = executor.submit(() -&gt; fetchCustomer(orderId));
+        Future&lt;List&lt;Item&gt;&gt; itemsFuture = executor.submit(() -&gt; fetchItems(orderId));
+        
+        // Bloqueante e propenso a erros de manipulação de exceções
+        return new OrderDetails(custFuture.get(), itemsFuture.get());
+    }
+}</code></pre><p><a href="https://jw-solutions.com/tools/code-formatter/tips/java/java-21-virtual-threads-structured-concurrency/pt-BR/">Java 21+: Concorrência Estruturada e Virtual Threads para Código Limpo</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>RFC 8259 e JSON Schema: Configurações Estritas para Auto-Doc AI</title>
       <link>https://jw-solutions.com/tools/code-formatter/tips/json-yaml/json-schema-auto-doc-ai-configuration-formatting/pt-BR/</link>

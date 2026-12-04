@@ -128,7 +128,7 @@ public sealed interface Response permits Response.Success, Response.Error {
         <p><a class="cf-btn cf-btn--primary cf-fix__cta" href="https://jw-solutions.com/tools/code-formatter/?lang=de&amp;snippet=public%20sealed%20interface%20Result%3CT%3E%20permits%20Result.Success%2C%20Result.Error%20%7B%0A%20%20%20%20record%20Success%3CT%3E%28T%20data%29%20implements%20Result%3CT%3E%20%7B%7D%0A%20%20%20%20record%20Error%3CT%3E%28String%20message%29%20implements%20Result%3CT%3E%20%7B%7D%0A%0A%20%20%20%20static%20%3CT%3E%20String%20handle%28Result%3CT%3E%20result%29%20%7B%0A%20%20%20%20%20%20%20%20return%20switch%20%28result%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20case%20Success%3CT%3E%20s%20-%3E%20%22Success%3A%20%22%20%2B%20s.data%28%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20case%20Error%3CT%3E%20e%20-%3E%20%22Error%3A%20%22%20%2B%20e.message%28%29%3B%0A%20%20%20%20%20%20%20%20%7D%3B%0A%20%20%20%20%7D%0A%7D">Snippet im Formatter testen</a></p>
         <p><a class="cf-nav__link" href="https://jw-solutions.com/tools/code-formatter/fix/java-reached-end-of-file-while-parsing/?lang=de">Fehlerbehebungs-Guide ansehen: reached end of file while parsing in Java 21 beheben</a></p>
         <h2 class="cf-tip__h">Verwandte Tipps</h2>
-        <ul class="cf-fix__list"><li class="cf-card"><a href="https://jw-solutions.com/tools/code-formatter/tips/python/python-312-pep8-tips/de/">PEP 8 in Python 3.12: lesbare match/case-Blöcke schreiben</a></li><li class="cf-card"><a href="https://jw-solutions.com/tools/code-formatter/tips/javascript/typescript-modern-operators/de/">Modernes TypeScript: ?., ?? und satisfies ohne Formatierungsfehler</a></li><li class="cf-card"><a href="https://jw-solutions.com/tools/code-formatter/tips/sql-dax/sql-dax-optimization-basics/de/">SQL und DAX: drei Gewohnheiten für schnelle, lesbare Abfragen</a></li></ul>
+        <ul class="cf-fix__list"><li class="cf-card"><a href="https://jw-solutions.com/tools/code-formatter/tips/java/java-21-virtual-threads-structured-concurrency/de/">Java 21+: Strukturierte Concurrency und Virtual Threads für sauberen Code</a></li><li class="cf-card"><a href="https://jw-solutions.com/tools/code-formatter/tips/python/python-312-pep8-tips/de/">PEP 8 in Python 3.12: lesbare match/case-Blöcke schreiben</a></li><li class="cf-card"><a href="https://jw-solutions.com/tools/code-formatter/tips/javascript/typescript-modern-operators/de/">Modernes TypeScript: ?., ?? und satisfies ohne Formatierungsfehler</a></li></ul>
       </div>
     </section>
   </main>
@@ -205,6 +205,10 @@ public sealed interface Response permits Response.Success, Response.Error {
       <div id="cf-tips-viewport" class="cf-tips-viewport" role="region" data-i18n-aria="tipsCarouselAria" aria-label="Carrusel de guías técnicas">
         <div id="cf-tips-track" class="cf-tips-track">
           <!-- CF_TIPS_FALLBACK_START -->
+          <article class="cf-card cf-tip-carousel-card">
+            <div class="cf-tip-carousel-card__head"><span class="cf-lang-badge">JAVA</span><time class="cf-tip-carousel-card__date" datetime="2026-12-04">2026-12-04</time></div>
+            <h3 class="cf-tip-carousel-card__title"><a href="../../../../tips/java/java-21-virtual-threads-structured-concurrency/de/">Java 21+: Strukturierte Concurrency und Virtual Threads für sauberen Code</a></h3>
+          </article>
           <article class="cf-card cf-tip-carousel-card">
             <div class="cf-tip-carousel-card__head"><span class="cf-lang-badge">JSON</span><time class="cf-tip-carousel-card__date" datetime="2026-11-26">2026-11-26</time></div>
             <h3 class="cf-tip-carousel-card__title"><a href="../../../../tips/json-yaml/json-schema-auto-doc-ai-configuration-formatting/de/">RFC 8259 und JSON Schema: Strikte Konfigurationen für Auto-Doc AI</a></h3>

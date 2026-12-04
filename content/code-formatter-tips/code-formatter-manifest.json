@@ -1662,6 +1662,151 @@
         }
       },
       "notified_at": "2026-11-26T22:58:28.157Z"
+    },
+    {
+      "slug": "java-21-virtual-threads-structured-concurrency",
+      "title": "Java 21+: Concurrencia Estructurada y Virtual Threads para Código Legible",
+      "language": "java",
+      "programming_language": "java",
+      "category": "Tips de Sintaxis | Buenas prácticas | Auto-Doc AI",
+      "meta_description": "Domina Java 21+ con Virtual Threads y Concurrencia Estructurada. Elimina callbacks complejos y mejora la legibilidad con Google Java Style.",
+      "summary": "Aprende a refactorizar código legado basado en hilos pesados y callbacks usando Virtual Threads y Structured Concurrency en Java 21+.",
+      "related_fix_slug": "java-reached-end-of-file-while-parsing",
+      "interactive_snippet": "public record UserData(String id, String name) {}\n\npublic class UserService {\n    public UserData fetchUser(String id) throws Exception {\n        try (var scope = new java.util.concurrent.StructuredTaskScope.ShutdownOnFailure()) {\n            var userTask = scope.fork(() -> \"User-\" + id);\n            scope.join();\n            scope.throwIfFailed();\n            return new UserData(id, userTask.get());\n        }\n    }\n}",
+      "faq": [
+        {
+          "q": "¿Por qué debo usar Virtual Threads en lugar de hilos tradicionales de SO?",
+          "a": "Los hilos virtuales son gestionados por la máquina virtual de Java (JVM) y no por el sistema operativo, lo que permite crear millones de ellos simultáneamente con un consumo mínimo de memoria, eliminando la necesidad de pools de hilos complejos."
+        },
+        {
+          "q": "¿Cómo ayuda StructuredTaskScope a prevenir fugas de hilos?",
+          "a": "StructuredTaskScope aplica un límite estricto al ciclo de vida de las subtareas concurrentes. Ningún hilo hijo puede escapar del bloque `try-with-resources`, garantizando que todas las tareas terminen o se cancelen antes de salir del ámbito."
+        }
+      ],
+      "date": "2026-12-04",
+      "published_at": "2026-12-04",
+      "status": "COMPILED",
+      "locales": [
+        "es",
+        "de",
+        "en",
+        "fr",
+        "it",
+        "pt-BR",
+        "pt-PT"
+      ],
+      "file": "published/java-21-virtual-threads-structured-concurrency.md",
+      "sha256": "0e40736ba4f5899c11bb4a21f02eaef52072c7b8ac8fb05b90843a50a0567f89",
+      "translations": {
+        "de": {
+          "title": "Java 21+: Strukturierte Concurrency und Virtual Threads für sauberen Code",
+          "category": "Tips de Sintaxis | Buenas prácticas | Auto-Doc AI",
+          "meta_description": "Beherrschen Sie Java 21+ Virtual Threads und Structured Concurrency. Eliminieren Sie komplexe Callbacks mit Google Java Style.",
+          "summary": "Erfahren Sie, wie Sie alten Java-Code mit schweren Threads auf Virtual Threads und Structured Concurrency in Java 21+ umstellen.",
+          "faq": [
+            {
+              "q": "Warum sollte ich Virtual Threads anstelle traditioneller OS-Threads verwenden?",
+              "a": "Virtuelle Threads werden von der Java Virtual Machine anstelle des Betriebssystems verwaltet, wodurch Millionen davon gleichzeitig mit minimalem Speicheraufwand ausgeführt werden können."
+            },
+            {
+              "q": "Wie verhindert StructuredTaskScope Thread-Lecks?",
+              "a": "StructuredTaskScope erzwingt eine strenge Grenze für den Lebenszyklus von Unteraufgaben. Kein Kind-Thread kann dem `try-with-resources`-Block entkommen, ohne beendet oder abgebrochen zu werden."
+            }
+          ],
+          "file": "published/java-21-virtual-threads-structured-concurrency.de.md",
+          "sha256": "75c25a86bffceacd3b4b6c72ac39d5f733ce9db3cbe0b9b9bf2db03d75f86fa5"
+        },
+        "en": {
+          "title": "Java 21+: Structured Concurrency and Virtual Threads for Clean Code",
+          "category": "Tips de Sintaxis | Buenas prácticas | Auto-Doc AI",
+          "meta_description": "Master Java 21+ Virtual Threads and Structured Concurrency. Eliminate complex callbacks and improve readability with Google Java Style.",
+          "summary": "Learn how to refactor legacy thread-heavy and callback-driven code using Virtual Threads and Structured Concurrency in Java 21+.",
+          "faq": [
+            {
+              "q": "Why should I use Virtual Threads instead of traditional OS threads?",
+              "a": "Virtual threads are managed by the Java Virtual Machine rather than the operating system, allowing millions of them to run concurrently with minimal memory overhead, eliminating complex thread pools."
+            },
+            {
+              "q": "How does StructuredTaskScope prevent thread leaks?",
+              "a": "StructuredTaskScope enforces a strict boundary on the lifecycle of concurrent subtasks. No child thread can escape the `try-with-resources` block, guaranteeing all tasks complete or cancel before scope exit."
+            }
+          ],
+          "file": "published/java-21-virtual-threads-structured-concurrency.en.md",
+          "sha256": "30ab21ec78f74ba9bd87fcea469a9afe5b134bf36d6a486b6bc50e6ffde8b273"
+        },
+        "fr": {
+          "title": "Java 21+ : Concurrence Structurée et Virtual Threads pour du Code Propre",
+          "category": "Tips de Sintaxis | Buenas prácticas | Auto-Doc AI",
+          "meta_description": "Maîtrisez Java 21+ avec les Virtual Threads et la Concurrence Structurée. Éliminez les rappels complexes avec Google Java Style.",
+          "summary": "Apprenez à refactoriser du code Java hérité basé sur des threads lourds en utilisant Virtual Threads et Structured Concurrency.",
+          "faq": [
+            {
+              "q": "Pourquoi utiliser des Virtual Threads plutôt que des threads OS traditionnels ?",
+              "a": "Les threads virtuels sont gérés par la JVM et non par le système d'exploitation, permettant d'en exécuter des millions simultanément avec une surcharge mémoire minimale."
+            },
+            {
+              "q": "Comment StructuredTaskScope prévient-il les fuites de threads ?",
+              "a": "StructuredTaskScope impose une limite stricte sur le cycle de vie des sous-tâches. Aucun thread enfant ne peut s'échapper du bloc `try-with-resources` sans se terminer ou s'annuler."
+            }
+          ],
+          "file": "published/java-21-virtual-threads-structured-concurrency.fr.md",
+          "sha256": "1c1d895bbe4ce5fe3ae875208da7d5f4c4353f870167266bbf81e85d176401c3"
+        },
+        "it": {
+          "title": "Java 21+: Concorrenza Strutturata e Virtual Threads per Codice Pulito",
+          "category": "Tips de Sintaxis | Buenas prácticas | Auto-Doc AI",
+          "meta_description": "Padroneggia Java 21+ con Virtual Threads e Concorrenza Strutturata. Elimina callback complessi con Google Java Style.",
+          "summary": "Scopri come refattorizzare il codice Java legacy basato su thread pesanti usando Virtual Threads e Structured Concurrency.",
+          "faq": [
+            {
+              "q": "Perché dovrei usare i Virtual Threads anziché i thread tradizionali del SO?",
+              "a": "I virtual thread sono gestiti dalla Java Virtual Machine e non dal sistema operativo, consentendo di eseguirne milioni contemporaneamente con un sovraccarico di memoria minimo."
+            },
+            {
+              "q": "In che modo StructuredTaskScope previene le perdite di thread?",
+              "a": "StructuredTaskScope impone un limite rigoroso sul ciclo di vita delle sottoattività concorrenti. Nessun thread figlio può fuoriuscire dal blocco `try-with-resources` senza completarsi o annullarsi."
+            }
+          ],
+          "file": "published/java-21-virtual-threads-structured-concurrency.it.md",
+          "sha256": "b9e137a0e61d22609aa047d3e8ddca0330f1d2d2b9216e7c75353713dd61aec7"
+        },
+        "pt-BR": {
+          "title": "Java 21+: Concorrência Estruturada e Virtual Threads para Código Limpo",
+          "category": "Tips de Sintaxis | Buenas prácticas | Auto-Doc AI",
+          "meta_description": "Domine Java 21+ com Virtual Threads e Concorrência Estruturada. Elimine callbacks complexos e melhore a legibilidade com Google Java Style.",
+          "summary": "Aprenda a refatorar código legado baseado em threads pesadas e callbacks usando Virtual Threads e Structured Concurrency no Java 21+.",
+          "faq": [
+            {
+              "q": "Por que devo usar Virtual Threads em vez de threads tradicionais de SO?",
+              "a": "As threads virtuais são gerenciadas pela Máquina Virtual Java e não pelo sistema operacional, permitindo criar milhões delas simultaneamente com consumo mínimo de memória, eliminando complexos pools de threads."
+            },
+            {
+              "q": "Como o StructuredTaskScope evita vazamentos de threads?",
+              "a": "O StructuredTaskScope impõe um limite estrito ao ciclo de vida das subtarefas concorrentes. Nenhuma thread filha pode escapar do bloco `try-with-resources`, garantindo término ou cancelamento antes da saída do escopo."
+            }
+          ],
+          "file": "published/java-21-virtual-threads-structured-concurrency.pt-BR.md",
+          "sha256": "2fd5b8e377f6b66f2774db06d54fad88525ed5d95e3269a4f5a6335bee974a2d"
+        },
+        "pt-PT": {
+          "title": "Java 21+: Concorrência Estruturada e Virtual Threads para Código Limpo",
+          "category": "Tips de Sintaxis | Buenas prácticas | Auto-Doc AI",
+          "meta_description": "Domine o Java 21+ com Virtual Threads e Concorrência Estruturada. Elimine callbacks complexos e melhore a legibilidade com Google Java Style.",
+          "summary": "Aprenda a refatorizar código legado baseado em threads pesadas e callbacks usando Virtual Threads e Structured Concurrency no Java 21+.",
+          "faq": [
+            {
+              "q": "Porque devo usar Virtual Threads em vez de threads tradicionais de SO?",
+              "a": "As threads virtuais são geridas pela Máquina Virtual Java e não pelo sistema operativo, permitindo criar milhões delas em simultâneo com consumo mínimo de memória, eliminando pools de threads complexos."
+            },
+            {
+              "q": "Como é que o StructuredTaskScope evita fugas de threads?",
+              "a": "O StructuredTaskScope impõe um limite estrito ao ciclo de vida das subtarefas concorrentes. Nenhuma thread filha pode escapar do bloco `try-with-resources`, garantindo término ou cancelamento antes da saída do âmbito."
+            }
+          ],
+          "file": "published/java-21-virtual-threads-structured-concurrency.pt-PT.md",
+          "sha256": "4ba4b9e26103e817640cf1afa61fa5a70b27f206200298e21e6abd8a542fde0a"
+        }
+      }
     }
   ]
 }
