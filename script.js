@@ -2476,6 +2476,61 @@
     return { init };
   })();
 
+  const EcosystemFormatterIcon = (() => {
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    function buildCfIcon() {
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('class', 'eco-logo');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'none');
+      svg.setAttribute('stroke', 'currentColor');
+      svg.setAttribute('stroke-width', '1.6');
+      svg.setAttribute('aria-hidden', 'true');
+
+      const rect = document.createElementNS(SVG_NS, 'rect');
+      rect.setAttribute('x', '2');
+      rect.setAttribute('y', '2');
+      rect.setAttribute('width', '20');
+      rect.setAttribute('height', '20');
+      rect.setAttribute('rx', '5');
+      svg.appendChild(rect);
+
+      const left = document.createElementNS(SVG_NS, 'path');
+      left.setAttribute('d', 'M8 7C6.6 7 6.3 7.8 6.3 9v1.5c0 .9-.6 1.3-1.3 1.5.7.2 1.3.6 1.3 1.5V15c0 1.2.3 2 1.7 2');
+      left.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(left);
+
+      const right = document.createElementNS(SVG_NS, 'path');
+      right.setAttribute('d', 'M16 7c1.4 0 1.7.8 1.7 2v1.5c0 .9.6 1.3 1.3 1.5-.7.2-1.3.6-1.3 1.5V15c0 1.2-.3 2-1.7 2');
+      right.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(right);
+
+      const txt = document.createElementNS(SVG_NS, 'text');
+      txt.setAttribute('x', '12');
+      txt.setAttribute('y', '12.4');
+      txt.setAttribute('text-anchor', 'middle');
+      txt.setAttribute('dominant-baseline', 'central');
+      txt.setAttribute('fill', 'currentColor');
+      txt.setAttribute('stroke', 'none');
+      txt.setAttribute('font-size', '6.4');
+      txt.setAttribute('font-weight', '800');
+      txt.textContent = 'CF';
+      svg.appendChild(txt);
+
+      return svg;
+    }
+
+    function init() {
+      $$('#ecosystem-strip [data-eco-icon="formatter"]').forEach(slot => {
+        while (slot.firstChild) slot.removeChild(slot.firstChild);
+        slot.appendChild(buildCfIcon());
+      });
+    }
+
+    return { init };
+  })();
+
   function hideDecorativeIcons() {
     $$('i.fas, i.fab').forEach(icon => icon.setAttribute('aria-hidden', 'true'));
   }
@@ -2487,7 +2542,8 @@
     const modules = [
       LangSwitcher, MobileMenu, HeaderScroll, Particles,
       FAQAccordion, ScrollMotion, Spotlight, SceneOrchestrator, BackToTop, Forms, SmoothScroll, LazyImages,
-      CurrentYear, Analytics, Consent, LegalModals, FxCalculator, FxQuickAccess, MobileCTABar, PWA, Featured
+      CurrentYear, Analytics, Consent, LegalModals, FxCalculator, FxQuickAccess, MobileCTABar, PWA, Featured,
+      EcosystemFormatterIcon
     ];
 
     // Cada módulo se aísla: un fallo no impide inicializar los demás
