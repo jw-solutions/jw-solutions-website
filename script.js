@@ -174,21 +174,26 @@
   const MobileMenu = (() => {
     let isOpen = false;
 
-    function toggle() {
+    function setOpen(nextState) {
       const toggleBtn = $('#mobile-toggle');
       const nav = $('#nav');
       if (!toggleBtn || !nav) return;
 
-      isOpen = !isOpen;
+      isOpen = Boolean(nextState);
       toggleBtn.classList.toggle('active', isOpen);
-      toggleBtn.setAttribute('aria-expanded', isOpen);
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
       nav.classList.toggle('active', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
+      nav.classList.toggle('is-open', isOpen);
+      document.body.classList.toggle('nav-open', isOpen);
+    }
+
+    function toggle() {
+      setOpen(!isOpen);
     }
 
     function close() {
       if (!isOpen) return;
-      toggle();
+      setOpen(false);
     }
 
     function init() {
@@ -202,9 +207,20 @@
         on(link, 'click', close);
       });
 
+      // Close on outside click
+      on(document, 'click', (e) => {
+        if (!isOpen) return;
+        if (!e.target.closest('#nav') && !e.target.closest('#header')) {
+          close();
+        }
+      });
+
       // Close on Escape key
       on(document, 'keydown', (e) => {
-        if (e.key === 'Escape' && isOpen) close();
+        if (e.key === 'Escape' && isOpen) {
+          close();
+          if (toggleBtn) toggleBtn.focus();
+        }
       });
 
       // Close on resize to desktop (sincronizado con breakpoint 992px del header ejecutivo)
@@ -213,7 +229,7 @@
       }, 250));
     }
 
-    return { init };
+    return { init, close };
   })();
 
   /* ─────────────────────────────────────────────────────────────────────────────
@@ -794,11 +810,14 @@
         if (heroRefs.revKpi) heroRefs.revKpi.textContent = `+$${Math.round(124 * kpi1P)}K`;
         if (heroRefs.effKpi) heroRefs.effKpi.textContent = `${(94.2 * kpi2P).toFixed(1)}%`;
 
-        // CTAs [0.79] y luego 3 mini-métricas 1 a 1 [0.84, 0.88, 0.92]
-        if (heroRefs.cta) heroRefs.cta.classList.toggle('is-visible', p >= 0.79);
-        if (heroRefs.statsWrap) heroRefs.statsWrap.classList.toggle('is-visible', p >= 0.84);
+        // CTAs y mini-métricas: en móvil (<768px) visibles desde el inicio para evitar vacío negro antes del dashboard
+        const isMobileHero = window.innerWidth < 768;
+        const ctaThreshold = isMobileHero ? 0.10 : 0.79;
+        const statsBase = isMobileHero ? 0.16 : 0.84;
+        if (heroRefs.cta) heroRefs.cta.classList.toggle('is-visible', p >= ctaThreshold);
+        if (heroRefs.statsWrap) heroRefs.statsWrap.classList.toggle('is-visible', p >= statsBase);
         heroRefs.statItems.forEach((st, idx) => {
-          st.classList.toggle('is-visible', p >= 0.84 + idx * 0.04);
+          st.classList.toggle('is-visible', p >= statsBase + idx * 0.04);
         });
 
         if (conduits[1]) conduits[1].classList.toggle('is-lit', p >= 0.95);
