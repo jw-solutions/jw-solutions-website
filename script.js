@@ -2075,13 +2075,13 @@
     const HASHES = ['#calculadora', '#fx-calc'];
     const HINTS = {
       es: {
-        ios: 'En Safari: pulsa Compartir ⎘ y luego «Añadir a la pantalla de inicio» ➕.',
-        other: 'Abre el menú del navegador y elige «Instalar app» o «Añadir a la pantalla de inicio». Para volver rápido, guarda esta página en favoritos: jw-solutions.com/#calculadora',
+        ios: 'En Safari: pulsa Compartir ⎘ y luego «Añadir a la pantalla de inicio» ➕, o abre directo https://ratecents.jw-solutions.com/.',
+        other: 'Abre el menú del navegador y elige «Instalar app» o «Añadir a la pantalla de inicio». Para volver rápido, guarda en favoritos: https://ratecents.jw-solutions.com/',
         done: 'Acceso rápido instalado.'
       },
       en: {
-        ios: 'In Safari: tap Share ⎘ and then “Add to Home Screen” ➕.',
-        other: 'Open the browser menu and choose “Install app” or “Add to Home Screen”. To return quickly, bookmark: jw-solutions.com/#calculadora',
+        ios: 'In Safari: tap Share ⎘ and then “Add to Home Screen” ➕, or open https://ratecents.jw-solutions.com/ directly.',
+        other: 'Open the browser menu and choose “Install app” or “Add to Home Screen”. To return quickly, bookmark: https://ratecents.jw-solutions.com/',
         done: 'Quick access installed.'
       }
     };
