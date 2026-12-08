@@ -80,8 +80,9 @@
       "url": "https://jw-solutions.com/blog/gobernanza-datos-ligera-pymes-catalogo-metricas/",
       "notification": {
         "event_id": "jw-blog-20261208-gobernanza-datos-ligera-pymes-catalogo-metricas",
-        "status": "PENDING",
-        "attempts": 0
+        "status": "NOTIFIED",
+        "attempts": 1,
+        "last_attempt": "2026-12-08T03:16:17.591Z"
       }
     }
   ]
