@@ -2,9 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jw-solutions.com/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://jw-solutions.com/blog/gobernanza-datos-ligera-pymes-catalogo-metricas/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://jw-solutions.com/blog/procesamiento-facturas-pdf-n8n-ia/</loc>

@@ -1,6 +1,21 @@
 {
   "articles": [
     {
+      "slug": "gobernanza-datos-ligera-pymes-catalogo-metricas",
+      "date": "2026-12-08",
+      "tag": "Estrategia Data-Driven",
+      "status": "published",
+      "featured": true,
+      "es": {
+        "title": "Gobernanza de Datos Ligera para PYMEs: Define Métricas Únicas y Evita el Caos",
+        "excerpt": "Implementa un marco de gobernanza de datos ligero para tu PYME. Centraliza definiciones, asigna responsables y garantiza datos confiables sin proyectos costosos."
+      },
+      "en": {
+        "title": "Lightweight Data Governance for SMEs: Define Single Source Metrics Without Software",
+        "excerpt": "Implement a lightweight data governance framework for your SME. Centralize definitions, assign roles, and ensure reliable data without expensive enterprise tools."
+      }
+    },
+    {
       "slug": "procesamiento-facturas-pdf-n8n-ia",
       "date": "2026-12-01",
       "tag": "Automatización",

@@ -72,6 +72,17 @@
         "attempts": 1,
         "last_attempt": "2026-12-01T04:20:50.295Z"
       }
+    },
+    {
+      "slug": "gobernanza-datos-ligera-pymes-catalogo-metricas",
+      "status": "COMPILED",
+      "published_at": "2026-12-08T14:00:00Z",
+      "url": "https://jw-solutions.com/blog/gobernanza-datos-ligera-pymes-catalogo-metricas/",
+      "notification": {
+        "event_id": "jw-blog-20261208-gobernanza-datos-ligera-pymes-catalogo-metricas",
+        "status": "PENDING",
+        "attempts": 0
+      }
     }
   ]
 }
