@@ -1866,7 +1866,7 @@
       ],
       "date": "2026-12-09",
       "published_at": "2026-12-09",
-      "status": "DEPLOYED",
+      "status": "NOTIFIED",
       "locales": [
         "es",
         "de",
@@ -2022,7 +2022,8 @@
             "publishedAt": "2026-12-09T00:35:40.899Z"
           }
         }
-      }
+      },
+      "notified_at": "2026-12-09T00:36:04.659Z"
     }
   ]
 }
