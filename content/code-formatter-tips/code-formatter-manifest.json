@@ -1866,7 +1866,7 @@
       ],
       "date": "2026-12-09",
       "published_at": "2026-12-09",
-      "status": "COMPILED",
+      "status": "DEPLOYED",
       "locales": [
         "es",
         "de",
@@ -1986,6 +1986,41 @@
           ],
           "file": "published/csharp-collection-expressions-spread-refactoring-analyzers.pt-PT.md",
           "sha256": "b2fe720b5c50a63a28be8d0eb8ae63ad9582c213a0d232ae04ee6c6732431909"
+        }
+      },
+      "deployed_at": "2026-12-09T00:35:26.405Z",
+      "indexnow_pinged_at": "2026-12-09T00:35:27.137Z",
+      "syndication": {
+        "devto": {
+          "status": "published",
+          "id": 5218193,
+          "url": "https://dev.to/jwsolutions/c-12-refactoring-with-collection-expressions-spread-and-net-analyzers-l3n",
+          "publishedAt": "2026-12-09T00:35:27.469Z"
+        },
+        "social": {
+          "bluesky": {
+            "status": "published",
+            "uri": "at://did:plc:5jwsbtfbjrgzgnvphjcxaqgi/app.bsky.feed.post/3n474lfzm4a27",
+            "cid": "bafyreiblv7kwli6ukp667kmiychu2ddh3vsm56pe22vunwvpdybhdvkxka",
+            "publishedAt": "2026-12-09T00:35:29.493Z"
+          },
+          "telegram": {
+            "status": "published",
+            "messageId": 16,
+            "publishedAt": "2026-12-09T00:35:32.765Z"
+          },
+          "discord": {
+            "status": "published",
+            "messageId": "1580020048565895330",
+            "publishedAt": "2026-12-09T00:35:37.868Z"
+          },
+          "github_discussions": {
+            "status": "published",
+            "id": "D_kwDOSheTeM4Ar50s",
+            "url": "https://github.com/jw-solutions/jw-solutions-website/discussions/32",
+            "number": 32,
+            "publishedAt": "2026-12-09T00:35:40.899Z"
+          }
         }
       }
     }
