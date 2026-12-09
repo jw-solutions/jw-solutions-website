@@ -94,5 +94,12 @@
   "tips/java-21-virtual-threads-structured-concurrency-fr": "d996ef84bd7468a4",
   "tips/java-21-virtual-threads-structured-concurrency-it": "c74ff096583a48da",
   "tips/java-21-virtual-threads-structured-concurrency-pt-BR": "cdfef67ae8280bce",
-  "tips/java-21-virtual-threads-structured-concurrency-pt-PT": "203fd10a770bf304"
+  "tips/java-21-virtual-threads-structured-concurrency-pt-PT": "203fd10a770bf304",
+  "tips/csharp-collection-expressions-spread-refactoring-analyzers-es": "2f01f272ddde8049",
+  "tips/csharp-collection-expressions-spread-refactoring-analyzers-de": "539a2c1e4be77031",
+  "tips/csharp-collection-expressions-spread-refactoring-analyzers-en": "37abe975863ff09a",
+  "tips/csharp-collection-expressions-spread-refactoring-analyzers-fr": "23597bb7b99758ce",
+  "tips/csharp-collection-expressions-spread-refactoring-analyzers-it": "e792b4da86e659c3",
+  "tips/csharp-collection-expressions-spread-refactoring-analyzers-pt-BR": "d3a7f1c97e136e85",
+  "tips/csharp-collection-expressions-spread-refactoring-analyzers-pt-PT": "cb5bc5f6391de2cf"
 }

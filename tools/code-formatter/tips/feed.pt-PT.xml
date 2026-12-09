@@ -5,7 +5,7 @@
     <link>https://jw-solutions.com/tools/code-formatter/</link>
     <description>Practical syntax guides, refactoring patterns and Auto-Doc AI workflows.</description>
     <language>pt-PT</language>
-    <lastBuildDate>Fri, 04 Dec 2026 08:30:56 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:34:50 +0000</lastBuildDate>
     <image>
       <url>https://jw-solutions.com/assets/images/og/code-formatter-default.png</url>
       <title>Code Formatter &amp; Auto-Doc AI — Technical Tips</title>
@@ -19,6 +19,34 @@
     <atom:link rel="alternate" type="application/rss+xml" hreflang="fr" href="https://jw-solutions.com/tools/code-formatter/tips/feed.fr.xml"/>
     <atom:link rel="alternate" type="application/rss+xml" hreflang="de" href="https://jw-solutions.com/tools/code-formatter/tips/feed.de.xml"/>
     <atom:link rel="alternate" type="application/rss+xml" hreflang="it" href="https://jw-solutions.com/tools/code-formatter/tips/feed.it.xml"/>
+    <item>
+      <title>C# 12+: Refatoração com Collection Expressions, Spread e Analisadores .NET</title>
+      <link>https://jw-solutions.com/tools/code-formatter/tips/csharp/csharp-collection-expressions-spread-refactoring-analyzers/pt-PT/</link>
+      <guid isPermaLink="true">https://jw-solutions.com/tools/code-formatter/tips/csharp/csharp-collection-expressions-spread-refactoring-analyzers/pt-PT/</guid>
+      <pubDate>Wed, 09 Dec 2026 14:00:00 +0000</pubDate>
+      <category>CSHARP</category>
+      <media:content url="https://jw-solutions.com/assets/images/og/tips/csharp-collection-expressions-spread-refactoring-analyzers-pt-PT.png" medium="image" />
+      <description>Substitua a inicialização dispersa de coleções em C# pela sintaxe unificada de Collection Expressions, elevando os padrões de qualidade de software.</description>
+      <content:encoded><![CDATA[<p>Substitua a inicialização dispersa de coleções em C# pela sintaxe unificada de Collection Expressions, elevando os padrões de qualidade de software.</p><pre><code>// Antes: Sintaxe redundante e inicializações fragmentadas
+using System;
+using System.Collections.Generic;
+
+public class TelemetryPipeline
+{
+    public List&lt;string&gt; BuildTagList(IEnumerable&lt;string&gt; baseTags, string envTag)
+    {
+        // Alocação sequencial com múltiplos passos imperativos
+        var tags = new List&lt;string&gt;();
+        if (baseTags != null)
+        {
+            tags.AddRange(baseTags);
+        }
+        tags.Add(envTag);
+        tags.AddRange(new string[] { &quot;tier:production&quot;, &quot;region:us-east&quot; });
+        return tags;
+    }
+}</code></pre><p><a href="https://jw-solutions.com/tools/code-formatter/tips/csharp/csharp-collection-expressions-spread-refactoring-analyzers/pt-PT/">C# 12+: Refatoração com Collection Expressions, Spread e Analisadores .NET</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>Java 21+: Concorrência Estruturada e Virtual Threads para Código Limpo</title>
       <link>https://jw-solutions.com/tools/code-formatter/tips/java/java-21-virtual-threads-structured-concurrency/pt-PT/</link>

@@ -1843,6 +1843,151 @@
         }
       },
       "notified_at": "2026-12-04T08:32:08.522Z"
+    },
+    {
+      "slug": "csharp-collection-expressions-spread-refactoring-analyzers",
+      "title": "C# 12+: Refactorización con Collection Expressions, Spread y .NET Analyzers",
+      "language": "csharp",
+      "programming_language": "csharp",
+      "category": "Buenas prácticas",
+      "meta_description": "Moderniza colecciones legadas en C# 12+ usando Collection Expressions, el operador spread y reglas de EditorConfig con documentación XML profesional.",
+      "summary": "Aprende a reemplazar sintaxis heterogéneas de inicialización de colecciones en C# por Collection Expressions unificadas y documentadas con estándares XML modernos.",
+      "related_fix_slug": "csharp-cs1026-closing-parenthesis-expected",
+      "interactive_snippet": "public static ReadOnlySpan<int> CombineThresholds(ReadOnlySpan<int> standard, ReadOnlySpan<int> custom)\n{\n    // Expresión de colección de C# 12+ con operador spread (..)\n    int[] combined = [.. standard, 0, .. custom];\n    return combined.AsSpan();\n}",
+      "faq": [
+        {
+          "q": "¿Qué ventaja de rendimiento ofrecen las collection expressions sobre AddRange?",
+          "a": "El compilador calcula o estima la capacidad total antes de inicializar la estructura subyacente, reduciendo realocaciones en el heap y permitiendo al runtime optimizar el acceso a memoria con Spans."
+        },
+        {
+          "q": "¿Cómo evita esta sintaxis el error CS1026 (closing parenthesis expected)?",
+          "a": "Al sustituir llamadas encadenadas y anidadas a métodos como Concat() o AddRange() por corchetes declarativos, se elimina la sobrecarga de paréntesis profundos propensa a errores tipográficos."
+        }
+      ],
+      "date": "2026-12-09",
+      "published_at": "2026-12-09",
+      "status": "COMPILED",
+      "locales": [
+        "es",
+        "de",
+        "en",
+        "fr",
+        "it",
+        "pt-BR",
+        "pt-PT"
+      ],
+      "file": "published/csharp-collection-expressions-spread-refactoring-analyzers.md",
+      "sha256": "3b5c4be220a4201cdc3ca3bad23e475cfc718a6ef976b63a5cddab19d83dacc6",
+      "translations": {
+        "de": {
+          "title": "C# 12+: Refactoring mit Collection Expressions, Spread und .NET Analyzers",
+          "category": "Buenas prácticas",
+          "meta_description": "Modernisieren Sie Legacy-C#-Code mit Collection Expressions, dem Spread-Operator und EditorConfig-Regeln, ergänzt durch präzise XML-Dokumentation.",
+          "summary": "Vereinheitlichen Sie fragmentierte Collection-Initialisierungen in C# 12+ mithilfe moderner Collection Expressions und fundierter XML-Dokumentationsstandards.",
+          "faq": [
+            {
+              "q": "Welchen Performance-Nutzen bieten Collection Expressions zur Laufzeit?",
+              "a": "Kann der Compiler die Gesamtlänge der beteiligten Quellen vorab ermitteln, wird der interne Puffer direkt mit der finalen Kapazität instanziiert, wodurch wiederholtes Neuallozieren entfällt."
+            },
+            {
+              "q": "Wie wird der Compiler-Fehler CS1026 durch dieses Muster vermieden?",
+              "a": "Da imperative Methodenaufrufe mit tiefen runden Klammern entfallen und durch eine flache Syntax in eckigen Klammern ersetzt werden, sinkt das Risiko unausgewogener Klammern erheblich."
+            }
+          ],
+          "file": "published/csharp-collection-expressions-spread-refactoring-analyzers.de.md",
+          "sha256": "7b54eb6a8467a71f50e0b43985302b206cb3eea37b2d905bc905f4466bb86e36"
+        },
+        "en": {
+          "title": "C# 12+: Refactoring with Collection Expressions, Spread, and .NET Analyzers",
+          "category": "Buenas prácticas",
+          "meta_description": "Modernize legacy C# collections using C# 12 collection expressions, spread operators, and EditorConfig analyzers with complete XML Documentation Comments.",
+          "summary": "Learn how to replace scattered legacy collection initializations with unified C# 12 collection expressions and structured XML documentation standards.",
+          "faq": [
+            {
+              "q": "What performance advantage do collection expressions provide?",
+              "a": "Roslyn inspects spread targets at compile time. Whenever inputs implement ICollection or Count properties, it precomputes total capacity to eliminate redundant array resizing allocations."
+            },
+            {
+              "q": "How does this refactoring prevent compiler error CS1026?",
+              "a": "Eliminating nested builder function calls like AddRange() and Concat() minimizes parenthesis nesting levels, drastically reducing the risk of unmatched closing parenthesis errors."
+            }
+          ],
+          "file": "published/csharp-collection-expressions-spread-refactoring-analyzers.en.md",
+          "sha256": "b74d5a57baa117ab8c6ce0ec178242e4e1958c2b544a95edafbbe1f7576f1139"
+        },
+        "fr": {
+          "title": "C# 12+ : Refactorisation avec Collection Expressions, Spread et Analyseurs .NET",
+          "category": "Buenas prácticas",
+          "meta_description": "Modernisez le code C# hérité avec les Collection Expressions, l'opérateur spread et les règles EditorConfig documentées avec XML Documentation Comments.",
+          "summary": "Découvrez comment unifier l'initialisation de collections disparates en C# 12+ grâce aux Collection Expressions et aux commentaires XML structurés.",
+          "faq": [
+            {
+              "q": "Les Collection Expressions améliorent-elles les performances mémoire ?",
+              "a": "Oui. Le compilateur Roslyn évalue la taille des collections sources dès que possible, évitant ainsi les redimensionnements successifs et réduisant la pression sur le garbage collector."
+            },
+            {
+              "q": "Comment cette syntaxe réduit-elle le risque d'erreur CS1026 ?",
+              "a": "En remplaçant les chaînes d'appels de méthodes à parenthèses multiples par des crochets simples, le risque de déséquilibre de parenthèses est drastiquement réduit."
+            }
+          ],
+          "file": "published/csharp-collection-expressions-spread-refactoring-analyzers.fr.md",
+          "sha256": "a7843fa35cf7cf03075c3ddf3327fd489de4f477642b931722bf8660bc67da00"
+        },
+        "it": {
+          "title": "C# 12+: Refactoring con Collection Expressions, Spread e Analizzatori .NET",
+          "category": "Buenas prácticas",
+          "meta_description": "Modernizza le collezioni legacy in C# 12+ con Collection Expressions, operatore spread e regole EditorConfig, corredate da commenti di documentazione XML.",
+          "summary": "Impara a convertire l'inizializzazione frammentata di collezioni in C# adottando le Collection Expressions di C# 12 e la documentazione XML formale.",
+          "faq": [
+            {
+              "q": "Quale vantaggio computazionale offre l'uso dell'operatore spread?",
+              "a": "Roslyn esamina i tipi coinvolti e, se presentano proprietà di conteggio note, calcola in anticipo la dimensione finale evitando continui ridimensionamenti del buffer."
+            },
+            {
+              "q": "In che modo questo refactoring previene l'errore CS1026?",
+              "a": "Sostituendo metodi imperativi aperti con parentesi tonde multiple con una notazione sintetica tra parentesi quadre, si azzera la possibilità di omettere parentesi di chiusura."
+            }
+          ],
+          "file": "published/csharp-collection-expressions-spread-refactoring-analyzers.it.md",
+          "sha256": "55e0d5e2834bd8845988788a47d5d8cdc43c4077277fd049030db7a720614ceb"
+        },
+        "pt-BR": {
+          "title": "C# 12+: Refatoração com Collection Expressions, Spread e Analisadores .NET",
+          "category": "Buenas prácticas",
+          "meta_description": "Modernize código legado em C# 12+ utilizando Collection Expressions, o operador spread e regras de EditorConfig com documentação XML padronizada.",
+          "summary": "Substitua inicializações heterogêneas de coleções em C# por Collection Expressions unificadas, garantindo melhor legibilidade e conformidade arquitetural.",
+          "faq": [
+            {
+              "q": "Qual o impacto de desempenho do operador spread em coleções grandes?",
+              "a": "Se o tipo propagado implementar interfaces de contagem conhecidas, o runtime calcula a capacidade final antecipadamente, mitigando realocações sucessivas de memória na heap."
+            },
+            {
+              "q": "As Collection Expressions funcionam com tipos Span<T> e ReadOnlySpan<T>?",
+              "a": "Sim. As expressões de coleção suportam spans de forma nativa e podem alocar a estrutura diretamente na pilha (stack) quando aplicável, maximizando a taxa de transferência."
+            }
+          ],
+          "file": "published/csharp-collection-expressions-spread-refactoring-analyzers.pt-BR.md",
+          "sha256": "7f28f2a46d170cad19feea92ac5535c87b67294845c67bf07bc54208f70a0efa"
+        },
+        "pt-PT": {
+          "title": "C# 12+: Refatoração com Collection Expressions, Spread e Analisadores .NET",
+          "category": "Buenas prácticas",
+          "meta_description": "Modernize código legado em C# 12+ com Collection Expressions, operador spread e regras de EditorConfig acompanhadas de documentação XML completa.",
+          "summary": "Substitua a inicialização dispersa de coleções em C# pela sintaxe unificada de Collection Expressions, elevando os padrões de qualidade de software.",
+          "faq": [
+            {
+              "q": "O operador spread aloca novos objetos intermédios durante a execução?",
+              "a": "Não. Sempre que possível, o compilador avalia o tamanho total das fontes e preenche o destino de forma direta, reduzindo a criação desnecessária de coleções temporárias."
+            },
+            {
+              "q": "Como é que esta sintaxe previne erros de compilação como o CS1026?",
+              "a": "Ao prescindir de chamadas encadeadas repletas de parênteses curvos, minimiza-se a probabilidade de esquecer um parêntesis de fecho durante a composição de coleções."
+            }
+          ],
+          "file": "published/csharp-collection-expressions-spread-refactoring-analyzers.pt-PT.md",
+          "sha256": "b2fe720b5c50a63a28be8d0eb8ae63ad9582c213a0d232ae04ee6c6732431909"
+        }
+      }
     }
   ]
 }

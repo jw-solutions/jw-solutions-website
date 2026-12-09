@@ -5,7 +5,7 @@
     <link>https://jw-solutions.com/tools/code-formatter/</link>
     <description>Practical syntax guides, refactoring patterns and Auto-Doc AI workflows.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 04 Dec 2026 08:30:56 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:34:50 +0000</lastBuildDate>
     <image>
       <url>https://jw-solutions.com/assets/images/og/code-formatter-default.png</url>
       <title>Code Formatter &amp; Auto-Doc AI — Technical Tips</title>
@@ -19,6 +19,34 @@
     <atom:link rel="alternate" type="application/rss+xml" hreflang="fr" href="https://jw-solutions.com/tools/code-formatter/tips/feed.fr.xml"/>
     <atom:link rel="alternate" type="application/rss+xml" hreflang="de" href="https://jw-solutions.com/tools/code-formatter/tips/feed.de.xml"/>
     <atom:link rel="alternate" type="application/rss+xml" hreflang="it" href="https://jw-solutions.com/tools/code-formatter/tips/feed.it.xml"/>
+    <item>
+      <title>C# 12+: Refactoring with Collection Expressions, Spread, and .NET Analyzers</title>
+      <link>https://jw-solutions.com/tools/code-formatter/tips/csharp/csharp-collection-expressions-spread-refactoring-analyzers/en/</link>
+      <guid isPermaLink="true">https://jw-solutions.com/tools/code-formatter/tips/csharp/csharp-collection-expressions-spread-refactoring-analyzers/en/</guid>
+      <pubDate>Wed, 09 Dec 2026 14:00:00 +0000</pubDate>
+      <category>CSHARP</category>
+      <media:content url="https://jw-solutions.com/assets/images/og/tips/csharp-collection-expressions-spread-refactoring-analyzers-en.png" medium="image" />
+      <description>Learn how to replace scattered legacy collection initializations with unified C# 12 collection expressions and structured XML documentation standards.</description>
+      <content:encoded><![CDATA[<p>Learn how to replace scattered legacy collection initializations with unified C# 12 collection expressions and structured XML documentation standards.</p><pre><code>// Before: Verbose, disparate initialization styles
+using System;
+using System.Collections.Generic;
+
+public class TelemetryPipeline
+{
+    public List&lt;string&gt; BuildTagList(IEnumerable&lt;string&gt; baseTags, string envTag)
+    {
+        // Imperative allocations prone to formatting discrepancies
+        var tags = new List&lt;string&gt;();
+        if (baseTags != null)
+        {
+            tags.AddRange(baseTags);
+        }
+        tags.Add(envTag);
+        tags.AddRange(new string[] { &quot;tier:production&quot;, &quot;region:us-east&quot; });
+        return tags;
+    }
+}</code></pre><p><a href="https://jw-solutions.com/tools/code-formatter/tips/csharp/csharp-collection-expressions-spread-refactoring-analyzers/en/">C# 12+: Refactoring with Collection Expressions, Spread, and .NET Analyzers</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>Java 21+: Structured Concurrency and Virtual Threads for Clean Code</title>
       <link>https://jw-solutions.com/tools/code-formatter/tips/java/java-21-virtual-threads-structured-concurrency/en/</link>

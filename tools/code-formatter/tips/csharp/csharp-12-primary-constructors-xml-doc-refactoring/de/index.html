@@ -129,7 +129,7 @@ dotnet_style_prefer_primary_constructors = true:suggestion</code></pre>
         <p><a class="cf-btn cf-btn--primary cf-fix__cta" href="https://jw-solutions.com/tools/code-formatter/?lang=de&amp;snippet=namespace%20JWDocs.Refactoring%3B%0A%0A///%20%3Csummary%3E%0A///%20Processes%20customer%20orders%20and%20applies%20valid%20discounts.%0A///%20%3C/summary%3E%0A///%20%3Cparam%20name%3D%22logger%22%3EThe%20logging%20service%20for%20audit%20trails.%3C/param%3E%0A///%20%3Cparam%20name%3D%22calculator%22%3EThe%20discount%20calculation%20engine.%3C/param%3E%0Apublic%20class%20OrderProcessor%28ILogger%20logger%2C%20IDiscountCalculator%20calculator%29%0A%7B%0A%20%20%20%20public%20OrderResult%20Process%28Order%20order%29%0A%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20logger.LogInformation%28%22Processing%20order%20%7BOrderId%7D%22%2C%20order.Id%29%3B%0A%20%20%20%20%20%20%20%20var%20discount%20%3D%20calculator.Calculate%28order%29%3B%0A%20%20%20%20%20%20%20%20return%20new%20OrderResult%28order.Id%2C%20order.Total%20-%20discount%29%3B%0A%20%20%20%20%7D%0A%7D">Snippet im Formatter testen</a></p>
         <p><a class="cf-nav__link" href="https://jw-solutions.com/tools/code-formatter/fix/csharp-cs1026-closing-parenthesis-expected/?lang=de">Fehlerbehebungs-Guide ansehen: CS1026: ) expected in C# 12 beheben</a></p>
         <h2 class="cf-tip__h">Verwandte Tipps</h2>
-        <ul class="cf-fix__list"><li class="cf-card"><a href="https://jw-solutions.com/tools/code-formatter/tips/python/python-312-pep8-tips/de/">PEP 8 in Python 3.12: lesbare match/case-Blöcke schreiben</a></li><li class="cf-card"><a href="https://jw-solutions.com/tools/code-formatter/tips/javascript/typescript-modern-operators/de/">Modernes TypeScript: ?., ?? und satisfies ohne Formatierungsfehler</a></li><li class="cf-card"><a href="https://jw-solutions.com/tools/code-formatter/tips/sql-dax/sql-dax-optimization-basics/de/">SQL und DAX: drei Gewohnheiten für schnelle, lesbare Abfragen</a></li></ul>
+        <ul class="cf-fix__list"><li class="cf-card"><a href="https://jw-solutions.com/tools/code-formatter/tips/csharp/csharp-collection-expressions-spread-refactoring-analyzers/de/">C# 12+: Refactoring mit Collection Expressions, Spread und .NET Analyzers</a></li><li class="cf-card"><a href="https://jw-solutions.com/tools/code-formatter/tips/python/python-312-pep8-tips/de/">PEP 8 in Python 3.12: lesbare match/case-Blöcke schreiben</a></li><li class="cf-card"><a href="https://jw-solutions.com/tools/code-formatter/tips/javascript/typescript-modern-operators/de/">Modernes TypeScript: ?., ?? und satisfies ohne Formatierungsfehler</a></li></ul>
       </div>
     </section>
   </main>
@@ -206,6 +206,10 @@ dotnet_style_prefer_primary_constructors = true:suggestion</code></pre>
       <div id="cf-tips-viewport" class="cf-tips-viewport" role="region" data-i18n-aria="tipsCarouselAria" aria-label="Carrusel de guías técnicas">
         <div id="cf-tips-track" class="cf-tips-track">
           <!-- CF_TIPS_FALLBACK_START -->
+          <article class="cf-card cf-tip-carousel-card">
+            <div class="cf-tip-carousel-card__head"><span class="cf-lang-badge">CSHARP</span><time class="cf-tip-carousel-card__date" datetime="2026-12-09">2026-12-09</time></div>
+            <h3 class="cf-tip-carousel-card__title"><a href="../../../../tips/csharp/csharp-collection-expressions-spread-refactoring-analyzers/de/">C# 12+: Refactoring mit Collection Expressions, Spread und .NET Analyzers</a></h3>
+          </article>
           <article class="cf-card cf-tip-carousel-card">
             <div class="cf-tip-carousel-card__head"><span class="cf-lang-badge">JAVA</span><time class="cf-tip-carousel-card__date" datetime="2026-12-04">2026-12-04</time></div>
             <h3 class="cf-tip-carousel-card__title"><a href="../../../../tips/java/java-21-virtual-threads-structured-concurrency/de/">Java 21+: Strukturierte Concurrency und Virtual Threads für sauberen Code</a></h3>
