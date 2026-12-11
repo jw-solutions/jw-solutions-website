@@ -2047,7 +2047,7 @@
       ],
       "date": "2026-12-11",
       "published_at": "2026-12-11",
-      "status": "COMPILED",
+      "status": "DEPLOYED",
       "locales": [
         "es",
         "de",
@@ -2167,6 +2167,41 @@
           ],
           "file": "published/php-83-readonly-classes-dnf-types-refactoring.pt-PT.md",
           "sha256": "e8085852da7cc57631cb8d9e9dd4d58cf3015cf39f0fbd534069ad394bc6dc39"
+        }
+      },
+      "deployed_at": "2026-12-11T07:00:49.360Z",
+      "indexnow_pinged_at": "2026-12-11T07:00:50.224Z",
+      "syndication": {
+        "devto": {
+          "status": "published",
+          "id": 5237457,
+          "url": "https://dev.to/jwsolutions/php-83-refactoring-with-readonly-classes-dnf-types-and-psr-12-3jjp",
+          "publishedAt": "2026-12-11T07:00:50.610Z"
+        },
+        "social": {
+          "bluesky": {
+            "status": "published",
+            "uri": "at://did:plc:5jwsbtfbjrgzgnvphjcxaqgi/app.bsky.feed.post/3n4et2eqvxq2i",
+            "cid": "bafyreictko2bevv5p6etz5ec6wpiynhksi27z7mnebekgiwoecsrstnsw4",
+            "publishedAt": "2026-12-11T07:00:52.515Z"
+          },
+          "telegram": {
+            "status": "published",
+            "messageId": 17,
+            "publishedAt": "2026-12-11T07:00:55.135Z"
+          },
+          "discord": {
+            "status": "published",
+            "messageId": "1580841806231511112",
+            "publishedAt": "2026-12-11T07:00:57.469Z"
+          },
+          "github_discussions": {
+            "status": "published",
+            "id": "D_kwDOSheTeM4Ar-kK",
+            "url": "https://github.com/jw-solutions/jw-solutions-website/discussions/33",
+            "number": 33,
+            "publishedAt": "2026-12-11T07:01:00.250Z"
+          }
         }
       }
     }
