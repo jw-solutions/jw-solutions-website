@@ -5,7 +5,7 @@
     <link>https://jw-solutions.com/tools/code-formatter/</link>
     <description>Practical syntax guides, refactoring patterns and Auto-Doc AI workflows.</description>
     <language>pt-BR</language>
-    <lastBuildDate>Wed, 09 Dec 2026 00:34:50 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 07:00:12 +0000</lastBuildDate>
     <image>
       <url>https://jw-solutions.com/assets/images/og/code-formatter-default.png</url>
       <title>Code Formatter &amp; Auto-Doc AI — Technical Tips</title>
@@ -19,6 +19,41 @@
     <atom:link rel="alternate" type="application/rss+xml" hreflang="fr" href="https://jw-solutions.com/tools/code-formatter/tips/feed.fr.xml"/>
     <atom:link rel="alternate" type="application/rss+xml" hreflang="de" href="https://jw-solutions.com/tools/code-formatter/tips/feed.de.xml"/>
     <atom:link rel="alternate" type="application/rss+xml" hreflang="it" href="https://jw-solutions.com/tools/code-formatter/tips/feed.it.xml"/>
+    <item>
+      <title>PHP 8.3+: Refatoração com Classes Readonly, Tipos DNF e PSR-12</title>
+      <link>https://jw-solutions.com/tools/code-formatter/tips/php/php-83-readonly-classes-dnf-types-refactoring/pt-BR/</link>
+      <guid isPermaLink="true">https://jw-solutions.com/tools/code-formatter/tips/php/php-83-readonly-classes-dnf-types-refactoring/pt-BR/</guid>
+      <pubDate>Fri, 11 Dec 2026 14:00:00 +0000</pubDate>
+      <category>PHP</category>
+      <media:content url="https://jw-solutions.com/assets/images/og/tips/php-83-readonly-classes-dnf-types-refactoring-pt-BR.png" medium="image" />
+      <description>Modernize serviços e DTOs legados no PHP 8.3 usando classes readonly imutáveis, tipos DNF (Forma Normal Disjuntiva) e formatação rigorosa PSR-12.</description>
+      <content:encoded><![CDATA[<p>Modernize serviços e DTOs legados no PHP 8.3 usando classes readonly imutáveis, tipos DNF (Forma Normal Disjuntiva) e formatação rigorosa PSR-12.</p><pre><code>// ANTES: Código legado com validação manual e risco de mutação
+class LegacyPaymentService
+{
+    private $gateway;
+    private $logger;
+    private $environment;
+
+    public function __construct($gateway, $logger, $environment)
+    {
+        $this-&gt;gateway = $gateway;
+        $this-&gt;logger = $logger;
+        $this-&gt;environment = $environment;
+    }
+
+    /**
+     * Processamento de pagamento sem garantias estáticas de tipo.
+     * @param mixed $token
+     */
+    public function process($token)
+    {
+        if (!($token instanceof SecurityToken &amp;&amp; $token instanceof Stringable) &amp;&amp; !is_string($token)) {
+            throw new InvalidArgumentException(&#x27;Token inválido&#x27;);
+        }
+        // Estado mutável e vulnerável a efeitos colaterais
+    }
+}</code></pre><p><a href="https://jw-solutions.com/tools/code-formatter/tips/php/php-83-readonly-classes-dnf-types-refactoring/pt-BR/">PHP 8.3+: Refatoração com Classes Readonly, Tipos DNF e PSR-12</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>C# 12+: Refatoração com Collection Expressions, Spread e Analisadores .NET</title>
       <link>https://jw-solutions.com/tools/code-formatter/tips/csharp/csharp-collection-expressions-spread-refactoring-analyzers/pt-BR/</link>

@@ -2024,6 +2024,151 @@
         }
       },
       "notified_at": "2026-12-09T00:36:04.659Z"
+    },
+    {
+      "slug": "php-83-readonly-classes-dnf-types-refactoring",
+      "title": "PHP 8.3+: Refactorización con Clases Readonly, Tipos DNF y PHPDoc Riguroso",
+      "language": "php",
+      "programming_language": "php",
+      "category": "Buenas prácticas",
+      "meta_description": "Aprende a refactorizar servicios legados en PHP 8.3 usando clases readonly y tipos DNF bajo PSR-12 para crear arquitecturas limpias y seguras.",
+      "summary": "Moderniza modelos de dominio y capas de servicio legadas en PHP 8.3 mediante clases inmutables 'readonly', tipos de Forma Normal Disyuntiva (DNF) y estándares PSR-12.",
+      "related_fix_slug": "php-parse-error-unclosed-brace",
+      "interactive_snippet": "declare(strict_types=1);\n\nnamespace App\\Billing;\n\nuse Stringable;\n\nreadonly class InvoiceProcessor\n{\n    public function __construct(\n        private string $tenantId,\n        private (TransactionHandler&Loggable)|null $handler = null\n    ) {}\n\n    public function execute((Stringable&SecurityToken)|string $token): bool\n    {\n        return strlen((string)$token) > 0;\n    }\n}",
+      "faq": [
+        {
+          "q": "¿Qué ventajas ofrecen las clases readonly sobre las propiedades readonly individuales?",
+          "a": "Una clase readonly garantiza que ninguna propiedad pueda ser modificada tras su construcción y prohíbe la adición de propiedades dinámicas, asegurando inmutabilidad estricta sin necesidad de marcar cada atributo individualmente."
+        },
+        {
+          "q": "¿Qué son los tipos DNF en PHP 8.2/8.3 y cuándo deben usarse?",
+          "a": "DNF (Forma Normal Disyuntiva) permite combinar tipos de intersección dentro de uniones, como (A&B)|C. Deben usarse cuando un método acepta o bien una clase con múltiples contratos específicos, o bien un tipo alternativo como string o null."
+        }
+      ],
+      "date": "2026-12-11",
+      "published_at": "2026-12-11",
+      "status": "COMPILED",
+      "locales": [
+        "es",
+        "de",
+        "en",
+        "fr",
+        "it",
+        "pt-BR",
+        "pt-PT"
+      ],
+      "file": "published/php-83-readonly-classes-dnf-types-refactoring.md",
+      "sha256": "e343dc953ecbe310ab277dcedc881d4b0ff5e662f09aad384a6b1e339184b99c",
+      "translations": {
+        "de": {
+          "title": "PHP 8.3+: Refactoring mit Readonly-Klassen, DNF-Typen und PSR-12",
+          "category": "Buenas prácticas",
+          "meta_description": "Refaktorisieren Sie Legacy-PHP mit Readonly-Klassen, DNF-Typen und PSR-12 in PHP 8.3 für typsichere, unveränderliche Architekturen.",
+          "summary": "Modernisieren Sie Legacy-Dienste und DTOs in PHP 8.3 durch unveränderliche Readonly-Klassen, DNF-Typen und konsequente PSR-12-Formatierung.",
+          "faq": [
+            {
+              "q": "Welchen Vorteil bietet eine readonly-Klasse gegenüber einzelnen readonly-Eigenschaften?",
+              "a": "Eine readonly-Klasse schützt das gesamte Objekt vor dynamischen Eigenschaften und deklariert alle Eigenschaften automatisch als unveränderlich, was Redundanz im Code vermeidet."
+            },
+            {
+              "q": "Was sind DNF-Typen und warum sind sie in PHP 8.3 nützlich?",
+              "a": "Disjunctive Normal Form (DNF) ermöglicht Schnittmengen (Intersections) innerhalb von Vereinigungstypen (Unions), wie (A&B)|C. Dies erlaubt präzise Typverträge ohne Hilfsklassen."
+            }
+          ],
+          "file": "published/php-83-readonly-classes-dnf-types-refactoring.de.md",
+          "sha256": "08b1b29e0ab7a18a7c06ba3cf67665568a2cd34e269ffd581adbe142f3122d65"
+        },
+        "en": {
+          "title": "PHP 8.3+: Refactoring with Readonly Classes, DNF Types, and PSR-12",
+          "category": "Buenas prácticas",
+          "meta_description": "Refactor legacy PHP into rock-solid PHP 8.3 using readonly classes, DNF types, and strict PSR-12 standards for pristine, type-safe architectures.",
+          "summary": "Modernize legacy domain models and service layers in PHP 8.3 using immutable readonly classes, Disjunctive Normal Form (DNF) types, and strict PSR-12 formatting.",
+          "faq": [
+            {
+              "q": "Why should I use readonly classes instead of individual readonly properties?",
+              "a": "A readonly class prevents any dynamic properties from being set at runtime and automatically turns all defined properties into immutable attributes, reducing boilerplate and preventing accidental state alterations."
+            },
+            {
+              "q": "What are DNF types and why are they important in PHP 8.3?",
+              "a": "Disjunctive Normal Form (DNF) types allow intersection types wrapped in parentheses within union types, such as (A&B)|C. They enable strict static type contracts without forcing artificial class hierarchies or runtime checks."
+            }
+          ],
+          "file": "published/php-83-readonly-classes-dnf-types-refactoring.en.md",
+          "sha256": "492ac7f20ba25f484f7b7c8dfb592c21f461c21fbf44bf0f425f3c2c360a2777"
+        },
+        "fr": {
+          "title": "PHP 8.3+ : Refactorisation avec Classes Readonly, Types DNF et PSR-12",
+          "category": "Buenas prácticas",
+          "meta_description": "Refactorisez votre code PHP hérité vers PHP 8.3 avec des classes readonly, des types DNF et la norme PSR-12 pour un code propre et immuable.",
+          "summary": "Modernisez les modèles de domaine et services PHP hérités grâce aux classes readonly, aux types DNF (Forme Normale Disjonctive) et aux standards PSR-12.",
+          "faq": [
+            {
+              "q": "Quel est l'intérêt d'une classe readonly par rapport à des propriétés individuelles ?",
+              "a": "Une classe readonly interdit l'ajout dynamique de propriétés et garantit que l'ensemble des propriétés déclarées reste strictement immuable sans nécessiter le mot-clé sur chaque propriété."
+            },
+            {
+              "q": "Quand convient-il d'utiliser les types DNF en PHP 8.3 ?",
+              "a": "Les types DNF sont recommandés lorsqu'un paramètre doit satisfaire simultanément plusieurs interfaces (intersection) tout en autorisant une alternative comme une chaîne de caractères ou null (union)."
+            }
+          ],
+          "file": "published/php-83-readonly-classes-dnf-types-refactoring.fr.md",
+          "sha256": "74d565601fded1a87ed4fd578a58f7f69e031506ef9d2f680556a89d97f18bdb"
+        },
+        "it": {
+          "title": "PHP 8.3+: Refactoring con Classi Readonly, Tipi DNF e PSR-12",
+          "category": "Buenas prácticas",
+          "meta_description": "Riscrivi il codice legacy in PHP 8.3 usando classi readonly e tipi DNF secondo lo standard PSR-12 per architetture immutabili e affidabili.",
+          "summary": "Modernizza classi di servizio e DTO legacy in PHP 8.3 sfruttando classi readonly immutabili, tipi DNF e gli standard di formattazione PSR-12.",
+          "faq": [
+            {
+              "q": "Qual è il vantaggio di usare readonly class anziché singole proprietà readonly?",
+              "a": "Dichiarare l'intera classe readonly previene la creazione di proprietà dinamiche a runtime e impone l'immutabilità a tutti i campi definiti senza dover ripetere la parola chiave."
+            },
+            {
+              "q": "Cosa sono i tipi DNF in PHP 8.3 e come migliorano il codice?",
+              "a": "La Forma Normale Disgiuntiva (DNF) combina tipi di intersezione all'interno di tipi unione, come (A&B)|C, permettendo vincoli rigorosi senza ricorrere a interfacce fittizie o controlli manuali."
+            }
+          ],
+          "file": "published/php-83-readonly-classes-dnf-types-refactoring.it.md",
+          "sha256": "866387fadb02004905c76ebe32545d33ee1c9b62fc012bd79b90c5a4b5973e55"
+        },
+        "pt-BR": {
+          "title": "PHP 8.3+: Refatoração com Classes Readonly, Tipos DNF e PSR-12",
+          "category": "Buenas prácticas",
+          "meta_description": "Refatore código legado em PHP 8.3 com classes readonly e tipos DNF sob PSR-12. Crie arquiteturas robustas, imutáveis e fortemente tipadas.",
+          "summary": "Modernize serviços e DTOs legados no PHP 8.3 usando classes readonly imutáveis, tipos DNF (Forma Normal Disjuntiva) e formatação rigorosa PSR-12.",
+          "faq": [
+            {
+              "q": "Qual é a principal vantagem de usar readonly classes no PHP 8.3?",
+              "a": "A declaração readonly na classe inteira bloqueia propriedades dinâmicas e torna todas as propriedades imutáveis após a instanciação, evitando efeitos colaterais e código repetitivo."
+            },
+            {
+              "q": "O que caracteriza os tipos DNF no PHP moderno?",
+              "a": "DNF (Forma Normal Disjuntiva) permite combinar tipos de interseção dentro de uniões, como (A&B)|C, permitindo criar contratos estritos sem necessidade de criar interfaces artificiais intermediárias."
+            }
+          ],
+          "file": "published/php-83-readonly-classes-dnf-types-refactoring.pt-BR.md",
+          "sha256": "ae9e596df0dae5b4584e1d3c91f36b34deb7bfce9c5ae7b8bcf32379cdf61745"
+        },
+        "pt-PT": {
+          "title": "PHP 8.3+: Refatoração com Classes Readonly, Tipos DNF e PSR-12",
+          "category": "Buenas prácticas",
+          "meta_description": "Refatore código legado em PHP 8.3 com classes readonly e tipos DNF segundo a PSR-12. Construa sistemas imutáveis, seguros e modernos.",
+          "summary": "Modernize serviços e DTOs legados no PHP 8.3 através de classes readonly imutáveis, tipos DNF e formatação estrita compatível com a norma PSR-12.",
+          "faq": [
+            {
+              "q": "Por que razão optar por readonly classes em vez de propriedades individuais?",
+              "a": "A nível de classe, a diretiva readonly previne a atribuição de propriedades dinâmicas em tempo de execução e assegura imutabilidade completa em toda a estrutura do objeto."
+            },
+            {
+              "q": "Como é que os tipos DNF beneficiam os analisadores estáticos no PHP 8.3?",
+              "a": "Os tipos DNF fornecem contratos inequívocos que o PHPStan ou o Psalm interpretam sem ambiguidades, dispensando anotações complexas e redundantes em PHPDoc."
+            }
+          ],
+          "file": "published/php-83-readonly-classes-dnf-types-refactoring.pt-PT.md",
+          "sha256": "e8085852da7cc57631cb8d9e9dd4d58cf3015cf39f0fbd534069ad394bc6dc39"
+        }
+      }
     }
   ]
 }

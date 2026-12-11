@@ -101,5 +101,12 @@
   "tips/csharp-collection-expressions-spread-refactoring-analyzers-fr": "23597bb7b99758ce",
   "tips/csharp-collection-expressions-spread-refactoring-analyzers-it": "e792b4da86e659c3",
   "tips/csharp-collection-expressions-spread-refactoring-analyzers-pt-BR": "d3a7f1c97e136e85",
-  "tips/csharp-collection-expressions-spread-refactoring-analyzers-pt-PT": "cb5bc5f6391de2cf"
+  "tips/csharp-collection-expressions-spread-refactoring-analyzers-pt-PT": "cb5bc5f6391de2cf",
+  "tips/php-83-readonly-classes-dnf-types-refactoring-es": "a5fa5783615d0430",
+  "tips/php-83-readonly-classes-dnf-types-refactoring-de": "b10e7fca00f390fa",
+  "tips/php-83-readonly-classes-dnf-types-refactoring-en": "05c1971a159a83b0",
+  "tips/php-83-readonly-classes-dnf-types-refactoring-fr": "9c782dad5c0d5724",
+  "tips/php-83-readonly-classes-dnf-types-refactoring-it": "6e6f10b875036f09",
+  "tips/php-83-readonly-classes-dnf-types-refactoring-pt-BR": "f16a447fe6aee49d",
+  "tips/php-83-readonly-classes-dnf-types-refactoring-pt-PT": "d2e0f20c71361a36"
 }
