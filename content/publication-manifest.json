@@ -92,8 +92,9 @@
       "url": "https://jw-solutions.com/blog/diseno-dashboards-ejecutivos-metodologia-piramidal/",
       "notification": {
         "event_id": "jw-blog-20261215-diseno-dashboards-ejecutivos-metodologia-piramidal",
-        "status": "PENDING",
-        "attempts": 0
+        "status": "NOTIFIED",
+        "attempts": 1,
+        "last_attempt": "2026-12-15T11:07:30.883Z"
       }
     }
   ]
