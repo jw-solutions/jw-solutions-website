@@ -1,6 +1,21 @@
 {
   "articles": [
     {
+      "slug": "diseno-dashboards-ejecutivos-metodologia-piramidal",
+      "date": "2026-12-15",
+      "tag": "Analítica",
+      "status": "published",
+      "featured": true,
+      "es": {
+        "title": "Diseño de Dashboards Ejecutivos para PYMEs: La Metodología Piramidal Accionable",
+        "excerpt": "Descubre cómo la metodología piramidal transforma datos dispersos en dashboards ejecutivos accionables que aceleran la toma de decisiones estratégicas en PYMEs."
+      },
+      "en": {
+        "title": "Designing Executive Dashboards for SMEs: The Actionable Pyramid Framework",
+        "excerpt": "Discover how the pyramid framework transforms scattered data into actionable executive dashboards that accelerate strategic decision-making in SMEs."
+      }
+    },
+    {
       "slug": "gobernanza-datos-ligera-pymes-catalogo-metricas",
       "date": "2026-12-08",
       "tag": "Estrategia Data-Driven",
