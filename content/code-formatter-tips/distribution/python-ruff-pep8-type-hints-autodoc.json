@@ -1,0 +1,95 @@
+{
+  "slug": "python-ruff-pep8-type-hints-autodoc",
+  "language": "python",
+  "generated_at": "2026-12-16T07:04:49.271Z",
+  "daily_dev_squad": {
+    "squad_url": "https://dly.to/nmdN9vQObOU",
+    "en": {
+      "title": "Modern Python: PEP 8, Ruff and Type Hints for Clean Code",
+      "utm_url": "https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/en/?utm_source=dailydev&utm_medium=squad&utm_campaign=python-ruff-pep8-type-hints-autodoc",
+      "post_markdown": "Master legacy Python refactoring using Ruff, PEP 8, and Google docstrings to accelerate AI auto-documentation workflows at JW Solutions.\n\n```python\ndef calc_data(items,val=None):\n  # legacy function without types or proper formatting\n    if val == None: \n      val = 10\n    res = []\n    for i in items:\n        res.append(i * val)\n    return res\n```\n```python\nfrom typing import List, Optional\n\n\ndef calculate_scaled_items(items: List[float], scale_factor: Optional[float] = None) -> List[float]:\n    \"\"\"Multiplies a list of items by a given scale factor.\n\n    Args:\n        items (List[float]): Numerical collection to process.\n        scale_factor (Optional[float]): Optional scale factor. Defaults to 10.0.\n\n    Returns:\n        List[float]: New list containing scaled values.\n    \"\"\"\n    factor: float = scale_factor if scale_factor is not None else 10.0\n    return [item * factor for item in items]\n```\n\nFull guide & interactive sandbox: https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/en/?utm_source=dailydev&utm_medium=squad&utm_campaign=python-ruff-pep8-type-hints-autodoc\n#python #CleanCode #DevTools"
+    },
+    "es": {
+      "title": "Python Moderno: PEP 8, Ruff y Type Hints para Código Legible",
+      "utm_url": "https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/es/?utm_source=dailydev&utm_medium=squad&utm_campaign=python-ruff-pep8-type-hints-autodoc",
+      "post_markdown": "Domina la refactorización de Python legado usando Ruff, PEP 8 y docstrings Google para acelerar la auto-documentación con IA en JW Solutions.\n\n```python\ndef calc_data(items,val=None):\n  # funcion legacy sin tipos ni formato adecuado\n    if val == None: \n      val = 10\n    res = []\n    for i in items:\n        res.append(i * val)\n    return res\n```\n```python\nfrom typing import List, Optional\n\n\ndef calculate_scaled_items(items: List[float], scale_factor: Optional[float] = None) -> List[float]:\n    \"\"\"Multiplica una lista de elementos por un factor de escala dado.\n\n    Args:\n        items (List[float]): Colección numérica a procesar.\n        scale_factor (Optional[float]): Factor opcional. Por defecto es 10.0.\n\n    Returns:\n        List[float]: Nueva lista con los valores escalados.\n    \"\"\"\n    factor: float = scale_factor if scale_factor is not None else 10.0\n    return [item * factor for item in items]\n```\n\nGuía completa y sandbox interactivo: https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/es/?utm_source=dailydev&utm_medium=squad&utm_campaign=python-ruff-pep8-type-hints-autodoc\n#python #Programación #CódigoLimpio"
+    }
+  },
+  "locales": {
+    "en": {
+      "title": "Modern Python: PEP 8, Ruff and Type Hints for Clean Code",
+      "communities": [
+        "Reddit: r/Python",
+        "Hacker News",
+        "Medium (Importar URL canónica)"
+      ],
+      "utm_url": "https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/en/?utm_source=reddit&utm_medium=community&utm_campaign=python-ruff-pep8-type-hints-autodoc",
+      "hashtags": "#python #CleanCode #DevTools",
+      "post_markdown": "Master legacy Python refactoring using Ruff, PEP 8, and Google docstrings to accelerate AI auto-documentation workflows at JW Solutions.\n\n```python\ndef calc_data(items,val=None):\n  # legacy function without types or proper formatting\n    if val == None: \n      val = 10\n    res = []\n    for i in items:\n        res.append(i * val)\n    return res\n```\n```python\nfrom typing import List, Optional\n\n\ndef calculate_scaled_items(items: List[float], scale_factor: Optional[float] = None) -> List[float]:\n    \"\"\"Multiplies a list of items by a given scale factor.\n\n    Args:\n        items (List[float]): Numerical collection to process.\n        scale_factor (Optional[float]): Optional scale factor. Defaults to 10.0.\n\n    Returns:\n        List[float]: New list containing scaled values.\n    \"\"\"\n    factor: float = scale_factor if scale_factor is not None else 10.0\n    return [item * factor for item in items]\n```\n\nFull guide & interactive sandbox: https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/en/?utm_source=reddit&utm_medium=community&utm_campaign=python-ruff-pep8-type-hints-autodoc\n#python #CleanCode #DevTools"
+    },
+    "es": {
+      "title": "Python Moderno: PEP 8, Ruff y Type Hints para Código Legible",
+      "communities": [
+        "Reddit: r/programacion",
+        "Reddit: r/devsarg",
+        "Reddit: r/taquerosprogramadores",
+        "Reddit: r/chileIT",
+        "Menéame"
+      ],
+      "utm_url": "https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/es/?utm_source=reddit&utm_medium=community&utm_campaign=python-ruff-pep8-type-hints-autodoc",
+      "hashtags": "#python #Programación #CódigoLimpio",
+      "post_markdown": "Domina la refactorización de Python legado usando Ruff, PEP 8 y docstrings Google para acelerar la auto-documentación con IA en JW Solutions.\n\n```python\ndef calc_data(items,val=None):\n  # funcion legacy sin tipos ni formato adecuado\n    if val == None: \n      val = 10\n    res = []\n    for i in items:\n        res.append(i * val)\n    return res\n```\n```python\nfrom typing import List, Optional\n\n\ndef calculate_scaled_items(items: List[float], scale_factor: Optional[float] = None) -> List[float]:\n    \"\"\"Multiplica una lista de elementos por un factor de escala dado.\n\n    Args:\n        items (List[float]): Colección numérica a procesar.\n        scale_factor (Optional[float]): Factor opcional. Por defecto es 10.0.\n\n    Returns:\n        List[float]: Nueva lista con los valores escalados.\n    \"\"\"\n    factor: float = scale_factor if scale_factor is not None else 10.0\n    return [item * factor for item in items]\n```\n\nGuía completa y sandbox interactivo: https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/es/?utm_source=reddit&utm_medium=community&utm_campaign=python-ruff-pep8-type-hints-autodoc\n#python #Programación #CódigoLimpio"
+    },
+    "pt-BR": {
+      "title": "Python Moderno: PEP 8, Ruff e Type Hints para Código Limpo",
+      "communities": [
+        "TabNews (tabnews.com.br)",
+        "Reddit: r/brdev"
+      ],
+      "utm_url": "https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/pt-BR/?utm_source=tabnews&utm_medium=community&utm_campaign=python-ruff-pep8-type-hints-autodoc",
+      "hashtags": "#python #Programação #CódigoLimpo",
+      "post_markdown": "Domine a refatoração de código legado em Python usando Ruff, PEP 8 e docstrings Google para acelerar a auto-documentação por IA.\n\n```python\ndef calc_data(items,val=None):\n  # funcao legada sem tipos ou formatacao adequada\n    if val == None: \n      val = 10\n    res = []\n    for i in items:\n        res.append(i * val)\n    return res\n```\n```python\nfrom typing import List, Optional\n\n\ndef calculate_scaled_items(items: List[float], scale_factor: Optional[float] = None) -> List[float]:\n    \"\"\"Multiplica uma lista de itens por um fator de escala dado.\n\n    Args:\n        items (List[float]): Coleção numérica a ser processada.\n        scale_factor (Optional[float]): Fator opcional. O padrão é 10.0.\n\n    Returns:\n        List[float]: Nova lista com os valores escalados.\n    \"\"\"\n    factor: float = scale_factor if scale_factor is not None else 10.0\n    return [item * factor for item in items]\n```\n\nGuia completo e sandbox interativo: https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/pt-BR/?utm_source=tabnews&utm_medium=community&utm_campaign=python-ruff-pep8-type-hints-autodoc\n#python #Programação #CódigoLimpo"
+    },
+    "pt-PT": {
+      "title": "Python Moderno: PEP 8, Ruff e Type Hints para Código Legível",
+      "communities": [
+        "Reddit: r/devpt",
+        "TabNews (tabnews.com.br)"
+      ],
+      "utm_url": "https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/pt-PT/?utm_source=reddit&utm_medium=community&utm_campaign=python-ruff-pep8-type-hints-autodoc",
+      "hashtags": "#python #Programação #CódigoLimpo",
+      "post_markdown": "Domine a refatoração de código legado em Python usando Ruff, PEP 8 e docstrings Google para acelerar a auto-documentação por IA.\n\n```python\ndef calc_data(items,val=None):\n  # funcao legada sem tipos ou formatacao adequada\n    if val == None: \n      val = 10\n    res = []\n    for i in items:\n        res.append(i * val)\n    return res\n```\n```python\nfrom typing import List, Optional\n\n\ndef calculate_scaled_items(items: List[float], scale_factor: Optional[float] = None) -> List[float]:\n    \"\"\"Multiplica uma lista de itens por um fator de escala fornecido.\n\n    Args:\n        items (List[float]): Coleção numérica a processar.\n        scale_factor (Optional[float]): Fator opcional. O valor predefinido é 10.0.\n\n    Returns:\n        List[float]: Nova lista contendo os valores escalados.\n    \"\"\"\n    factor: float = scale_factor if scale_factor is not None else 10.0\n    return [item * factor for item in items]\n```\n\nGuia completo e sandbox interativo: https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/pt-PT/?utm_source=reddit&utm_medium=community&utm_campaign=python-ruff-pep8-type-hints-autodoc\n#python #Programação #CódigoLimpo"
+    },
+    "fr": {
+      "title": "Python Moderne : PEP 8, Ruff et Type Hints pour du Code Propre",
+      "communities": [
+        "Zeste de Savoir",
+        "Developpez.com",
+        "Reddit: r/developpeurs"
+      ],
+      "utm_url": "https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/fr/?utm_source=reddit&utm_medium=community&utm_campaign=python-ruff-pep8-type-hints-autodoc",
+      "hashtags": "#python #Développement #CleanCode",
+      "post_markdown": "Maîtrisez la refactorisation de code Python hérité avec Ruff, PEP 8 et les docstrings Google pour accélérer l'auto-documentation par IA.\n\n```python\ndef calc_data(items,val=None):\n  # fonction legacy sans types ni formatage adapte\n    if val == None: \n      val = 10\n    res = []\n    for i in items:\n        res.append(i * val)\n    return res\n```\n```python\nfrom typing import List, Optional\n\n\ndef calculate_scaled_items(items: List[float], scale_factor: Optional[float] = None) -> List[float]:\n    \"\"\"Multiplie une liste d'éléments par un facteur d'échelle donné.\n\n    Args:\n        items (List[float]): Collection numérique à traiter.\n        scale_factor (Optional[float]): Facteur d'échelle optionnel. Par défaut 10.0.\n\n    Returns:\n        List[float]: Nouvelle liste contenant les valeurs mises à l'échelle.\n    \"\"\"\n    factor: float = scale_factor if scale_factor is not None else 10.0\n    return [item * factor for item in items]\n```\n\nGuide complet et bac à sable interactif: https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/fr/?utm_source=reddit&utm_medium=community&utm_campaign=python-ruff-pep8-type-hints-autodoc\n#python #Développement #CleanCode"
+    },
+    "de": {
+      "title": "Modernes Python: PEP 8, Ruff und Type Hints für sauberen Code",
+      "communities": [
+        "Heise Developer / iX",
+        "Reddit: r/de_EDV"
+      ],
+      "utm_url": "https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/de/?utm_source=reddit&utm_medium=community&utm_campaign=python-ruff-pep8-type-hints-autodoc",
+      "hashtags": "#python #CleanCode #Entwicklung",
+      "post_markdown": "Meistern Sie die Refaktorisierung von Legacy-Python-Code mit Ruff, PEP 8 und Google-Docstrings zur Beschleunigung der KI-Dokumentation.\n\n```python\ndef calc_data(items,val=None):\n  # Legacy-Funktion ohne Typen oder Formatierung\n    if val == None: \n      val = 10\n    res = []\n    for i in items:\n        res.append(i * val)\n    return res\n```\n```python\nfrom typing import List, Optional\n\n\ndef calculate_scaled_items(items: List[float], scale_factor: Optional[float] = None) -> List[float]:\n    \"\"\"Multipliziert eine Liste von Elementen mit einem Skalierungsfaktor.\n\n    Args:\n        items (List[float]): Zu verarbeitende numerische Sammlung.\n        scale_factor (Optional[float]): Optionaler Faktor. Standard ist 10.0.\n\n    Returns:\n        List[float]: Neue Liste mit skalierten Werten.\n    \"\"\"\n    factor: float = scale_factor if scale_factor is not None else 10.0\n    return [item * factor for item in items]\n```\n\nVollständiger Leitfaden & interaktive Sandbox: https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/de/?utm_source=reddit&utm_medium=community&utm_campaign=python-ruff-pep8-type-hints-autodoc\n#python #CleanCode #Entwicklung"
+    },
+    "it": {
+      "title": "Python Moderno: PEP 8, Ruff e Type Hints per Codice Pulito",
+      "communities": [
+        "HTML.it",
+        "Reddit: r/ItalyInformatica"
+      ],
+      "utm_url": "https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/it/?utm_source=reddit&utm_medium=community&utm_campaign=python-ruff-pep8-type-hints-autodoc",
+      "hashtags": "#python #Sviluppo #CleanCode",
+      "post_markdown": "Padroneggia il refactoring del codice Python legacy usando Ruff, PEP 8 e docstrings Google per accelerare l'auto-documentazione con IA.\n\n```python\ndef calc_data(items,val=None):\n  # funzione legacy senza tipi o formattazione adeguata\n    if val == None: \n      val = 10\n    res = []\n    for i in items:\n        res.append(i * val)\n    return res\n```\n```python\nfrom typing import List, Optional\n\n\ndef calculate_scaled_items(items: List[float], scale_factor: Optional[float] = None) -> List[float]:\n    \"\"\"Moltiplica una lista di elementi per un fattore di scala specificato.\n\n    Args:\n        items (List[float]): Collezione numerica da elaborare.\n        scale_factor (Optional[float]): Fattore opzionale. Predefinito a 10.0.\n\n    Returns:\n        List[float]: Nuova lista contenente i valori scalati.\n    \"\"\"\n    factor: float = scale_factor if scale_factor is not None else 10.0\n    return [item * factor for item in items]\n```\n\nGuida completa e sandbox interattivo: https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/it/?utm_source=reddit&utm_medium=community&utm_campaign=python-ruff-pep8-type-hints-autodoc\n#python #Sviluppo #CleanCode"
+    }
+  }
+}

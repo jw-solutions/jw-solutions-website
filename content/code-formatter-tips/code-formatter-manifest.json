@@ -2228,7 +2228,7 @@
       ],
       "date": "2026-12-16",
       "published_at": "2026-12-16",
-      "status": "COMPILED",
+      "status": "DEPLOYED",
       "locales": [
         "es",
         "de",
@@ -2349,6 +2349,41 @@
           ],
           "file": "published/python-ruff-pep8-type-hints-autodoc.pt-PT.md",
           "sha256": "8a55b8443d9db47d6c6c859d1d3d25f651b78f4840afa76a53438b7fefac79b9"
+        }
+      },
+      "deployed_at": "2026-12-16T07:04:35.720Z",
+      "indexnow_pinged_at": "2026-12-16T07:04:36.815Z",
+      "syndication": {
+        "devto": {
+          "status": "published",
+          "id": 5280156,
+          "url": "https://dev.to/jwsolutions/modern-python-pep-8-ruff-and-type-hints-for-clean-code-4il3",
+          "publishedAt": "2026-12-16T07:04:37.235Z"
+        },
+        "social": {
+          "bluesky": {
+            "status": "published",
+            "uri": "at://did:plc:5jwsbtfbjrgzgnvphjcxaqgi/app.bsky.feed.post/3n4rflqu4w32z",
+            "cid": "bafyreidtuxrm3fjoy4mq6yv6rj2axbfoegauvfhgd76oqkk53toxjtuwpu",
+            "publishedAt": "2026-12-16T07:04:39.805Z"
+          },
+          "telegram": {
+            "status": "published",
+            "messageId": 18,
+            "publishedAt": "2026-12-16T07:04:43.072Z"
+          },
+          "discord": {
+            "status": "published",
+            "messageId": "1582654702275797052",
+            "publishedAt": "2026-12-16T07:04:46.309Z"
+          },
+          "github_discussions": {
+            "status": "published",
+            "id": "D_kwDOSheTeM4AsJMS",
+            "url": "https://github.com/jw-solutions/jw-solutions-website/discussions/34",
+            "number": 34,
+            "publishedAt": "2026-12-16T07:04:49.231Z"
+          }
         }
       }
     }
