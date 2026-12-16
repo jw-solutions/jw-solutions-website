@@ -108,5 +108,12 @@
   "tips/php-83-readonly-classes-dnf-types-refactoring-fr": "9c782dad5c0d5724",
   "tips/php-83-readonly-classes-dnf-types-refactoring-it": "6e6f10b875036f09",
   "tips/php-83-readonly-classes-dnf-types-refactoring-pt-BR": "f16a447fe6aee49d",
-  "tips/php-83-readonly-classes-dnf-types-refactoring-pt-PT": "d2e0f20c71361a36"
+  "tips/php-83-readonly-classes-dnf-types-refactoring-pt-PT": "d2e0f20c71361a36",
+  "tips/python-ruff-pep8-type-hints-autodoc-es": "93c2f84cf5f38eed",
+  "tips/python-ruff-pep8-type-hints-autodoc-de": "97d7b39f334a0fc5",
+  "tips/python-ruff-pep8-type-hints-autodoc-en": "4427dd9f1fc2f03b",
+  "tips/python-ruff-pep8-type-hints-autodoc-fr": "25d74cec0ae783db",
+  "tips/python-ruff-pep8-type-hints-autodoc-it": "7bbb37339004f07e",
+  "tips/python-ruff-pep8-type-hints-autodoc-pt-BR": "fb7b10c19e711d34",
+  "tips/python-ruff-pep8-type-hints-autodoc-pt-PT": "4af35d30bd2c4c78"
 }

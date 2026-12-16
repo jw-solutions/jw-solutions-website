@@ -2205,6 +2205,152 @@
         }
       },
       "notified_at": "2026-12-11T07:01:28.985Z"
+    },
+    {
+      "slug": "python-ruff-pep8-type-hints-autodoc",
+      "title": "Python Moderno: PEP 8, Ruff y Type Hints para Código Legible",
+      "language": "python",
+      "programming_language": "python",
+      "category": "Tips de Sintaxis | Buenas prácticas | Auto-Doc AI",
+      "meta_description": "Domina la refactorización de Python legado usando Ruff, PEP 8 y docstrings Google para acelerar la auto-documentación con IA en JW Solutions.",
+      "summary": "Optimiza tu código heredado en Python aplicando linters rápidos como Ruff, anotaciones estrictas con Type Hints y estándares de documentación PEP 8.",
+      "related_fix_slug": "python-indentation-error",
+      "interactive_snippet": "from typing import Final, List, Optional\n\nMAX_RETRIES: Final[int] = 3\n\n\ndef calculate_discount(price: float, rate: Optional[float] = None) -> float:\n    \"\"\"Calculates final discounted price following PEP 8 guidelines.\n\n    Args:\n        price (float): Original item price.\n        rate (Optional[float]): Discount rate to apply.\n\n    Returns:\n        float: Final calculated price.\n    \"\"\"\n    effective_rate: float = rate if rate is not None else 0.05\n    return max(0.0, price * (1.0 - effective_rate))",
+      "faq": [
+        {
+          "q": "¿Por qué es crucial usar `is None` en lugar de `== None` en Python?",
+          "a": "Usar `is None` compara la identidad del objeto en memoria, lo cual es más rápido y evita comportamientos inesperados si una clase redefine el operador de igualdad (`__eq__`)."
+        },
+        {
+          "q": "¿Cómo acelera Ruff el flujo de trabajo comparado con Flake8 o Black?",
+          "a": "Ruff está escrito en Rust y es hasta 100 veces más rápido que los linters tradicionales basados en Python, permitiendo comprobaciones en tiempo real durante la edición."
+        }
+      ],
+      "date": "2026-12-16",
+      "published_at": "2026-12-16",
+      "status": "COMPILED",
+      "locales": [
+        "es",
+        "de",
+        "en",
+        "fr",
+        "it",
+        "pt-BR",
+        "pt-PT"
+      ],
+      "file": "published/python-ruff-pep8-type-hints-autodoc.md",
+      "sha256": "36eacbd14cb5ddccfb16f3551d84649e9809e992ab64372269b63772546a97a2",
+      "translations": {
+        "de": {
+          "title": "Modernes Python: PEP 8, Ruff und Type Hints für sauberen Code",
+          "category": "Tips de Sintaxis | Buenas prácticas | Auto-Doc AI",
+          "meta_description": "Meistern Sie die Refaktorisierung von Legacy-Python-Code mit Ruff, PEP 8 und Google-Docstrings zur Beschleunigung der KI-Dokumentation.",
+          "summary": "Optimieren Sie Ihren Legacy-Python-Code durch den Einsatz schneller Linter wie Ruff, strikter Type Hints und offizieller PEP-8-Richtlinien.",
+          "faq": [
+            {
+              "q": "Warum ist es in Python wichtig, `is None` statt `== None` zu verwenden?",
+              "a": "Die Verwendung von `is None` prüft die Objektidentität im Speicher, was effizienter ist und unerwartetes Verhalten bei benutzerdefinierten Gleichheitsoperatoren vermeidet."
+            },
+            {
+              "q": "Wie beschleunigt Ruff den Workflow im Vergleich zu traditionellen Lintern?",
+              "a": "Ruff ist in Rust geschrieben und arbeitet bis zu 100-mal schneller als herkömmliche, rein Python-basierte Linter."
+            }
+          ],
+          "file": "published/python-ruff-pep8-type-hints-autodoc.de.md",
+          "sha256": "34eb402c476ebe8c4f2193b349562904283878fad2ecef27c95fbb3b01286768"
+        },
+        "en": {
+          "title": "Modern Python: PEP 8, Ruff and Type Hints for Clean Code",
+          "category": "Tips de Sintaxis | Buenas prácticas | Auto-Doc AI",
+          "meta_description": "Master legacy Python refactoring using Ruff, PEP 8, and Google docstrings to accelerate AI auto-documentation workflows at JW Solutions.",
+          "summary": "Optimize legacy Python code by applying ultra-fast linters like Ruff, strict type hints, and standardized PEP 8 documentation guidelines.",
+          "faq": [
+            {
+              "q": "Why is using `is None` critical instead of `== None` in Python?",
+              "a": "Using `is None` checks object identity in memory, which is faster and avoids unexpected behaviors if a custom class overrides the equality operator (`__eq__`)."
+            },
+            {
+              "q": "How does Ruff speed up the development workflow compared to Flake8 or Black?",
+              "a": "Ruff is written in Rust and operates up to 100 times faster than traditional Python-based linters, enabling real-time checks directly inside the editor."
+            }
+          ],
+          "file": "published/python-ruff-pep8-type-hints-autodoc.en.md",
+          "sha256": "1ef40faf6bb87da85176733f270d7b91267385e5064824339989f8c63e23796d"
+        },
+        "fr": {
+          "title": "Python Moderne : PEP 8, Ruff et Type Hints pour du Code Propre",
+          "category": "Tips de Sintaxis | Buenas prácticas | Auto-Doc AI",
+          "meta_description": "Maîtrisez la refactorisation de code Python hérité avec Ruff, PEP 8 et les docstrings Google pour accélérer l'auto-documentation par IA.",
+          "summary": "Optimisez votre code Python hérité en appliquant des linters ultra-rapides comme Ruff, des annotations strictes et les normes PEP 8.",
+          "faq": [
+            {
+              "q": "Pourquoi est-il crucial d'utiliser `is None` plutôt que `== None` en Python ?",
+              "a": "L'utilisation de `is None` vérifie l'identité de l'objet en mémoire, ce qui est plus efficace et évite des comportements inattendus si une classe personnalisée surcharge l'opérateur d'égalité."
+            },
+            {
+              "q": "Comment Ruff améliore-t-il les performances par rapport aux linters traditionnels ?",
+              "a": "Ruff est écrit en Rust, offrant une vitesse d'exécution jusqu'à 100 fois supérieure aux outils traditionnels écrits en Python."
+            }
+          ],
+          "file": "published/python-ruff-pep8-type-hints-autodoc.fr.md",
+          "sha256": "2cec725934018fb0b2c68fac0e50febd63083daa93417176aa01b9ac0444f720"
+        },
+        "it": {
+          "title": "Python Moderno: PEP 8, Ruff e Type Hints per Codice Pulito",
+          "category": "Tips de Sintaxis | Buenas prácticas | Auto-Doc AI",
+          "meta_description": "Padroneggia il refactoring del codice Python legacy usando Ruff, PEP 8 e docstrings Google per accelerare l'auto-documentazione con IA.",
+          "summary": "Ottimizza il tuo codice legacy in Python applicando linter ultra-rapidi come Ruff, type hints rigorosi e standard ufficiali di documentazione.",
+          "faq": [
+            {
+              "q": "Perché è fondamentale usare `is None` invece di `== None` in Python?",
+              "a": "L'uso di `is None` verifica l'identità dell'oggetto in memoria, risultando più efficiente ed evitando comportamenti inattesi se una classe personalizzata ridefinisce l'operatore di uguaglianza."
+            },
+            {
+              "q": "In che modo Ruff migliora le prestazioni rispetto ai linter tradizionali?",
+              "a": "Ruff è scritto in Rust e offre una velocità di esecuzione fino a 100 volte superiore rispetto ai tradizionali strumenti scritti interamente in Python."
+            }
+          ],
+          "file": "published/python-ruff-pep8-type-hints-autodoc.it.md",
+          "sha256": "b55a579bcf0b6a756241fc75db0f46234f63db0c0e4e15779dd4cfa7623635b3"
+        },
+        "pt-BR": {
+          "title": "Python Moderno: PEP 8, Ruff e Type Hints para Código Limpo",
+          "category": "Tips de Sintaxis | Buenas prácticas | Auto-Doc AI",
+          "meta_description": "Domine a refatoração de código legado em Python usando Ruff, PEP 8 e docstrings Google para acelerar a auto-documentação por IA.",
+          "summary": "Otimize seu código legado em Python aplicando linters rápidos como Ruff, anotações estritas de tipo e padrões oficiais de documentação.",
+          "faq": [
+            {
+              "q": "Por que é fundamental usar `is None` em vez de `== None` em Python?",
+              "a": "O uso de `is None` verifica a identidade do objeto na memória, sendo mais eficiente e evitando comportamentos inesperados caso uma classe redefina o operador de igualdade."
+            },
+            {
+              "q": "Como o Ruff melhora o desempenho em relação a linters tradicionais?",
+              "a": "O Ruff é desenvolvido em Rust, oferecendo velocidade até 100 vezes superior em comparação a ferramentas baseadas inteiramente em Python."
+            }
+          ],
+          "file": "published/python-ruff-pep8-type-hints-autodoc.pt-BR.md",
+          "sha256": "90a4795999a421afbb9d05bb8f1ae480c992927f20a3360edbc59f92454f3d59"
+        },
+        "pt-PT": {
+          "title": "Python Moderno: PEP 8, Ruff e Type Hints para Código Legível",
+          "category": "Tips de Sintaxis | Buenas prácticas | Auto-Doc AI",
+          "meta_description": "Domine a refatoração de código legado em Python usando Ruff, PEP 8 e docstrings Google para acelerar a auto-documentação por IA.",
+          "summary": "Otimize o seu código legado em Python aplicando linters rápidos como o Ruff, anotações de tipo estritas e padrões oficiais de documentação.",
+          "faq": [
+            {
+              "q": "Porque é fundamental utilizar `is None` em vez de `== None` em Python?",
+              "q_alt": "Porque é fundamental utilizar `is None` em vez de `== None` em Python?",
+              "a": "A utilização de `is None` verifica a identidade do objeto na memória, sendo mais eficiente e evitando comportamentos inesperados caso uma classe redefina o operador de igualdade."
+            },
+            {
+              "q": "Como é que o Ruff melhora o desempenho em comparação com linters tradicionais?",
+              "a": "O Ruff é desenvolvido em Rust, oferecendo uma velocidade até 100 vezes superior em comparação com ferramentas baseadas puramente em Python."
+            }
+          ],
+          "file": "published/python-ruff-pep8-type-hints-autodoc.pt-PT.md",
+          "sha256": "8a55b8443d9db47d6c6c859d1d3d25f651b78f4840afa76a53438b7fefac79b9"
+        }
+      }
     }
   ]
 }

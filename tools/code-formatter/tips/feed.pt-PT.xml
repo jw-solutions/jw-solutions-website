@@ -5,7 +5,7 @@
     <link>https://jw-solutions.com/tools/code-formatter/</link>
     <description>Practical syntax guides, refactoring patterns and Auto-Doc AI workflows.</description>
     <language>pt-PT</language>
-    <lastBuildDate>Fri, 11 Dec 2026 07:00:12 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 07:03:48 +0000</lastBuildDate>
     <image>
       <url>https://jw-solutions.com/assets/images/og/code-formatter-default.png</url>
       <title>Code Formatter &amp; Auto-Doc AI — Technical Tips</title>
@@ -19,6 +19,23 @@
     <atom:link rel="alternate" type="application/rss+xml" hreflang="fr" href="https://jw-solutions.com/tools/code-formatter/tips/feed.fr.xml"/>
     <atom:link rel="alternate" type="application/rss+xml" hreflang="de" href="https://jw-solutions.com/tools/code-formatter/tips/feed.de.xml"/>
     <atom:link rel="alternate" type="application/rss+xml" hreflang="it" href="https://jw-solutions.com/tools/code-formatter/tips/feed.it.xml"/>
+    <item>
+      <title>Python Moderno: PEP 8, Ruff e Type Hints para Código Legível</title>
+      <link>https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/pt-PT/</link>
+      <guid isPermaLink="true">https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/pt-PT/</guid>
+      <pubDate>Wed, 16 Dec 2026 14:00:00 +0000</pubDate>
+      <category>PYTHON</category>
+      <media:content url="https://jw-solutions.com/assets/images/og/tips/python-ruff-pep8-type-hints-autodoc-pt-PT.png" medium="image" />
+      <description>Otimize o seu código legado em Python aplicando linters rápidos como o Ruff, anotações de tipo estritas e padrões oficiais de documentação.</description>
+      <content:encoded><![CDATA[<p>Otimize o seu código legado em Python aplicando linters rápidos como o Ruff, anotações de tipo estritas e padrões oficiais de documentação.</p><pre><code>def calc_data(items,val=None):
+  # funcao legada sem tipos ou formatacao adequada
+    if val == None: 
+      val = 10
+    res = []
+    for i in items:
+        res.append(i * val)
+    return res</code></pre><p><a href="https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/pt-PT/">Python Moderno: PEP 8, Ruff e Type Hints para Código Legível</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>PHP 8.3+: Refatoração com Classes Readonly, Tipos DNF e PSR-12</title>
       <link>https://jw-solutions.com/tools/code-formatter/tips/php/php-83-readonly-classes-dnf-types-refactoring/pt-PT/</link>
