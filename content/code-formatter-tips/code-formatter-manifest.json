@@ -2228,7 +2228,7 @@
       ],
       "date": "2026-12-16",
       "published_at": "2026-12-16",
-      "status": "DEPLOYED",
+      "status": "NOTIFIED",
       "locales": [
         "es",
         "de",
@@ -2385,7 +2385,8 @@
             "publishedAt": "2026-12-16T07:04:49.231Z"
           }
         }
-      }
+      },
+      "notified_at": "2026-12-16T07:05:11.355Z"
     }
   ]
 }
