@@ -96,6 +96,17 @@
         "attempts": 1,
         "last_attempt": "2026-12-15T11:07:30.883Z"
       }
+    },
+    {
+      "slug": "triaje-inteligente-tickets-b2b-n8n-ia",
+      "status": "COMPILED",
+      "published_at": "2026-12-21T14:00:00Z",
+      "url": "https://jw-solutions.com/blog/triaje-inteligente-tickets-b2b-n8n-ia/",
+      "notification": {
+        "event_id": "jw-blog-20261221-triaje-inteligente-tickets-b2b-n8n-ia",
+        "status": "PENDING",
+        "attempts": 0
+      }
     }
   ]
 }

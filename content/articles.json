@@ -1,6 +1,21 @@
 {
   "articles": [
     {
+      "slug": "triaje-inteligente-tickets-b2b-n8n-ia",
+      "date": "2026-12-21",
+      "tag": "Automatización",
+      "status": "published",
+      "featured": true,
+      "es": {
+        "title": "Triaje inteligente de tickets B2B con n8n e IA: De horas a minutos sin perder el control",
+        "excerpt": "Descubre como implementar un flujo en n8n con IA para categorizar solicitudes complejas, consultar bases de datos operativas y redactar borradores con supervision humana."
+      },
+      "en": {
+        "title": "Smart B2B Ticket Triage with n8n and AI: Moving from Hours to Minutes Safely",
+        "excerpt": "Discover how to deploy an n8n and AI workflow that categorizes B2B support tickets, queries internal databases, and prepares human-supervised draft responses."
+      }
+    },
+    {
       "slug": "diseno-dashboards-ejecutivos-metodologia-piramidal",
       "date": "2026-12-15",
       "tag": "Analítica",

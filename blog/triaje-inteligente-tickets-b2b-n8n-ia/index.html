@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; manifest-src 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Triaje inteligente de tickets B2B con n8n e IA: De horas a minutos sin perder el control | JW Solutions</title>
+    <meta name="description" content="Aprende a estructurar un sistema de triaje automatizado con n8n y LLMs para clasificar tickets B2B, enriquecer contexto y acelerar tiempos de respuesta.">
+    <meta name="author" content="JW Solutions">
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://jw-solutions.com/blog/triaje-inteligente-tickets-b2b-n8n-ia/">
+    <link rel="alternate" hreflang="es" href="https://jw-solutions.com/blog/triaje-inteligente-tickets-b2b-n8n-ia/">
+    <link rel="alternate" hreflang="en" href="https://jw-solutions.com/blog/triaje-inteligente-tickets-b2b-n8n-ia/?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://jw-solutions.com/blog/triaje-inteligente-tickets-b2b-n8n-ia/">
+
+    <meta property="og:title" content="Triaje inteligente de tickets B2B con n8n e IA: De horas a minutos sin perder el control">
+    <meta property="og:description" content="Aprende a estructurar un sistema de triaje automatizado con n8n y LLMs para clasificar tickets B2B, enriquecer contexto y acelerar tiempos de respuesta.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://jw-solutions.com/blog/triaje-inteligente-tickets-b2b-n8n-ia/">
+    <meta property="og:image" content="https://jw-solutions.com/assets/images/og/blog/triaje-inteligente-tickets-b2b-n8n-ia-es.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="article:published_time" content="2026-12-21">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://jw-solutions.com/assets/images/og/blog/triaje-inteligente-tickets-b2b-n8n-ia-es.png">
+
+    <!-- Aplica el idioma antes del primer render (script externo: la CSP no permite inline) -->
+    <script src="/blog/blog.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/blog/blog.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "Triaje inteligente de tickets B2B con n8n e IA: De horas a minutos sin perder el control",
+          "description": "Aprende a estructurar un sistema de triaje automatizado con n8n y LLMs para clasificar tickets B2B, enriquecer contexto y acelerar tiempos de respuesta.",
+          "image": "https://jw-solutions.com/assets/images/og/blog/triaje-inteligente-tickets-b2b-n8n-ia-es.png",
+          "datePublished": "2026-12-21",
+          "dateModified": "2026-12-21",
+          "inLanguage": ["es", "en"],
+          "mainEntityOfPage": "https://jw-solutions.com/blog/triaje-inteligente-tickets-b2b-n8n-ia/",
+          "author": { "@type": "Organization", "name": "JW Solutions" },
+          "publisher": {
+            "@type": "Organization",
+            "name": "JW Solutions",
+            "url": "https://jw-solutions.com/",
+            "logo": { "@type": "ImageObject", "url": "https://jw-solutions.com/assets/og-image.jpg" }
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://jw-solutions.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://jw-solutions.com/#newsletter" },
+            { "@type": "ListItem", "position": 3, "name": "Triaje inteligente de tickets B2B con n8n e IA: De horas a minutos sin perder el control", "item": "https://jw-solutions.com/blog/triaje-inteligente-tickets-b2b-n8n-ia/" }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="blog-body">
+
+    <a class="skip-link" href="#main" data-lang="es">Saltar al contenido</a>
+    <a class="skip-link" href="#main" data-lang="en">Skip to content</a>
+
+    <button id="lang-toggle" class="lang-toggle" type="button" aria-label="ES · Cambiar idioma a inglés">
+        <span class="lang-flag" id="current-flag" aria-hidden="true">🇪🇸</span>
+        <span class="lang-label" id="current-lang">ES</span>
+    </button>
+
+    <header class="blog-header">
+        <div class="blog-header-inner">
+            <a href="/" class="logo" aria-label="JW Solutions Home">
+                <div class="logo-mark">JW</div>
+                <div class="logo-text">SOLUTIONS</div>
+            </a>
+            <nav class="blog-nav" aria-label="Navegación del blog">
+                <a href="/#newsletter" data-lang="es">← Todos los artículos</a>
+                <a href="/#newsletter" data-lang="en">← All articles</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="article-main">
+        <article class="article">
+            <header class="article-head">
+                <div class="blog-meta">
+                    <time class="blog-date" datetime="2026-12-21"><span data-lang="es">21 dic 2026</span><span data-lang="en">Dec 21, 2026</span></time>
+                    <span class="blog-tag">Automatización</span>
+                </div>
+                <h1 class="article-title" data-lang="es">Triaje inteligente de tickets B2B con n8n e IA: De horas a minutos sin perder el control</h1>
+                <h1 class="article-title" data-lang="en">Smart B2B Ticket Triage with n8n and AI: Moving from Hours to Minutes Safely</h1>
+            </header>
+
+            <div class="article-body" data-lang="es">
+                <h2>El cuello de botella del soporte B2B en empresas en crecimiento</h2>
+                <p>En muchas PYMEs de servicios técnicos, manufactura y software corporativo, el buzón de soporte suele recibir decenas de peticiones heterogéneas cada mañana. Desde caídas de servicio urgentes hasta consultas sobre facturación o solicitudes rutinarias de restablecimiento de accesos, los mensajes llegan mezclados en una única bandeja de entrada.</p>
+                <p>Cuando la clasificación depende exclusivamente de un operador manual, el primer tiempo de respuesta suele degradarse hasta superar las cuatro horas. Esto produce dos problemas críticos: los incidentes graves quedan atrapados detrás de peticiones secundarias y el equipo operativo pierde entre el 25 y el 35 por ciento de su jornada laboral leyendo correos repetitivos para reenviarlos al departamento correspondiente.</p>
+                <p>La automatización mediante n8n combinada con modelos de lenguaje no busca reemplazar la empatía ni el juicio humano, sino estructurar la información caótica en segundos. Al procesar el mensaje entrante, consultar la base de datos de clientes y categorizar el incidente por criticidad, la empresa transforma un cuello de botella caótico en un flujo predecible y trazable.</p>
+                <ul><li>Reducción del tiempo de primera categorización de 240 minutos a menos de 180 segundos.</li><li>Eliminación de errores de asignación entre departamentos técnicos y comerciales.</li><li>Detección proactiva de clientes en riesgo por SLA vencidos antes de que escale la inconformidad.</li></ul>
+                <h2>Arquitectura de la solución: componentes del flujo de trabajo</h2>
+                <p>Para construir una canalización robusta en n8n sin generar costes desmedidos de inferencia, la arquitectura debe desacoplarse en cuatro fases bien definidas: captura y limpieza, clasificación semántica, enriquecimiento contextual y enrutamiento con borrador supervisado.</p>
+                <p>El disparador inicial puede ser un webhook que capture eventos de una plataforma de tickets, un buzón de Gmail/Outlook vía IMAP o un formulario web. Antes de enviar cualquier texto al modelo de lenguaje, n8n ejecuta un nodo de sanitización en JavaScript para retirar firmas de correo largas, cadenas de respuestas anteriores y caracteres no imprimibles.</p>
+                <p>Una vez depurado el texto, se envía al LLM únicamente el mensaje sustancial junto con un esquema JSON estricto. El modelo devuelve la intención detectada, el nivel de severidad del 1 al 4, el producto afectado y un resumen ejecutivo de dos líneas.</p>
+                <ol><li>Paso 1: Captura del ticket o correo electrónico entrante mediante webhook o polling programado.</li><li>Paso 2: Limpieza de cadenas de texto y extracción de metadatos como remitente y dominio.</li><li>Paso 3: Clasificación con LLM forzando salida estructurada mediante JSON Schema.</li><li>Paso 4: Consulta SQL o API al CRM para verificar plan contratado, SLA y responsable de cuenta.</li><li>Paso 5: Publicación del ticket enriquecido en Slack o Teams con botones de aprobación para el borrador.</li></ol>
+                <h2>Estructuración del prompt y control de respuestas mediante JSON Schema</h2>
+                <p>El fallo más habitual al integrar modelos de lenguaje en flujos operativos es solicitar respuestas en texto libre. Sin una estructura rígida, los nodos posteriores de n8n no pueden tomar decisiones condicionales de bifurcación de manera confiable.</p>
+                <p>Para garantizar estabilidad, se debe configurar la llamada al modelo exigiendo un esquema JSON estricto con campos validados: categoria (incidencia_critica, duda_operativa, facturacion, solicitud_cambio), urgencia (baja, media, alta, critica), resumen_breve (string menor a 120 caracteres) y sentimiento_cliente (positivo, neutro, molesto).</p>
+                <p>Adicionalmente, se incluye en el system prompt una lista finita de ejemplos pocos disparos (few-shot prompting) que reflejen la jerga específica del sector de la empresa. Esto reduce la tasa de alucinación o clasificación incorrecta por debajo del dos por ciento.</p>
+                <ul><li>Definir valores cerrados mediante enumeraciones en el esquema JSON para evitar categorías inexistentes.</li><li>Establecer temperatura baja (entre 0.0 y 0.2) para asegurar consistencia en decisiones repetitivas.</li><li>Incluir reglas de seguridad que fuercen la elevación automática a nivel critico si se detectan palabras de riesgo legal o interrupción total de servicio.</li></ul>
+                <h2>Enriquecimiento en tiempo real con datos internos y enfoque Human-in-the-Loop</h2>
+                <p>Un modelo de lenguaje aislado desconoce el contexto contractual de la empresa. Por ello, n8n toma el dominio del remitente y realiza una consulta inmediata a la base de datos interna o al CRM de la compañía para identificar si se trata de un cliente prioritario con SLA de respuesta de una hora o de una cuenta estándar.</p>
+                <p>Con la clasificación de la IA y los datos comerciales combinados, n8n genera automáticamente un borrador de respuesta técnica fundamentado en la base de conocimientos interna. Sin embargo, en lugar de responder directamente al cliente, la automatización envía una tarjeta interactiva a un canal privado de Slack o Microsoft Teams del equipo de soporte.</p>
+                <p>El técnico a cargo visualiza el resumen, la prioridad asignada, los datos del cliente y la respuesta sugerida. Con un simple clic puede aprobar el envío, editar el mensaje o reasignar la tarea. Este patrón de humano en el bucle garantiza que la empresa mantenga una supervisión total y mitigue cualquier riesgo reputacional.</p>
+                <ul><li>Priorización instantánea según el valor del contrato y tiempo límite de SLA restante.</li><li>Generación de borradores contextuales que aceleran el tiempo de redacción técnica en un 70 por ciento.</li><li>Supervisión humana obligatoria mediante botones de acción que confirman o modifican la respuesta.</li></ul>
+                <h2>Errores comunes de implementación y métricas de rendimiento clave</h2>
+                <p>El primer error grave consiste en automatizar la respuesta de salida completa sin supervisión inicial. En entornos B2B, una respuesta automatizada genérica o desalineada con el tono del cliente destruye la confianza comercial en segundos. La autonomía total solo debe permitirse para trámites ultraestandarizados, como el reenvío de un comprobante fiscal.</p>
+                <p>El segundo tropiezo frecuente es no gestionar la contingencia ante caídas de la API del LLM. El flujo en n8n debe contar siempre con una rama de fallback: si la llamada al modelo falla por tiempo límite o error de cuota, el ticket debe enrutarse de inmediato a la bandeja de guardia humana con una etiqueta de advertencia, sin detener el pipeline operativo.</p>
+                <p>Para evaluar el éxito de la implementación, el equipo debe supervisar semanalmente cuatro indicadores fundamentales: tiempo de primera respuesta, porcentaje de coincidencia entre la clasificación de la IA y el criterio del técnico, tasa de aprobación de borradores sin cambios sustanciales y coste promedio por ticket procesado, el cual suele mantenerse por debajo de tres centavos de dólar por solicitud.</p>
+                <ol><li>Medir la precisión de categorización semanalmente sobre una muestra aleatoria de tickets.</li><li>Monitorear la latencia total del flujo de n8n para asegurar que el proceso completo tarde menos de 10 segundos.</li><li>Auditar los costos de tokens por ticket para optimizar el prompt eliminando información superflua.</li><li>Recopilar retroalimentación cualitativa de los agentes sobre la utilidad real de los borradores sugeridos.</li></ol>
+            </div>
+            <div class="article-body" data-lang="en">
+                <h2>The B2B support bottleneck in growing small and medium businesses</h2>
+                <p>For technical service providers, specialized manufacturers, and B2B software companies, customer support inboxes receive a chaotic mix of requests every morning. Critical platform outages, routine invoice inquiries, and minor configuration questions arrive intermingled in a single unmanaged stream.</p>
+                <p>When triage relies entirely on manual evaluation, the initial response time frequently deteriorates past four hours. This dynamic triggers two operational failures: high-severity incidents sit delayed behind trivial requests, and technical teams burn 25 to 35 percent of their daily capacity merely reading and rerouting emails.</p>
+                <p>Automating triage with n8n and modern language models does not aim to remove human empathy or technical expertise. Instead, it extracts structure from unstructured noise in seconds. By reading incoming messages, checking customer database records, and scoring severity, the business turns an unpredictable bottleneck into a disciplined and auditable workflow.</p>
+                <ul><li>First classification time drops from 240 minutes to under 180 seconds.</li><li>Elimination of routing mistakes between technical engineering and commercial billing teams.</li><li>Proactive alert triggers for enterprise accounts at risk of SLA breach before customer escalation.</li></ul>
+                <h2>Solution architecture: core building blocks in n8n</h2>
+                <p>To build a resilient n8n pipeline without inflating cloud token costs, the architecture must separate responsibilities across four distinct stages: ingestion and sanitization, semantic classification, contextual enrichment, and human-supervised routing.</p>
+                <p>The entry point is typically a webhook listening to helpdesk platform events, an IMAP email poller, or an API call from an intake portal. Before forwarding any customer content to the language model, n8n executes a JavaScript node that strips out legal email signatures, extended reply threads, and non-printable characters.</p>
+                <p>Once the text is clean, n8n sends only the core problem statement alongside a strict JSON schema. The model returns structured attributes including identified intent, severity level from 1 to 4, affected product line, and a concise two-sentence executive overview.</p>
+                <ol><li>Step 1: Ingest incoming tickets or emails through webhooks or scheduled polling routines.</li><li>Step 2: Clean input strings, strip redundant history, and extract sender domains.</li><li>Step 3: Run classification via LLM enforcing structured output with strict JSON schemas.</li><li>Step 4: Query internal SQL or CRM endpoints to pull contract tier, assigned account owner, and active SLA limits.</li><li>Step 5: Publish enriched cards into Slack or Teams containing one-click approval buttons for suggested responses.</li></ol>
+                <h2>Prompt design and deterministic execution using JSON schemas</h2>
+                <p>The most common mistake when integrating LLMs into operational workflows is allowing freeform text output. Unstructured conversational output prevents subsequent n8n nodes from making reliable conditional routing decisions.</p>
+                <p>To guarantee architectural stability, API requests must enforce a strict schema with validated fields: ticket_category (critical_incident, operational_question, billing, change_request), urgency (low, medium, high, critical), summary (string under 120 characters), and customer_sentiment (positive, neutral, frustrated).</p>
+                <p>In addition, the system prompt should incorporate concrete few-shot examples reflecting the exact domain terminology of the company. This reduces hallucination rates and classification anomalies below two percent across high-volume environments.</p>
+                <ul><li>Constrain categories using enum arrays inside the schema to eliminate phantom labels.</li><li>Set model temperature between 0.0 and 0.2 to maintain strict consistency across repetitive calls.</li><li>Implement deterministic override prompts that automatically assign critical urgency if system downtime or contract breach terms are detected.</li></ul>
+                <h2>Contextual enrichment and the Human-in-the-Loop safeguard</h2>
+                <p>An isolated language model lacks company-specific knowledge regarding customer contracts. For this reason, n8n takes the sender domain and immediately queries the internal database or CRM to establish whether the account holds an enterprise SLA or a standard tier.</p>
+                <p>Armed with both the semantic classification and contractual data, n8n queries an internal knowledge base to assemble a tailored response draft. Crucially, the automation does not send this response directly to the client. Instead, it dispatches an actionable card to a designated support channel in Slack or Microsoft Teams.</p>
+                <p>The assigned support engineer reviews the summary, urgency level, client metadata, and suggested draft. With a single click, the engineer can approve the message, modify technical specifics, or reassign the incident. This human-in-the-loop pattern maintains brand integrity while capturing massive efficiency gains.</p>
+                <ul><li>Instant ticket prioritization based on contract value and remaining SLA resolution windows.</li><li>Automated contextual draft creation cutting technical composition time by roughly 70 percent.</li><li>Mandatory human validation via interactive action buttons prior to final dispatch.</li></ul>
+                <h2>Implementation pitfalls to avoid and vital performance metrics</h2>
+                <p>A major pitfall is attempting full end-to-end autonomous replies too early. In complex B2B scenarios, a tone-deaf or slightly inaccurate AI response destroys hard-earned client confidence instantly. Autonomous execution should remain strictly reserved for basic administrative transactions, such as resending receipts.</p>
+                <p>Another frequent oversight is neglecting error-handling branches for model downtime. The n8n workflow must always include robust fallback routes: if the language model API experiences a timeout or quota bottleneck, the pipeline must instantly route the raw ticket to a human on-call queue with an alert tag, preventing workflow stalls.</p>
+                <p>To ensure sustained return on investment, engineering leadership should track four operational metrics weekly: median initial response time, category agreement rate between the model and senior engineers, percentage of draft responses approved without substantial edits, and the average compute cost per ticket, which typically hovers under three cents.</p>
+                <ol><li>Audit classification accuracy weekly across an unselected sample of completed tickets.</li><li>Monitor overall workflow runtime to keep full end-to-end triage processing under 10 seconds.</li><li>Track input token efficiency and strip unnecessary system prompts to minimize recurring operational costs.</li><li>Gather direct qualitative feedback from front-line engineers to continuously refine draft response prompts.</li></ol>
+            </div>
+
+            <aside class="article-cta">
+                <p data-lang="es">¿Quieres aplicarlo en tu negocio? Agenda un diagnóstico gratuito de 30 minutos.</p>
+                <p data-lang="en">Want to apply this in your business? Book a free 30-minute diagnosis.</p>
+                <a class="btn btn--primary" href="/#contacto" data-lang="es">Agendar diagnóstico</a>
+                <a class="btn btn--primary" href="/#contacto" data-lang="en">Book a diagnosis</a>
+            </aside>
+
+            <section class="related-articles" aria-labelledby="related-title-es related-title-en">
+                <h2 class="related-title" id="related-title-es" data-lang="es">Artículos relacionados</h2>
+                <h2 class="related-title" id="related-title-en" data-lang="en">Related articles</h2>
+                <ul class="related-list" data-lang="es">
+                    <li><a class="related-link" href="/blog/diseno-dashboards-ejecutivos-metodologia-piramidal/">Diseño de Dashboards Ejecutivos para PYMEs: La Metodología Piramidal Accionable <span class="related-tag">Analítica</span></a></li>
+                    <li><a class="related-link" href="/blog/gobernanza-datos-ligera-pymes-catalogo-metricas/">Gobernanza de Datos Ligera para PYMEs: Define Métricas Únicas y Evita el Caos <span class="related-tag">Estrategia Data-Driven</span></a></li>
+                    <li><a class="related-link" href="/blog/procesamiento-facturas-pdf-n8n-ia/">Procesamiento de facturas no estructuradas con n8n e IA: Guía práctica para PYMEs <span class="related-tag">Automatización</span></a></li>
+                </ul>
+                <ul class="related-list" data-lang="en">
+                    <li><a class="related-link" href="/blog/diseno-dashboards-ejecutivos-metodologia-piramidal/?lang=en">Designing Executive Dashboards for SMEs: The Actionable Pyramid Framework <span class="related-tag">Analítica</span></a></li>
+                    <li><a class="related-link" href="/blog/gobernanza-datos-ligera-pymes-catalogo-metricas/?lang=en">Lightweight Data Governance for SMEs: Define Single Source Metrics Without Software <span class="related-tag">Estrategia Data-Driven</span></a></li>
+                    <li><a class="related-link" href="/blog/procesamiento-facturas-pdf-n8n-ia/?lang=en">Automating Unstructured PDF Invoices with n8n and AI: Practical SME Guide <span class="related-tag">Automatización</span></a></li>
+                </ul>
+            </section>
+
+            <!-- Calificación por estrellas (1 a 5). Se guarda solo en el navegador del lector (localStorage). -->
+            <section class="rating" id="rating" data-slug="triaje-inteligente-tickets-b2b-n8n-ia" aria-labelledby="rating-title-es rating-title-en">
+                <h2 class="rating-title" id="rating-title-es" data-lang="es">¿Qué te pareció este artículo?</h2>
+                <h2 class="rating-title" id="rating-title-en" data-lang="en">How did you like this article?</h2>
+                <fieldset class="rating-stars">
+                    <legend class="blog-sr"><span data-lang="es">Calificación de 1 a 5 estrellas</span><span data-lang="en">Rating from 1 to 5 stars</span></legend>
+                    <input type="radio" name="rating" id="star-5" value="5"><label for="star-5"><span class="blog-sr"><span data-lang="es">5 estrellas</span><span data-lang="en">5 stars</span></span><span aria-hidden="true">★</span></label>
+                    <input type="radio" name="rating" id="star-4" value="4"><label for="star-4"><span class="blog-sr"><span data-lang="es">4 estrellas</span><span data-lang="en">4 stars</span></span><span aria-hidden="true">★</span></label>
+                    <input type="radio" name="rating" id="star-3" value="3"><label for="star-3"><span class="blog-sr"><span data-lang="es">3 estrellas</span><span data-lang="en">3 stars</span></span><span aria-hidden="true">★</span></label>
+                    <input type="radio" name="rating" id="star-2" value="2"><label for="star-2"><span class="blog-sr"><span data-lang="es">2 estrellas</span><span data-lang="en">2 stars</span></span><span aria-hidden="true">★</span></label>
+                    <input type="radio" name="rating" id="star-1" value="1"><label for="star-1"><span class="blog-sr"><span data-lang="es">1 estrella</span><span data-lang="en">1 star</span></span><span aria-hidden="true">★</span></label>
+                </fieldset>
+                <p class="rating-status" id="rating-status" role="status" aria-live="polite"></p>
+            </section>
+
+            <!-- Compartir: enlaces con esquemas oficiales (respaldo sin JS); blog.js los actualiza según idioma y habilita Web Share / copiar -->
+            <section class="share" id="share" aria-labelledby="share-title-es share-title-en">
+                <h2 class="share-title" id="share-title-es" data-lang="es">Compartir artículo</h2>
+                <h2 class="share-title" id="share-title-en" data-lang="en">Share article</h2>
+                <div class="share-actions">
+                    <button type="button" class="share-btn share-btn--primary" id="share-native" hidden>
+                        <i class="fas fa-share-nodes" aria-hidden="true"></i><span data-lang="es">Compartir</span><span data-lang="en">Share</span>
+                    </button>
+                    <a class="share-btn" id="share-linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fjw-solutions.com%2Fblog%2Ftriaje-inteligente-tickets-b2b-n8n-ia%2F" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span><span class="blog-sr"><span data-lang="es"> (se abre en una pestaña nueva)</span><span data-lang="en"> (opens in a new tab)</span></span>
+                    </a>
+                    <a class="share-btn" id="share-whatsapp" href="https://api.whatsapp.com/send?text=Triaje%20inteligente%20de%20tickets%20B2B%20con%20n8n%20e%20IA%3A%20De%20horas%20a%20minutos%20sin%20perder%20el%20control%20https%3A%2F%2Fjw-solutions.com%2Fblog%2Ftriaje-inteligente-tickets-b2b-n8n-ia%2F" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span><span class="blog-sr"><span data-lang="es"> (se abre en una pestaña nueva)</span><span data-lang="en"> (opens in a new tab)</span></span>
+                    </a>
+                    <a class="share-btn" id="share-x" href="https://twitter.com/intent/tweet?text=Triaje%20inteligente%20de%20tickets%20B2B%20con%20n8n%20e%20IA%3A%20De%20horas%20a%20minutos%20sin%20perder%20el%20control&amp;url=https%3A%2F%2Fjw-solutions.com%2Fblog%2Ftriaje-inteligente-tickets-b2b-n8n-ia%2F" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-x-twitter" aria-hidden="true"></i><span>Twitter</span><span class="blog-sr"><span data-lang="es"> (se abre en una pestaña nueva)</span><span data-lang="en"> (opens in a new tab)</span></span>
+                    </a>
+                    <button type="button" class="share-btn" id="share-copy">
+                        <i class="fas fa-link" aria-hidden="true"></i><span data-lang="es">Copiar enlace</span><span data-lang="en">Copy link</span>
+                    </button>
+                </div>
+                <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="blog-footer">
+        <p>© <span id="current-year">2026</span> JW Solutions. <span data-lang="es">Todos los derechos reservados.</span><span data-lang="en">All rights reserved.</span></p>
+    </footer>
+
+</body>
+</html>
