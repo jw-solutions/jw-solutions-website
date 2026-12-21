@@ -104,8 +104,9 @@
       "url": "https://jw-solutions.com/blog/triaje-inteligente-tickets-b2b-n8n-ia/",
       "notification": {
         "event_id": "jw-blog-20261221-triaje-inteligente-tickets-b2b-n8n-ia",
-        "status": "PENDING",
-        "attempts": 0
+        "status": "NOTIFIED",
+        "attempts": 1,
+        "last_attempt": "2026-12-21T21:55:15.173Z"
       }
     }
   ]
