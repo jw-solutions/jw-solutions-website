@@ -1,6 +1,21 @@
 {
   "articles": [
     {
+      "slug": "control-calidad-datos-alertas-automatizadas-pymes",
+      "date": "2026-12-28",
+      "tag": "Calidad de Datos",
+      "status": "published",
+      "featured": true,
+      "es": {
+        "title": "Alertas y Pruebas de Calidad de Datos: Detecta Errores Antes del Comité Ejecutivo",
+        "excerpt": "Aprende a desplegar validaciones automáticas y reglas de aserción para atrapar ventas duplicadas, márgenes negativos y clientes huérfanos antes de tus reuniones clave."
+      },
+      "en": {
+        "title": "Data Quality Testing and Automated Alerts: Catch Errors Before the Board Meeting",
+        "excerpt": "Learn how to build automated assertion checks that catch duplicate records, negative margins, and orphaned orders before your monthly executive review."
+      }
+    },
+    {
       "slug": "triaje-inteligente-tickets-b2b-n8n-ia",
       "date": "2026-12-21",
       "tag": "Automatización",

@@ -108,6 +108,17 @@
         "attempts": 1,
         "last_attempt": "2026-12-21T21:55:15.173Z"
       }
+    },
+    {
+      "slug": "control-calidad-datos-alertas-automatizadas-pymes",
+      "status": "COMPILED",
+      "published_at": "2026-12-28T14:00:00Z",
+      "url": "https://jw-solutions.com/blog/control-calidad-datos-alertas-automatizadas-pymes/",
+      "notification": {
+        "event_id": "jw-blog-20261228-control-calidad-datos-alertas-automatizadas-pymes",
+        "status": "PENDING",
+        "attempts": 0
+      }
     }
   ]
 }
