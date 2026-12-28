@@ -116,8 +116,9 @@
       "url": "https://jw-solutions.com/blog/control-calidad-datos-alertas-automatizadas-pymes/",
       "notification": {
         "event_id": "jw-blog-20261228-control-calidad-datos-alertas-automatizadas-pymes",
-        "status": "PENDING",
-        "attempts": 0
+        "status": "NOTIFIED",
+        "attempts": 1,
+        "last_attempt": "2026-12-28T23:35:32.717Z"
       }
     }
   ]
