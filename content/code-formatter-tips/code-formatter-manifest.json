@@ -2410,7 +2410,7 @@
       ],
       "date": "2026-12-29",
       "published_at": "2026-12-29",
-      "status": "COMPILED",
+      "status": "DEPLOYED",
       "locales": [
         "es",
         "de",
@@ -2530,6 +2530,41 @@
           ],
           "file": "published/javascript-es2024-object-groupby-immutable-array-refactoring.pt-PT.md",
           "sha256": "e37e94c1d09dde012052106e0963665abf919f3c34d483e9a22817112951ce4c"
+        }
+      },
+      "deployed_at": "2026-12-29T21:07:26.262Z",
+      "indexnow_pinged_at": "2026-12-29T21:07:27.328Z",
+      "syndication": {
+        "devto": {
+          "status": "published",
+          "id": 5408541,
+          "url": "https://dev.to/jwsolutions/javascript-es2024-refactoring-with-objectgroupby-and-immutable-methods-2ien",
+          "publishedAt": "2026-12-29T21:07:27.733Z"
+        },
+        "social": {
+          "bluesky": {
+            "status": "published",
+            "uri": "at://did:plc:5jwsbtfbjrgzgnvphjcxaqgi/app.bsky.feed.post/3n5tkqtawww2u",
+            "cid": "bafyreigylrsti7eb5p6ymnu2ooaoa6hqizqera6ngp2gf7hdngeck3l354",
+            "publishedAt": "2026-12-29T21:07:29.900Z"
+          },
+          "telegram": {
+            "status": "published",
+            "messageId": 19,
+            "publishedAt": "2026-12-29T21:07:33.299Z"
+          },
+          "discord": {
+            "status": "published",
+            "messageId": "1587577851106824264",
+            "publishedAt": "2026-12-29T21:07:36.343Z"
+          },
+          "github_discussions": {
+            "status": "published",
+            "id": "D_kwDOSheTeM4Asu9e",
+            "url": "https://github.com/jw-solutions/jw-solutions-website/discussions/38",
+            "number": 38,
+            "publishedAt": "2026-12-29T21:07:39.287Z"
+          }
         }
       }
     }
