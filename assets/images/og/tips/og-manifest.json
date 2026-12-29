@@ -115,5 +115,12 @@
   "tips/python-ruff-pep8-type-hints-autodoc-fr": "25d74cec0ae783db",
   "tips/python-ruff-pep8-type-hints-autodoc-it": "7bbb37339004f07e",
   "tips/python-ruff-pep8-type-hints-autodoc-pt-BR": "fb7b10c19e711d34",
-  "tips/python-ruff-pep8-type-hints-autodoc-pt-PT": "4af35d30bd2c4c78"
+  "tips/python-ruff-pep8-type-hints-autodoc-pt-PT": "4af35d30bd2c4c78",
+  "tips/javascript-es2024-object-groupby-immutable-array-refactoring-es": "9f2e3a9df256e8d5",
+  "tips/javascript-es2024-object-groupby-immutable-array-refactoring-de": "30d1d7e9e325ecdb",
+  "tips/javascript-es2024-object-groupby-immutable-array-refactoring-en": "048f3f766cb9b020",
+  "tips/javascript-es2024-object-groupby-immutable-array-refactoring-fr": "1bb206c8a5624b24",
+  "tips/javascript-es2024-object-groupby-immutable-array-refactoring-it": "95e5aacb910075d6",
+  "tips/javascript-es2024-object-groupby-immutable-array-refactoring-pt-BR": "1e667d7d5e835877",
+  "tips/javascript-es2024-object-groupby-immutable-array-refactoring-pt-PT": "d5a100b5f9b8b17f"
 }

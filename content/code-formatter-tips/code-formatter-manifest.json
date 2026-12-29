@@ -2387,6 +2387,151 @@
         }
       },
       "notified_at": "2026-12-16T07:05:11.355Z"
+    },
+    {
+      "slug": "javascript-es2024-object-groupby-immutable-array-refactoring",
+      "title": "JavaScript ES2024+: Refactorización con Object.groupBy y Métodos Inmutables",
+      "language": "javascript",
+      "programming_language": "javascript",
+      "category": "Buenas prácticas",
+      "meta_description": "Aprende a refactorizar colecciones legadas en JavaScript con Object.groupBy, toSorted y toReversed de ES2024+ junto a estándares ESLint y JSDoc limpio.",
+      "summary": "Moderniza bucles y reducers propensos a efectos secundarios utilizando Object.groupBy y operaciones de array inmutables bajo la especificación ES2024+.",
+      "related_fix_slug": "js-unexpected-token",
+      "interactive_snippet": "const tasks = [\n  { id: 101, title: 'Fix bug', status: 'pending', priority: 2 },\n  { id: 102, title: 'Release v2', status: 'completed', priority: 1 },\n  { id: 103, title: 'Audit auth', status: 'pending', priority: 3 }\n];\n\n// ES2024+: Agrupación declarativa e inmutable\nconst grouped = Object.groupBy(tasks, ({ status }) => status);\nconst sortedByPriority = tasks.toSorted((a, b) => a.priority - b.priority);\n\nconsole.log(grouped.pending.length); // 2\nconsole.log(sortedByPriority[0].id); // 102",
+      "faq": [
+        {
+          "q": "¿Cuál es la diferencia entre Object.groupBy y Map.groupBy?",
+          "a": "Object.groupBy genera un objeto con claves de tipo cadena o símbolo (ideal para serialización JSON). Map.groupBy permite utilizar cualquier valor (incluyendo objetos complejos o primitivos) como clave de agrupación."
+        },
+        {
+          "q": "¿Qué impacto tiene toSorted() sobre la memoria del motor V8?",
+          "a": "toSorted() realiza una copia superficial (shallow copy) antes de ordenar. Aunque consume una pequeña cantidad de memoria adicional frente a la mutación en sitio, previene bugs críticos derivados de efectos secundarios compartidos."
+        }
+      ],
+      "date": "2026-12-29",
+      "published_at": "2026-12-29",
+      "status": "COMPILED",
+      "locales": [
+        "es",
+        "de",
+        "en",
+        "fr",
+        "it",
+        "pt-BR",
+        "pt-PT"
+      ],
+      "file": "published/javascript-es2024-object-groupby-immutable-array-refactoring.md",
+      "sha256": "648a131c1b8ca02842c15fcfff353262d6f0ff8ace7b96a984fa8a28db657f4f",
+      "translations": {
+        "de": {
+          "title": "JavaScript ES2024+: Refactoring mit Object.groupBy und Immutablen Methoden",
+          "category": "Buenas prácticas",
+          "meta_description": "Refaktorisieren Sie Legacy-JavaScript mit Object.groupBy und toSorted aus ES2024+. Höhere Code-Qualität durch saubere ESLint-Regeln und JSDoc.",
+          "summary": "Vermeiden Sie Seiteneffekte und komplexe Reducer durch native Gruppierung mit Object.groupBy und nebeneffektfreie Array-Methoden in ES2024+.",
+          "faq": [
+            {
+              "q": "Wann sollte man Map.groupBy anstelle von Object.groupBy nutzen?",
+              "a": "Map.groupBy eignet sich für Szenarien, in denen komplexe Objekte oder beliebige Primitiven als Schlüssel fungieren müssen. Object.groupBy wandelt Schlüssel stets in Strings oder Symbols um."
+            },
+            {
+              "q": "Benötigt ES2024 Object.groupBy ein Polyfill in modernen Node.js-Versionen?",
+              "a": "Nein, ab Node.js 21 und modernen Browserversionen ist die Funktion vollständig nativ implementiert."
+            }
+          ],
+          "file": "published/javascript-es2024-object-groupby-immutable-array-refactoring.de.md",
+          "sha256": "10c5338cdddb3d01e6dee9864c26a0e167344125f0e861b612fee7e54895e827"
+        },
+        "en": {
+          "title": "JavaScript ES2024+: Refactoring with Object.groupBy and Immutable Methods",
+          "category": "Buenas prácticas",
+          "meta_description": "Refactor legacy JavaScript collections using ES2024+ Object.groupBy, toSorted, and toReversed alongside clean ESLint standards and structured JSDoc.",
+          "summary": "Eliminate side-effect-heavy reducers and destructive array mutations by adopting ES2024+ Object.groupBy and pure array manipulation techniques.",
+          "faq": [
+            {
+              "q": "When should I choose Map.groupBy over Object.groupBy?",
+              "a": "Use Map.groupBy when your grouping keys are complex objects or when you need guaranteed non-string key types. Object.groupBy coerces grouping keys into strings or symbols, matching standard JSON objects."
+            },
+            {
+              "q": "What browser and runtime engines support ES2024 Object.groupBy?",
+              "a": "It is natively supported in Node.js 21+, Deno 1.38+, Chrome 117+, Firefox 119+, and Safari 17.4+ without requiring Babel polyfills."
+            }
+          ],
+          "file": "published/javascript-es2024-object-groupby-immutable-array-refactoring.en.md",
+          "sha256": "cab822fbb25dc8ac410efc7dc9763f2d6e32fa1ed3632858792de5efcd17bedd"
+        },
+        "fr": {
+          "title": "JavaScript ES2024+ : Refactorisation avec Object.groupBy et Tableaux Immuables",
+          "category": "Buenas prácticas",
+          "meta_description": "Refactorisez le code JavaScript hérité grâce à Object.groupBy et toSorted d'ES2024+. Bonnes pratiques ESLint, code pur et documentation JSDoc soignée.",
+          "summary": "Simplifiez le traitement de collections et évitez les mutations destructives grâce à Object.groupBy et aux méthodes immuables standardisées dans ES2024+.",
+          "faq": [
+            {
+              "q": "Pourquoi préférer Object.groupBy à une implémentation basée sur reduce ?",
+              "a": "Object.groupBy bénéficie d'une optimisation directe au sein des moteurs JavaScript, éliminant les allocations d'objets superflues et simplifiant la lisibilité."
+            },
+            {
+              "q": "Comment réagit Object.groupBy si la fonction de rappel retourne undefined ?",
+              "a": "La valeur sera convertie en clé chaîne \"undefined\", regroupant tous les éléments correspondants sous cette propriété sans lever d'erreur."
+            }
+          ],
+          "file": "published/javascript-es2024-object-groupby-immutable-array-refactoring.fr.md",
+          "sha256": "5cc5e0c348f8d5eb2f5e60dd0536ce13875ff4ad0dc9ce4a995b103eab9efa17"
+        },
+        "it": {
+          "title": "JavaScript ES2024+: Refactoring con Object.groupBy e Metodi Immutabili",
+          "category": "Buenas prácticas",
+          "meta_description": "Modernizza collezioni legacy in JavaScript con Object.groupBy e toSorted di ES2024+. Standard ESLint puliti e documentazione JSDoc strutturata.",
+          "summary": "Elimina reducer complessi ed evita mutazioni distruttive dei dati integrando Object.groupBy e metodi immutabili secondo lo standard ES2024+.",
+          "faq": [
+            {
+              "q": "Qual è la differenza principale tra Map.groupBy e Object.groupBy?",
+              "a": "Object.groupBy restituisce un oggetto standard con chiavi stringa o simbolo, ideale per interoperabilità JSON. Map.groupBy consente di utilizzare qualsiasi tipo di valore (inclusi oggetti) come chiave."
+            },
+            {
+              "q": "I metodi come toSorted() supportano algoritmi di ordinamento personalizzati?",
+              "a": "Sì, toSorted() accetta esattamente la stessa funzione di comparazione di sort(), restituendo tuttavia una nuova istanza dell'array."
+            }
+          ],
+          "file": "published/javascript-es2024-object-groupby-immutable-array-refactoring.it.md",
+          "sha256": "4fa16957a472746993cd271393c41f7724df4752a8c188b03b9aa92358871026"
+        },
+        "pt-BR": {
+          "title": "JavaScript ES2024+: Refatoração com Object.groupBy e Métodos Imutáveis",
+          "category": "Buenas prácticas",
+          "meta_description": "Refatore coleções legadas em JavaScript com Object.groupBy, toSorted e toReversed do ES2024+. Código limpo com regras ESLint e documentação JSDoc.",
+          "summary": "Modernize reducers complexos e evite mutações destrutivas adotando o agrupamento nativo Object.groupBy e arrays imutáveis do ES2024+.",
+          "faq": [
+            {
+              "q": "Por que utilizar Object.groupBy em vez de reduce()?",
+              "a": "Object.groupBy é expressamente otimizado pelos motores JavaScript modernos (como V8 e SpiderMonkey), dispensando a alocação e reatribuição contínua de acumuladores intermediários."
+            },
+            {
+              "q": "O que acontece se uma propriedade agrupada for nula ou indefinida?",
+              "a": "Object.groupBy converterá a chave para a string 'undefined' ou 'null', agrupando os elementos correspondentes sob essa propriedade sem lançar exceções."
+            }
+          ],
+          "file": "published/javascript-es2024-object-groupby-immutable-array-refactoring.pt-BR.md",
+          "sha256": "82fb9e7338b81d60284f8d1e0a76dd6ea82dd412a7dd7daee47efdb99769a807"
+        },
+        "pt-PT": {
+          "title": "JavaScript ES2024+: Refatoração com Object.groupBy e Métodos Imutáveis",
+          "category": "Buenas prácticas",
+          "meta_description": "Refatore coleções legadas em JavaScript com Object.groupBy, toSorted e toReversed do ES2024+. Código limpo com regras ESLint e documentação JSDoc.",
+          "summary": "Modernize a agregação de dados e evite efeitos secundários através de Object.groupBy e métodos de cópia de arrays segundo a norma ES2024+.",
+          "faq": [
+            {
+              "q": "Qual a principal vantagem de Map.groupBy sobre Object.groupBy?",
+              "a": "Map.groupBy aceita objetos complexos como chaves de indexação, enquanto Object.groupBy coage qualquer identificador para formato de string ou símbolo."
+            },
+            {
+              "q": "Os novos métodos imutáveis afetam a performance da aplicação?",
+              "a": "Para matrizes típicas de aplicações web, o impacto na memória é desprezível face aos ganhos substanciais em previsibilidade e eliminação de efeitos secundários."
+            }
+          ],
+          "file": "published/javascript-es2024-object-groupby-immutable-array-refactoring.pt-PT.md",
+          "sha256": "e37e94c1d09dde012052106e0963665abf919f3c34d483e9a22817112951ce4c"
+        }
+      }
     }
   ]
 }

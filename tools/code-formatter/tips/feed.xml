@@ -5,7 +5,7 @@
     <link>https://jw-solutions.com/tools/code-formatter/</link>
     <description>Practical syntax guides, refactoring patterns and Auto-Doc AI workflows.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 07:03:48 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 21:06:39 +0000</lastBuildDate>
     <image>
       <url>https://jw-solutions.com/assets/images/og/code-formatter-default.png</url>
       <title>Code Formatter &amp; Auto-Doc AI — Technical Tips</title>
@@ -19,6 +19,33 @@
     <atom:link rel="alternate" type="application/rss+xml" hreflang="fr" href="https://jw-solutions.com/tools/code-formatter/tips/feed.fr.xml"/>
     <atom:link rel="alternate" type="application/rss+xml" hreflang="de" href="https://jw-solutions.com/tools/code-formatter/tips/feed.de.xml"/>
     <atom:link rel="alternate" type="application/rss+xml" hreflang="it" href="https://jw-solutions.com/tools/code-formatter/tips/feed.it.xml"/>
+    <item>
+      <title>JavaScript ES2024+: Refactoring with Object.groupBy and Immutable Methods</title>
+      <link>https://jw-solutions.com/tools/code-formatter/tips/javascript/javascript-es2024-object-groupby-immutable-array-refactoring/en/</link>
+      <guid isPermaLink="true">https://jw-solutions.com/tools/code-formatter/tips/javascript/javascript-es2024-object-groupby-immutable-array-refactoring/en/</guid>
+      <pubDate>Tue, 29 Dec 2026 14:00:00 +0000</pubDate>
+      <category>JAVASCRIPT</category>
+      <media:content url="https://jw-solutions.com/assets/images/og/tips/javascript-es2024-object-groupby-immutable-array-refactoring-en.png" medium="image" />
+      <description>Eliminate side-effect-heavy reducers and destructive array mutations by adopting ES2024+ Object.groupBy and pure array manipulation techniques.</description>
+      <content:encoded><![CDATA[<p>Eliminate side-effect-heavy reducers and destructive array mutations by adopting ES2024+ Object.groupBy and pure array manipulation techniques.</p><pre><code>// Legacy pattern: manual mutation, verbose boilerplate, hidden side-effects
+function processLegacyMetrics(events) {
+  var grouped = {};
+  for (var i = 0; i &lt; events.length; i++) {
+    var ev = events[i];
+    if (!grouped[ev.category]) {
+      grouped[ev.category] = [];
+    }
+    grouped[ev.category].push(ev);
+  }
+  
+  // Direct in-place mutation of the input array
+  events.sort(function(a, b) {
+    return b.timestamp - a.timestamp;
+  });
+  
+  return grouped;
+}</code></pre><p><a href="https://jw-solutions.com/tools/code-formatter/tips/javascript/javascript-es2024-object-groupby-immutable-array-refactoring/en/">JavaScript ES2024+: Refactoring with Object.groupBy and Immutable Methods</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>Modern Python: PEP 8, Ruff and Type Hints for Clean Code</title>
       <link>https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/en/</link>

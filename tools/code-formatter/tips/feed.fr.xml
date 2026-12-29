@@ -5,7 +5,7 @@
     <link>https://jw-solutions.com/tools/code-formatter/</link>
     <description>Practical syntax guides, refactoring patterns and Auto-Doc AI workflows.</description>
     <language>fr</language>
-    <lastBuildDate>Wed, 16 Dec 2026 07:03:48 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 21:06:39 +0000</lastBuildDate>
     <image>
       <url>https://jw-solutions.com/assets/images/og/code-formatter-default.png</url>
       <title>Code Formatter &amp; Auto-Doc AI — Technical Tips</title>
@@ -19,6 +19,33 @@
     <atom:link rel="alternate" type="application/rss+xml" hreflang="fr" href="https://jw-solutions.com/tools/code-formatter/tips/feed.fr.xml"/>
     <atom:link rel="alternate" type="application/rss+xml" hreflang="de" href="https://jw-solutions.com/tools/code-formatter/tips/feed.de.xml"/>
     <atom:link rel="alternate" type="application/rss+xml" hreflang="it" href="https://jw-solutions.com/tools/code-formatter/tips/feed.it.xml"/>
+    <item>
+      <title>JavaScript ES2024+ : Refactorisation avec Object.groupBy et Tableaux Immuables</title>
+      <link>https://jw-solutions.com/tools/code-formatter/tips/javascript/javascript-es2024-object-groupby-immutable-array-refactoring/fr/</link>
+      <guid isPermaLink="true">https://jw-solutions.com/tools/code-formatter/tips/javascript/javascript-es2024-object-groupby-immutable-array-refactoring/fr/</guid>
+      <pubDate>Tue, 29 Dec 2026 14:00:00 +0000</pubDate>
+      <category>JAVASCRIPT</category>
+      <media:content url="https://jw-solutions.com/assets/images/og/tips/javascript-es2024-object-groupby-immutable-array-refactoring-fr.png" medium="image" />
+      <description>Simplifiez le traitement de collections et évitez les mutations destructives grâce à Object.groupBy et aux méthodes immuables standardisées dans ES2024+.</description>
+      <content:encoded><![CDATA[<p>Simplifiez le traitement de collections et évitez les mutations destructives grâce à Object.groupBy et aux méthodes immuables standardisées dans ES2024+.</p><pre><code>// Code hérité : mutation d&#x27;arguments et logique verbeuse
+function processLegacyMetrics(events) {
+  var grouped = {};
+  for (var i = 0; i &lt; events.length; i++) {
+    var ev = events[i];
+    if (!grouped[ev.category]) {
+      grouped[ev.category] = [];
+    }
+    grouped[ev.category].push(ev);
+  }
+  
+  // Mutation destructive du tableau d&#x27;origine
+  events.sort(function(a, b) {
+    return b.timestamp - a.timestamp;
+  });
+  
+  return grouped;
+}</code></pre><p><a href="https://jw-solutions.com/tools/code-formatter/tips/javascript/javascript-es2024-object-groupby-immutable-array-refactoring/fr/">JavaScript ES2024+ : Refactorisation avec Object.groupBy et Tableaux Immuables</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>Python Moderne : PEP 8, Ruff et Type Hints pour du Code Propre</title>
       <link>https://jw-solutions.com/tools/code-formatter/tips/python/python-ruff-pep8-type-hints-autodoc/fr/</link>
